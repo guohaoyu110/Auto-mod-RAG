@@ -1,0 +1,32 @@
+# 知识类别关键词规则（任务 3.1，需求 3.1）。
+#
+# 类别名称来自需求文档术语表“知识类别”的五类定义，必须且只能包含这五类。
+#
+# 判定方式见 src/autmod/category.py：
+# - 文本与关键词都先经全角转半角、空白合并，再忽略大小写比较；
+# - 以 ASCII 字母或数字开头的关键词（英文）必须出现在单词开头，所以 install 命中 installation，
+#   但 stall 不命中 install；其余关键词（中文）按子串匹配；
+# - 类别得分为命中的不同关键词个数；
+# - 得分最高的类别胜出，同分时本文件中靠前的类别胜出；
+# - 所有类别得分都为 0 时为“未分类”（不写在本文件中）。
+#
+# 列出顺序即同分时的先后。“SKU 查询”放在最前：目录表的每一行都带有 Part Number、Price、Fits 等表头，
+# 同分时若车型适配在前，目录行会被标为车型适配。
+#
+# 英文关键词取自语料中真实出现的表达。以下类型的词没有使用：
+# - 语料中几乎每份文档都有的词（如 the、and、guide、year、vehicle、part），会让无关文档命中同一类别；
+# - 带有其他含义的词（如 warning、caution 来自 Prop 65 声明；repair 来自网站导航；step 来自 Side Step 产品名；
+#   torque 来自发动机规格；estimate 来自油耗免责声明）；
+# - 语料中未出现的词（如 troubleshooting、symptom、item number、msrp）。
+
+categories:
+  - name: SKU 查询
+    keywords: [SKU, 编码, 货号, 料号, 商品编码, part number, part name]
+  - name: 车型适配
+    keywords: [适配, 适配车型, 能不能装, 能装, 是否适用, 兼容, fitment, fits, will fit, suitable, vehicle application, compatib]
+  - name: 报价规则
+    keywords: [报价, 价格, 口径, 含税, 含安装, price, pricing, cost, tax, quote, budget]
+  - name: 安装指导
+    keywords: [安装, 步骤, 拆卸, 注意事项, 拧紧扭矩, install, instruction, remov, reinstall, disassembl, tighten, torque to]
+  - name: 故障排查
+    keywords: [故障, 异响, 排查, 抖动, 漏油, 报错, problem, leak, noise, vibration, crack, diagnos, failure, fault, rattle]

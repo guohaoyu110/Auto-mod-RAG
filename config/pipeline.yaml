@@ -1,0 +1,37 @@
+# 离线入库配置
+chunking:
+  target_chars: 450          # 目标知识块长度（字符）
+  overlap_chars: 60          # 重叠长度（字符）
+  max_chars: 900            # 最大允许长度
+  table_rows_per_chunk: 8   # 每个知识块包含的表格行数
+
+retrieval:
+  top_k: 20                 # 向量检索返回的候选数量
+  min_filtered: 3          # 过滤后的最少知识块数，低于此值会回退
+  m_evidence: 5            # 证据集大小（重排后保留的数量）
+  lexical_top_k: 20        # 关键词检索（BM25）返回的候选数量
+  rrf_k: 60                # 倒数排名融合（RRF）常数 k
+  fusion_top_n: 30         # RRF 融合后交给重排器的候选数量
+
+reranking:
+  enabled: true
+  min_relevance_score: 0.5  # 最低相关度阈值
+
+metadata:
+  vehicle_alias_file: config/vehicle_aliases.yaml
+  category_rules_file: config/category_rules.yaml
+  sku_prefixes_file: config/sku_prefixes.yaml
+
+output:
+  index_build_dir: artifacts/index_builds
+  embed_cache: artifacts/embed_cache.sqlite
+
+# 离线评测参数（评测运行器使用；不参与索引构建的配置哈希）
+eval:
+  bootstrap_iterations: 1000  # 置信区间重采样次数，不少于 1000（需求 13.17）
+  # 忠实度人工一致率下限（需求 13.15）。未设默认值，请由用户根据人工抽检结果填写，范围 0 到 1。
+  # 保持 null 表示未配置：加载配置不报错，但运行评测时会明确报错并要求填写。
+  judge_agreement_floor: null
+  # 开发集负例误答率目标（需求 13.9）。未设默认值，请由用户填写，范围 0 到 1。
+  # 保持 null 表示未配置：开发集调参前必须填写。
+  max_false_answer_rate: null

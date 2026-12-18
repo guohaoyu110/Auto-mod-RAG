@@ -1,0 +1,123 @@
+# 车型别名表（演示用数据）。
+# 本文件是演示数据，不是正式的车型别名库。替换为正式数据前，请人工核对每一条别名。
+# 每个条目上方的注释写明来源：网页 URL（任务 3.7 查询日期见项目报告）或语料文件编号（fj_xxx）。
+# 标注"系列级"的条目：写法指一整代车型（如 60 系），这里统一指向该系列的代表型号，适配结论需人工复核。
+#
+# 格式：
+#   aliases 的每一项对应一个标准车型名（canonical），names 列出它的别名。
+#   匹配时忽略大小写、空格和连字符，全角转半角（规则见 src/autmod/store/catalog.py）。
+#   同一写法不能对应两个标准车型名。加载时会检查，发现冲突会报错，不会静默覆盖。
+#   pipeline.yaml 的 metadata.vehicle_alias_file 指向本文件。
+schema_version: 1
+aliases:
+  # 来源：https://en.wikipedia.org/wiki/Land_Rover_Defender（1990 年起更名为 Defender 90、110、130）；
+  #       https://www.landroverusa.com/defender/defender-90/models-and-specifications.html
+  # D90 来源：https://monarchdefender.com/blog/land-rover-defender-models-guide（"classic D90/D110/D130"）
+  # 卫士90 来源较弱：https://fanyi.taobao.com/en/weihou_4223/detail-f5e3c5aa1f4155a24f09b174b00bac40.html
+  #        （翻译示例中的"路虎卫士90"），待人工核对。
+  - canonical: Land Rover Defender 90
+    names:
+      - Defender 90
+      - D90
+      - 卫士90
+  # 来源：https://www.jdmbuysell.com/learn/toyota/land-cruiser/j40/（FJ40 为 40 系首批车型之一）；
+  #       https://en.wikipedia.org/wiki/Toyota_Land_Cruiser_(J40)
+  # FJ40V 来源：语料 fj_027（"1979 Toyota Land Cruiser FJ40V 2dr Hardtop"）
+  # Land Cruiser 40 来源：语料 fj_055（"Land Cruiser 40 / FJ 40"）。系列级：40 系还包含 FJ43、FJ45，
+  #        这些型号另有标准名。
+  # J40 来源：语料 fj_055（"the J40 Series"）；https://www.jdmbuysell.com/learn/toyota/land-cruiser/j40/（J40 为日本市场写法）。
+  #        系列级：J40 同时指 BJ40 等柴油车型，BJ40 在本表中不作为别名。
+  - canonical: 丰田 FJ40
+    names:
+      - FJ40
+      - FJ40V
+      - Land Cruiser 40
+      - J40
+  # 来源：https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60012610/
+  #       （型号代码 FJ25(3900)）；语料 fj_038（"A. FJ25 (1958-59)"）
+  - canonical: 丰田 FJ25
+    names:
+      - FJ25
+  # 来源：https://expeditionmeister.com/info-index/toyota/toyota-land-cruiser-40-series/
+  #       （FJ43 轴距 2,430 mm，中轴距车型）；https://www.jdmbuysell.com/learn/toyota/land-cruiser/j40/
+  # 语料 fj_039（"'79 FJ43 Land Cruiser"）
+  - canonical: 丰田 FJ43
+    names:
+      - FJ43
+  # 来源：https://www.classic.com/m/toyota/land-cruiser/40-series/fj45/lv/（FJ45LV 1963-1967 四门）；
+  #       https://global.toyota/en/mobility/toyota-brand/features/landcruiser/history/evolution/station-wagon.html
+  #       （FJ55 取代 FJ45V 四门货车）；语料 fj_061（"FJ45V 4-door van"）；语料 fj_025（"Vehicle Application：FJ45"）
+  # FJ45LV 来源：语料 fj_042（"FJ45LV Wagon"）；https://www.hagerty.com/media/buying-and-selling/your-handy-1967-80-toyota-fj55-buyers-guide/
+  - canonical: 丰田 FJ45
+    names:
+      - FJ45
+      - FJ45V
+      - FJ45LV
+  # 来源：https://global.toyota/en/mobility/toyota-brand/features/landcruiser/history/evolution/station-wagon.html
+  #       （1967 年 8 月推出 FJ55 站式车）；https://www.classic.com/m/toyota/land-cruiser/fj55/
+  # FJ55V 来源：https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60017153/
+  #       （型号 FJ55V(4700)）；语料 fj_061（"Grade FJ55V_Light Van"）
+  - canonical: 丰田 FJ55
+    names:
+      - FJ55
+      - FJ55V
+  # 来源：https://expeditionmeister.com/info-index/toyota/toyota-land-cruiser-55-series/
+  #       （日本国内 1975 年 1 月起以 FJ56V 取代）；语料 fj_061（"replaced with the FJ56V in January 1975"）
+  - canonical: 丰田 FJ56
+    names:
+      - FJ56
+      - FJ56V
+  # FJ60 来源：https://flexmotor.com/landcruiser-60/landcruiser-60-articles/toyota-land-cruiser-fj60-history-specs-and-images
+  #       （美国版 1981-1987 年款）；语料 fj_069（"The FJ60 is the gasoline version of the Land Cruiser 60 Series"）
+  # FJ60V 来源：https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60013889/
+  # LC60 与 Land Cruiser 60 来源：https://www.jdmbuysell.com/learn/toyota/land-cruiser/j60/（60 系，接替 55 系）；
+  #        语料 fj_072（"LC60"，中文维基）；语料 fj_069（"Land Cruiser 60"）。
+  #        系列级：60 系还包含 BJ60、HJ60、FJ62，LC60 与 Land Cruiser 60 指向 FJ60，需人工复核。
+  # J60 来源：语料 fj_072（"Toyota Land Cruiser J60"）；https://www.jdmbuysell.com/learn/toyota/land-cruiser/j60/
+  #        系列级，同上。
+  - canonical: 丰田 FJ60
+    names:
+      - FJ60
+      - FJ60V
+      - LC60
+      - Land Cruiser 60
+      - J60
+  # FJ62 来源：https://flexmotor.com/landcruiser-60/landcruiser-60-articles/difference-between-fj60-and-fj62
+  #       （美国版 1988-1990 年款）；语料 fj_006（"a 1989 FJ62"）
+  - canonical: 丰田 FJ62
+    names:
+      - FJ62
+  # FJ70 来源：https://www.customwheeloffset.com/1985-Toyota-Land-Cruiser（70 系包括 BJ70、FJ70）；
+  #       语料 fj_032（"FJ70,75,FZJ7#"）；语料 fj_069（"Land Cruiser 70 Series"）。
+  #       系列级：70 系还包含 BJ70、HZJ70 等，Land Cruiser 70 指向 FJ70，需人工复核。
+  - canonical: 丰田 FJ70
+    names:
+      - FJ70
+      - Land Cruiser 70
+  # FJ80 来源：https://www.classic.com/m/toyota/land-cruiser/80-series（美国版 FJ80 使用 3F 发动机）；
+  #       https://www.classic.com/m/toyota/land-cruiser/80-series/fj80/；语料 fj_025（"3F,FJ80"）
+  # LC80 来源：语料 fj_072（"後續 LC80 車型"，中文维基）；Land Cruiser 80 来源：语料 fj_069。
+  #       系列级：80 系还包含 HDJ80、HZJ80、FZJ80，这些写法不在本表。
+  # J80 来源：语料 fj_072（"Toyota Land Cruiser (J80)"，中文维基）；系列级，同上。
+  # FZJ80 来源：语料 fj_038（"O. FZJ80 (1993-97)"）；https://blog.butterclassics.com/blog/land-cruiser-80-buyer-guide
+  #        （1993–97 年 FZJ80）。系列级，同上。
+  - canonical: 丰田 FJ80
+    names:
+      - FJ80
+      - LC80
+      - Land Cruiser 80
+      - J80
+      - FZJ80
+  # 来源：https://en.wikipedia.org/wiki/Toyota_FJ_Cruiser；语料 fj_001（"TOYOTA FJ CRUISER"）
+  - canonical: 丰田 FJ Cruiser
+    names:
+      - FJ Cruiser
+  # 100 系来源：https://www.jdmbuysell.com/learn/toyota/land-cruiser/j100/（1998 年起接替 80 系）；
+  #       https://www.classic.com/m/toyota/land-cruiser/100-series；语料 fj_069、fj_055（"Land Cruiser 100"）。
+  #       100 系没有 FJ 代码，标准名直接用系列名。
+  # UZJ100 来源：https://www.classic.com/m/toyota/land-cruiser/100-series/uzj100/（美国版 1998-2007）；
+  #       语料 fj_063（"Fits 1/98-2007 UZJ100"）、fj_042（"FJ60, FJ62, FJ80 and UZJ100 Series"）。
+  - canonical: 丰田 Land Cruiser 100
+    names:
+      - Land Cruiser 100
+      - UZJ100

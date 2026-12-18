@@ -1,0 +1,428 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 创建 Python 包结构、依赖清单和测试目录（`src/autmod`、`tests/unit`、`tests/properties`、`tests/integration`）": [
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486289851
+      },
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486421065
+      }
+    ],
+    "1.2 实现配置加载与配置哈希": [
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486432551
+      },
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486631509
+      }
+    ],
+    "1.3 检查点：包可以导入，配置文件可以读取，配置哈希在相同输入下稳定": [
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486643487
+      },
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486748885
+      }
+    ],
+    "1. 项目骨架与配置": [
+      {
+        "executionId": "c7c4519c-c702-4f2e-8080-2f3345b313af",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797486748991
+      }
+    ],
+    "2.1 实现 PDF 解析器（pdfplumber），抽取文字和表格，把没有文字的页面标记为 `no_text`": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490122620
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490410562
+      }
+    ],
+    "2.2 实现 DOCX 解析器（python-docx），抽取段落和表格，合并单元格（gridSpan、vMerge）向下填充": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490126875
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490411124
+      }
+    ],
+    "2.3 实现 XLSX 解析器（openpyxl），逐个工作表读取，合并区域向下填充，每个数据行生成一个 `sheet_row` 片段并带上表头键值": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490130996
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490412709
+      }
+    ],
+    "2.4 实现 MD、HTML、TXT、CSV 解析器；文本先按 UTF-8 解码，失败后回退到 GB18030": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490135744
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490412919
+      }
+    ],
+    "2.5 为每个片段记录 `source_name`、`location`（页码、工作表名或段落序号）、`doc_id`、`content_hash`、`segment_type` 和 `heading_path`；解析失败写入批次报告并继续处理其余文件": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797490438526
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491046620
+      }
+    ],
+    "2.7 实现页眉页脚删除：同一文档中在至少三个不同页面重复出现的行被删除": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491076119
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491271671
+      }
+    ],
+    "2.8 实现文本标准化（全角 ASCII 转半角、连续空白合并）和 SKU 编码标准化（去掉空格、横杠、下划线，字母大写）；SKU 的原始写法保存在元数据中": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491084755
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491272017
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797511074457
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516455199
+      }
+    ],
+    "2.11 实现内容哈希去重：相同哈希的文档只入库一次，重复项写入批次报告": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491090041
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491272909
+      }
+    ],
+    "2.6 编写属性测试：表格行保真与来源记录（属性 4）": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491096213
+      },
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491270917
+      }
+    ],
+    "2.9 编写属性测试：标准化的幂等性与规范形式（属性 1）": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491285736
+      }
+    ],
+    "2.12 编写属性测试：去重后每个哈希只保留一份（属性 3）": [
+      {
+        "executionId": "8799fabc-c271-429e-925e-d49d59b14bf6",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797491290343
+      }
+    ],
+    "2.13 实现 PPTX 解析器（python-pptx）：按幻灯片顺序抽取标题与正文文字，表格逐行生成 `table_row` 片段；`location` 为 `slide <n>`；损坏文件抛出明确异常": [
+      {
+        "executionId": "4549995c-459c-45b0-bea6-88ab0b3dc152",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797494117087
+      },
+      {
+        "executionId": "4549995c-459c-45b0-bea6-88ab0b3dc152",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797497561532
+      },
+      {
+        "executionId": "d7b116a3-327d-4927-a7c1-ab62fc5bb93d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797498646502
+      },
+      {
+        "executionId": "d7b116a3-327d-4927-a7c1-ab62fc5bb93d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797498925453
+      }
+    ],
+    "11.13 语料准备：把 `corpus/source_html/` 中零件与价格页面的表格转换为 3 至 5 份 CSV 和 3 至 5 份 XLSX 派生文件，放入 `corpus/raw/`，并在语料清单中记录原始 URL、转换方法和主题；转换脚本保存在仓库中": [
+      {
+        "executionId": "4549995c-459c-45b0-bea6-88ab0b3dc152",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797494123636
+      },
+      {
+        "executionId": "4549995c-459c-45b0-bea6-88ab0b3dc152",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797497562038
+      }
+    ],
+    "2. 源文档解析与清洗（离线链路）": [
+      {
+        "executionId": "4549995c-459c-45b0-bea6-88ab0b3dc152",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797497561928
+      }
+    ],
+    "3.2 实现车型别名表（SQLite 表 `vehicle_alias`）和最长匹配，命中后分别写入标准车型名与命中原词；匹配时忽略大小写、空格和连字符，全角转半角；同一写法不允许指向两个标准名（写入时校验）": [
+      {
+        "executionId": "2c26173f-b025-45b5-a49d-1f7055a8b0c3",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507236750
+      },
+      {
+        "executionId": "2c26173f-b025-45b5-a49d-1f7055a8b0c3",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507400927
+      },
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507879020
+      },
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508231682
+      }
+    ],
+    "3.1 实现知识类别规则：读取 `category_rules.yaml` 的关键词，得分最高的类别胜出，同分按配置顺序，没有命中时为\"未分类\"": [
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507889988
+      },
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508232412
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797511074740
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516455877
+      }
+    ],
+    "3.4 实现生效日期提取（ISO 日期和常见中文日期）；找不到日期时留空，并给知识块加上\"版本未知\"标记": [
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507893216
+      },
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508232897
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797511076346
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516457459
+      }
+    ],
+    "3.5 实现价格口径（含税、不含税、未说明）与安装口径（含安装、仅配件、未说明）抽取；否定模式先于肯定模式判断，找不到时写为\"未说明\"": [
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507896665
+      },
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508233478
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797515544956
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516372006
+      }
+    ],
+    "3.6 实现年款与配置提取：识别\"2019-2022款\"、\"2019年起\"、\"2020年以后\"、\"19-22款\"等写法，解析为年款区间，缺失端为开放；找不到年款时字段为空并标记\"年款未说明\"；配置识别排量（如 2.0T、1.5L）和驱动形式（四驱、两驱、AWD）并标准化，保存原词": [
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797507900982
+      },
+      {
+        "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508234513
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797511076797
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516458106
+      }
+    ],
+    "3.3 实现 SKU 编码识别：由 `sku_prefixes.yaml` 生成正则，只匹配已知前缀，避免把 GT86 这类型号误认为 SKU": [
+      {
+        "executionId": "1b8ae1c6-a182-4fb6-af57-ba29d24c5684",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508610062
+      },
+      {
+        "executionId": "1b8ae1c6-a182-4fb6-af57-ba29d24c5684",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508873903
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797511075559
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516456906
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797562501419
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797562830816
+      }
+    ],
+    "3.7 检查点：用样例文档跑通解析、清洗、分类、价格、日期、年款和配置抽取，确认字段都有值或正确标记为空": [
+      {
+        "executionId": "1b8ae1c6-a182-4fb6-af57-ba29d24c5684",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797508890184
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797511074338
+      },
+      {
+        "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
+        "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
+        "timestamp": 1797516473737
+      },
+      {
+        "executionId": "afb582e6-f8c3-47f1-bfcf-85a79901f7cc",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797518616135
+      },
+      {
+        "executionId": "d0cc1d4f-0a3b-4273-ab1d-9da98e1978ae",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797558411156
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797558625718
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797562498281
+      }
+    ],
+    "3. 分类、元数据、年款与车型别名": [
+      {
+        "executionId": "d0cc1d4f-0a3b-4273-ab1d-9da98e1978ae",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797558411269
+      }
+    ],
+    "4.1 实现章节边界识别：标题开启新章节，知识块不跨越章节，并记录 `heading_path`": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797562852442
+      }
+    ],
+    "4.2 实现编号步骤与警告附着：编号步骤是不可拆分的原子单位，警告附着在前一步骤上并放在步骤文字之前": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797563116345
+      }
+    ],
+    "4.3 实现表格与工作表分组：每组最多 `table_rows_per_chunk` 行，每组重复表头，带价格的行与表头放在同一组": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797563815880
+      }
+    ]
+  }
+}

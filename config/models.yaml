@@ -1,0 +1,21 @@
+# 模型配置
+backend: "ollama"  # 可选: "ollama" 或 "openai"
+
+# Ollama 配置（backend: ollama 时生效）
+ollama:
+  host: "http://localhost:11434"
+  chat_model: "qwen2.5:7b-instruct"      # 对话模型
+  embedding_model: "bge-m3:latest"        # 向量模型
+  embedding_dim: 1024                     # 向量维度（自动获取）
+
+# OpenAI 兼容接口配置（backend: openai 时生效）
+openai:
+  base_url: "https://api.openai.com/v1"   # 或其它兼容接口地址
+  api_key: "${OPENAI_API_KEY}"            # 从环境变量读取
+  chat_model: "gpt-4"                     # 对话模型
+  embedding_model: "text-embedding-3-large" # 向量模型
+
+# 本地模型路径（用于离线部署）
+local_models:
+  reranker_dir: "models/bge-reranker-v2-m3"  # CrossEncoder 重排模型
+  embedding_cache_dir: "models/bge-m3"       # 向量模型缓存
