@@ -250,7 +250,7 @@ def test_selector_skips_incomplete_old_and_nested_folders(tmp_path, monkeypatch)
     (nested / "report.json").write_text(
         json.dumps(_current_report("run_a", with_faithfulness=True), ensure_ascii=False), encoding="utf-8"
     )
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EVAL_REPORTS_DIR", str(tmp_path / "artifacts" / "eval_reports"))
     at = _open_eval_page_only()
 
     assert not at.exception
@@ -264,7 +264,7 @@ def test_selector_skips_incomplete_old_and_nested_folders(tmp_path, monkeypatch)
 def test_no_complete_report_shows_one_warning(tmp_path, monkeypatch):
     """目录里没有完整报告时只显示一条提示，不显示选择框和指标。"""
     _write_report(tmp_path, "20990103-test", _old_report())
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EVAL_REPORTS_DIR", str(tmp_path / "artifacts" / "eval_reports"))
     at = _open_eval_page_only()
 
     assert not at.exception
@@ -276,7 +276,7 @@ def test_no_complete_report_shows_one_warning(tmp_path, monkeypatch):
 def test_synthetic_current_report_shows_its_own_numbers(tmp_path, monkeypatch):
     """数字不同的当前口径报告：页面显示报告里的数字，不显示固定值或 0。"""
     _write_report(tmp_path, "20990101-dev", _current_report("20990101-dev", with_faithfulness=True))
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EVAL_REPORTS_DIR", str(tmp_path / "artifacts" / "eval_reports"))
     at = _open_eval_page("20990101-dev")
 
     assert not at.exception
@@ -297,7 +297,7 @@ def test_synthetic_current_report_shows_its_own_numbers(tmp_path, monkeypatch):
 def test_category_without_values_is_hidden_and_empty_cells_are_blank(tmp_path, monkeypatch):
     """某类别没有任何指标值时整行不显示；有部分值的行只显示有值的单元格，空单元格不写文字。"""
     _write_report(tmp_path, "20990101-dev", _current_report("20990101-dev", with_faithfulness=True))
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EVAL_REPORTS_DIR", str(tmp_path / "artifacts" / "eval_reports"))
     at = _open_eval_page("20990101-dev")
 
     markdown = _table_lines(at)
@@ -311,7 +311,7 @@ def test_category_without_values_is_hidden_and_empty_cells_are_blank(tmp_path, m
 def test_degenerate_interval_is_not_shown(tmp_path, monkeypatch):
     """上下界相同的置信区间不显示，只显示数值和样本量。"""
     _write_report(tmp_path, "20990101-dev", _current_report("20990101-dev", with_faithfulness=True))
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EVAL_REPORTS_DIR", str(tmp_path / "artifacts" / "eval_reports"))
     at = _open_eval_page("20990101-dev")
 
     markdown = _table_lines(at)
@@ -322,7 +322,7 @@ def test_degenerate_interval_is_not_shown(tmp_path, monkeypatch):
 def test_report_without_faithfulness_shows_no_zero(tmp_path, monkeypatch):
     """没有运行忠实度判定的当前口径报告：忠实度与陈述数不显示，也不显示 0。"""
     _write_report(tmp_path, "20990102-dev", _current_report("20990102-dev", with_faithfulness=False))
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EVAL_REPORTS_DIR", str(tmp_path / "artifacts" / "eval_reports"))
     at = _open_eval_page("20990102-dev")
 
     assert not at.exception

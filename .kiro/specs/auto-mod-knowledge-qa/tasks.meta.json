@@ -1685,6 +1685,13 @@
         "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
         "timestamp": 1797765611128
       }
+    ],
+    "13.14 Streamlit 云端部署准备：把当前索引构建（仅 latest）纳入版本库；让应用不依赖可编辑安装即可导入 autmod 包；索引、配置与语料路径以仓库根为基准；密钥可从 Streamlit Secrets 读取；在干净环境中验证应用可以启动并渲染页面，且缺少密钥时不会在启动时崩溃": [
+      {
+        "executionId": "140069b8-6747-4f2f-bc9b-14d620509e81",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797768401711
+      }
     ]
   }
 }

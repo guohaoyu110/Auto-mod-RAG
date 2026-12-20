@@ -1,0 +1,10 @@
+{
+  "build_id": "20261220_194513",
+  "created_at": "2026-12-20T19:45:13.206027",
+  "pipeline_config_hash": "fd799221f7328e3f8888a0086a06f37012b108a2ef3f5c26a2831b840a4405ba",
+  "embedding_model": "text-embedding-v3",
+  "embedding_dim": 1024,
+  "corpus_manifest_version": "2026-demo-04",
+  "chunk_count": 891,
+  "failed_count": 0
+}

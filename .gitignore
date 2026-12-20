@@ -37,5 +37,8 @@ artifacts/embed_cache.sqlite
 artifacts/traces/
 
 # ---- 派生产物：含知识块原文与向量，不入库（可由语料与 API 重新生成）----
-artifacts/index_builds/
+# 例外：当前构建 latest 入库，供 Streamlit Community Cloud 部署使用。
+# 历史归档构建、exp_*、pre_* 目录仍不入库。
+artifacts/index_builds/*
+!artifacts/index_builds/latest/
 artifacts/checkpoints/

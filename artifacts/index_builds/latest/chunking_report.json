@@ -1,0 +1,720 @@
+{
+  "params": {
+    "target_chars": 450,
+    "overlap_chars": 60,
+    "max_chars": 3600,
+    "table_rows_per_chunk": 8
+  },
+  "totals": {
+    "chunk_count": 891,
+    "document_count": 52,
+    "oversize_count": 0,
+    "length": {
+      "count": 891,
+      "min": 1,
+      "max": 3599,
+      "median": 421,
+      "mean": 507.65
+    }
+  },
+  "by_document": {
+    "f2abeab53bd7eab1": {
+      "source_name": "fj_001_pdf_bodyarmor_bumper_install.pdf",
+      "chunk_count": 24,
+      "oversize_count": 0,
+      "length": {
+        "count": 24,
+        "min": 120,
+        "max": 1590,
+        "median": 441.0,
+        "mean": 530.67
+      }
+    },
+    "aa0c58fe7600d3f9": {
+      "source_name": "fj_002_pdf_bodyarmor_winch_plate_install.pdf",
+      "chunk_count": 15,
+      "oversize_count": 0,
+      "length": {
+        "count": 15,
+        "min": 24,
+        "max": 884,
+        "median": 239,
+        "mean": 272.53
+      }
+    },
+    "f18f51019db4b6a5": {
+      "source_name": "fj_003_pdf_fj_cruiser_tube_bumper_install.pdf",
+      "chunk_count": 49,
+      "oversize_count": 0,
+      "length": {
+        "count": 49,
+        "min": 7,
+        "max": 543,
+        "median": 177,
+        "mean": 202.63
+      }
+    },
+    "96769e1ee5d94aa0": {
+      "source_name": "fj_004_pdf_fj40_front_disc_brake_conversion.pdf",
+      "chunk_count": 26,
+      "oversize_count": 0,
+      "length": {
+        "count": 26,
+        "min": 46,
+        "max": 553,
+        "median": 276.0,
+        "mean": 300.42
+      }
+    },
+    "be0a50d9402aae68": {
+      "source_name": "fj_005_pdf_1969_fj40_restored_sales.pdf",
+      "chunk_count": 9,
+      "oversize_count": 0,
+      "length": {
+        "count": 9,
+        "min": 103,
+        "max": 1505,
+        "median": 396,
+        "mean": 621.56
+      }
+    },
+    "9c0089fdea1350a0": {
+      "source_name": "fj_006_pdf_tlca_restoring_budget.pdf",
+      "chunk_count": 25,
+      "oversize_count": 0,
+      "length": {
+        "count": 25,
+        "min": 35,
+        "max": 1261,
+        "median": 447,
+        "mean": 505.56
+      }
+    },
+    "fe04db5ff4cfc12b": {
+      "source_name": "fj_025_pdf_toyota_gr_fj40_revival_parts.pdf",
+      "chunk_count": 25,
+      "oversize_count": 0,
+      "length": {
+        "count": 25,
+        "min": 1,
+        "max": 2982,
+        "median": 895,
+        "mean": 1238.44
+      }
+    },
+    "a34dc78cdbd5ee71": {
+      "source_name": "fj_026_pdf_toyota_land_cruiser_fj_spec_sheet.pdf",
+      "chunk_count": 25,
+      "oversize_count": 0,
+      "length": {
+        "count": 25,
+        "min": 38,
+        "max": 687,
+        "median": 426,
+        "mean": 428.68
+      }
+    },
+    "8a900fd8a16b5dce": {
+      "source_name": "fj_027_pdf_1979_fj40_valuation_report.pdf",
+      "chunk_count": 12,
+      "oversize_count": 0,
+      "length": {
+        "count": 12,
+        "min": 78,
+        "max": 766,
+        "median": 479.0,
+        "mean": 423.0
+      }
+    },
+    "a3a6e8490443c312": {
+      "source_name": "fj_028_pdf_1974_land_cruiser_fj40_profile.pdf",
+      "chunk_count": 12,
+      "oversize_count": 0,
+      "length": {
+        "count": 12,
+        "min": 78,
+        "max": 766,
+        "median": 481.5,
+        "mean": 419.33
+      }
+    },
+    "97baa398259e726e": {
+      "source_name": "fj_029_pdf_2026_land_cruiser_fj_brochure.pdf",
+      "chunk_count": 25,
+      "oversize_count": 0,
+      "length": {
+        "count": 25,
+        "min": 38,
+        "max": 687,
+        "median": 439,
+        "mean": 443.4
+      }
+    },
+    "fb84c94af2f7d83f": {
+      "source_name": "fj_032_pdf_toyota_gr_fj60_revival_parts.pdf",
+      "chunk_count": 12,
+      "oversize_count": 0,
+      "length": {
+        "count": 12,
+        "min": 1,
+        "max": 3599,
+        "median": 350.0,
+        "mean": 1166.08
+      }
+    },
+    "95d7c0866c93ea12": {
+      "source_name": "fj_038_md_advanceadapters_transmission_fj40.md",
+      "chunk_count": 34,
+      "oversize_count": 0,
+      "length": {
+        "count": 34,
+        "min": 57,
+        "max": 1554,
+        "median": 571.5,
+        "mean": 584.0
+      }
+    },
+    "7193f1f437fe3d2f": {
+      "source_name": "fj_039_md_ccot_fj40_body_parts.md",
+      "chunk_count": 84,
+      "oversize_count": 0,
+      "length": {
+        "count": 84,
+        "min": 100,
+        "max": 977,
+        "median": 412.5,
+        "mean": 416.6
+      }
+    },
+    "51ff5f1e42fa40a9": {
+      "source_name": "fj_060_md_toyota_global_fj60_history.md",
+      "chunk_count": 13,
+      "oversize_count": 0,
+      "length": {
+        "count": 13,
+        "min": 33,
+        "max": 623,
+        "median": 360,
+        "mean": 362.54
+      }
+    },
+    "f674cef9dbe77519": {
+      "source_name": "fj_041_txt_lcr_1966_fj40_restoration.txt",
+      "chunk_count": 32,
+      "oversize_count": 0,
+      "length": {
+        "count": 32,
+        "min": 209,
+        "max": 698,
+        "median": 413.5,
+        "mean": 411.47
+      }
+    },
+    "8e88d1d2d2900fb5": {
+      "source_name": "fj_042_txt_sor_fj60_fuel_tank_parts.txt",
+      "chunk_count": 70,
+      "oversize_count": 0,
+      "length": {
+        "count": 70,
+        "min": 62,
+        "max": 2212,
+        "median": 418.5,
+        "mean": 559.21
+      }
+    },
+    "418a5a46d0b5cff7": {
+      "source_name": "fj_061_txt_toyota_global_fj55_history.txt",
+      "chunk_count": 7,
+      "oversize_count": 0,
+      "length": {
+        "count": 7,
+        "min": 191,
+        "max": 968,
+        "median": 404,
+        "mean": 483.29
+      }
+    },
+    "ff566c16b5b8c575": {
+      "source_name": "fj_072_txt_zh_wiki_landcruiser.txt",
+      "chunk_count": 5,
+      "oversize_count": 0,
+      "length": {
+        "count": 5,
+        "min": 376,
+        "max": 447,
+        "median": 380,
+        "mean": 403.6
+      }
+    },
+    "9b0c2f84b66c6faa": {
+      "source_name": "fj_044_docx_corsetti_restore_cost.docx",
+      "chunk_count": 19,
+      "oversize_count": 0,
+      "length": {
+        "count": 19,
+        "min": 161,
+        "max": 459,
+        "median": 319,
+        "mean": 305.0
+      }
+    },
+    "149a08459962c902": {
+      "source_name": "fj_046_docx_ccot_fj40_restoration_process.docx",
+      "chunk_count": 41,
+      "oversize_count": 0,
+      "length": {
+        "count": 41,
+        "min": 119,
+        "max": 2894,
+        "median": 387,
+        "mean": 485.95
+      }
+    },
+    "a54fd7f2f7ff5376": {
+      "source_name": "fj_068_docx_corsetti_fj60_vs_fj62_lift.docx",
+      "chunk_count": 11,
+      "oversize_count": 0,
+      "length": {
+        "count": 11,
+        "min": 108,
+        "max": 867,
+        "median": 422,
+        "mean": 431.82
+      }
+    },
+    "f8b75d22cb6e2c28": {
+      "source_name": "fj_069_docx_flexmotor_fj60_history_specs.docx",
+      "chunk_count": 69,
+      "oversize_count": 0,
+      "length": {
+        "count": 69,
+        "min": 228,
+        "max": 1007,
+        "median": 421,
+        "mean": 424.71
+      }
+    },
+    "479d7a177dae0bb6": {
+      "source_name": "fj_071_docx_corsetti_fj60_buyers_guide.docx",
+      "chunk_count": 21,
+      "oversize_count": 0,
+      "length": {
+        "count": 21,
+        "min": 7,
+        "max": 761,
+        "median": 326,
+        "mean": 312.05
+      }
+    },
+    "bde553836a0360e6": {
+      "source_name": "fj_054_pptx_restoring_fj40_guide.pptx",
+      "chunk_count": 32,
+      "oversize_count": 0,
+      "length": {
+        "count": 32,
+        "min": 10,
+        "max": 903,
+        "median": 443.0,
+        "mean": 421.59
+      }
+    },
+    "9e8bc942b234fb84": {
+      "source_name": "fj_055_pptx_flexmotor_fj40_review.pptx",
+      "chunk_count": 85,
+      "oversize_count": 0,
+      "length": {
+        "count": 85,
+        "min": 82,
+        "max": 957,
+        "median": 432,
+        "mean": 438.33
+      }
+    },
+    "7432e711e9a2c8df": {
+      "source_name": "fj_056_pptx_shocksurplus_dobinsons_fj40.pptx",
+      "chunk_count": 38,
+      "oversize_count": 0,
+      "length": {
+        "count": 38,
+        "min": 257,
+        "max": 1282,
+        "median": 425.0,
+        "mean": 452.37
+      }
+    },
+    "0ca6062ae644d0e2": {
+      "source_name": "fj_063_csv_sor_front_axle_parts.csv",
+      "chunk_count": 3,
+      "oversize_count": 0,
+      "length": {
+        "count": 3,
+        "min": 864,
+        "max": 1858,
+        "median": 1591,
+        "mean": 1437.67
+      }
+    },
+    "8de700f0020ed978": {
+      "source_name": "fj_064_csv_sor_engine_block_parts.csv",
+      "chunk_count": 9,
+      "oversize_count": 0,
+      "length": {
+        "count": 9,
+        "min": 646,
+        "max": 1776,
+        "median": 1698,
+        "mean": 1577.78
+      }
+    },
+    "f679e12cc93eb050": {
+      "source_name": "fj_065_csv_sor_fuel_tank_parts.csv",
+      "chunk_count": 5,
+      "oversize_count": 0,
+      "length": {
+        "count": 5,
+        "min": 1070,
+        "max": 2963,
+        "median": 1759,
+        "mean": 1850.8
+      }
+    },
+    "0f266e77f4543078": {
+      "source_name": "fj_066_xlsx_sor_front_axle_wheel_stud.xlsx",
+      "chunk_count": 4,
+      "oversize_count": 0,
+      "length": {
+        "count": 4,
+        "min": 536,
+        "max": 1731,
+        "median": 1611.5,
+        "mean": 1372.5
+      }
+    },
+    "ea383e0412b73a4b": {
+      "source_name": "fj_067_xlsx_sor_engine_ring_set.xlsx",
+      "chunk_count": 6,
+      "oversize_count": 0,
+      "length": {
+        "count": 6,
+        "min": 247,
+        "max": 1677,
+        "median": 1593.0,
+        "mean": 1373.0
+      }
+    },
+    "3d6cc4f03f2691cd": {
+      "source_name": "fj_070_xlsx_sor_front_axle_other_parts.xlsx",
+      "chunk_count": 4,
+      "oversize_count": 0,
+      "length": {
+        "count": 4,
+        "min": 820,
+        "max": 2141,
+        "median": 1719.5,
+        "mean": 1600.0
+      }
+    },
+    "66201b4376f34acf": {
+      "source_name": "fj_073_csv_mock_parts_1.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 598,
+        "max": 723,
+        "median": 660.5,
+        "mean": 660.5
+      }
+    },
+    "43fb0d45811f855b": {
+      "source_name": "fj_074_csv_mock_parts_2.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 598,
+        "max": 723,
+        "median": 660.5,
+        "mean": 660.5
+      }
+    },
+    "29237c61e4ddb2a4": {
+      "source_name": "fj_075_csv_mock_parts_3.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 598,
+        "max": 723,
+        "median": 660.5,
+        "mean": 660.5
+      }
+    },
+    "c29702c959eae23c": {
+      "source_name": "fj_076_xlsx_mock_parts_1.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 619,
+        "max": 747,
+        "median": 683.0,
+        "mean": 683.0
+      }
+    },
+    "7aea3d277277e589": {
+      "source_name": "fj_077_xlsx_mock_parts_2.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 619,
+        "max": 747,
+        "median": 683.0,
+        "mean": 683.0
+      }
+    },
+    "481e7dd7ad35f838": {
+      "source_name": "fj_078_csv_mock_parts_4.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 621,
+        "max": 727,
+        "median": 674.0,
+        "mean": 674.0
+      }
+    },
+    "ded5c7055943896d": {
+      "source_name": "fj_079_csv_mock_parts_5.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 621,
+        "max": 727,
+        "median": 674.0,
+        "mean": 674.0
+      }
+    },
+    "51eead065a2d7a92": {
+      "source_name": "fj_080_csv_mock_parts_6.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 621,
+        "max": 727,
+        "median": 674.0,
+        "mean": 674.0
+      }
+    },
+    "1cb7a0199dac5b49": {
+      "source_name": "fj_081_xlsx_mock_parts_3.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 642,
+        "max": 751,
+        "median": 696.5,
+        "mean": 696.5
+      }
+    },
+    "57ad4d8fc3e38828": {
+      "source_name": "fj_082_xlsx_mock_parts_4.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 642,
+        "max": 751,
+        "median": 696.5,
+        "mean": 696.5
+      }
+    },
+    "4d35cca9e0a76f96": {
+      "source_name": "fj_083_xlsx_mock_parts_5.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 642,
+        "max": 751,
+        "median": 696.5,
+        "mean": 696.5
+      }
+    },
+    "2d8b97bd57ad0621": {
+      "source_name": "fj_084_csv_mock_parts_7.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 621,
+        "max": 727,
+        "median": 674.0,
+        "mean": 674.0
+      }
+    },
+    "30b39b2092a38bd8": {
+      "source_name": "fj_085_csv_mock_parts_8.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 621,
+        "max": 727,
+        "median": 674.0,
+        "mean": 674.0
+      }
+    },
+    "ebb5fa1607c21a36": {
+      "source_name": "fj_086_xlsx_mock_parts_6.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 642,
+        "max": 751,
+        "median": 696.5,
+        "mean": 696.5
+      }
+    },
+    "f092b07935d1ba69": {
+      "source_name": "fj_087_xlsx_mock_parts_7.xlsx",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 642,
+        "max": 751,
+        "median": 696.5,
+        "mean": 696.5
+      }
+    },
+    "86107f608529cf6b": {
+      "source_name": "demo_088_csv_shop_price_list.csv",
+      "chunk_count": 2,
+      "oversize_count": 0,
+      "length": {
+        "count": 2,
+        "min": 145,
+        "max": 1164,
+        "median": 654.5,
+        "mean": 654.5
+      }
+    },
+    "6da4e53947f87fae": {
+      "source_name": "demo_089_xlsx_fitment_table.xlsx",
+      "chunk_count": 1,
+      "oversize_count": 0,
+      "length": {
+        "count": 1,
+        "min": 734,
+        "max": 734,
+        "median": 734,
+        "mean": 734.0
+      }
+    },
+    "e12b6afeb3836082": {
+      "source_name": "demo_090_md_brk1234a_install_guide.md",
+      "chunk_count": 4,
+      "oversize_count": 0,
+      "length": {
+        "count": 4,
+        "min": 44,
+        "max": 296,
+        "median": 64.0,
+        "mean": 117.0
+      }
+    },
+    "af9437e845d8f496": {
+      "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+      "chunk_count": 3,
+      "oversize_count": 0,
+      "length": {
+        "count": 3,
+        "min": 45,
+        "max": 185,
+        "median": 73,
+        "mean": 101.0
+      }
+    }
+  },
+  "by_category": {
+    "车型适配": {
+      "chunk_count": 42,
+      "oversize_count": 0,
+      "length": {
+        "count": 42,
+        "min": 1,
+        "max": 1701,
+        "median": 414.5,
+        "mean": 453.81
+      }
+    },
+    "SKU 查询": {
+      "chunk_count": 102,
+      "oversize_count": 0,
+      "length": {
+        "count": 102,
+        "min": 108,
+        "max": 3599,
+        "median": 751.0,
+        "mean": 1111.7
+      }
+    },
+    "报价规则": {
+      "chunk_count": 84,
+      "oversize_count": 0,
+      "length": {
+        "count": 84,
+        "min": 88,
+        "max": 1425,
+        "median": 404.5,
+        "mean": 429.43
+      }
+    },
+    "安装指导": {
+      "chunk_count": 143,
+      "oversize_count": 0,
+      "length": {
+        "count": 143,
+        "min": 8,
+        "max": 2963,
+        "median": 376,
+        "mean": 420.37
+      }
+    },
+    "故障排查": {
+      "chunk_count": 41,
+      "oversize_count": 0,
+      "length": {
+        "count": 41,
+        "min": 45,
+        "max": 1261,
+        "median": 420,
+        "mean": 415.0
+      }
+    },
+    "未分类": {
+      "chunk_count": 479,
+      "oversize_count": 0,
+      "length": {
+        "count": 479,
+        "min": 1,
+        "max": 2212,
+        "median": 415,
+        "mean": 431.44
+      }
+    }
+  },
+  "by_kind": {
+    "prose": 749,
+    "step": 53,
+    "table_group": 89
+  },
+  "oversize": []
+}

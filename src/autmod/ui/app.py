@@ -10,21 +10,44 @@ Provides pages for:
 from __future__ import annotations
 
 import json
+import os
+import sys
 from pathlib import Path
 from typing import Any
 
-import streamlit as st
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+# Streamlit Community Cloud 只安装 requirements.txt，不执行 pip install -e，所以必须在导入 autmod 之前
+# 把 src 加入导入路径。app.py 位于 src/autmod/ui/，src 是它所在目录的上两级（scripts/ 中也是这样做的）。
+SRC_DIR = Path(__file__).resolve().parents[2]
+REPO_ROOT = SRC_DIR.parent
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
-from autmod.config import load_config
-from autmod.corpus_manifest import load_manifest
-from autmod.ingest.index_build import IndexBuild
-from autmod.envfile import load_env_file
-from autmod.query.rag import QAEngine, QAResult, build_engine
+import streamlit as st  # noqa: E402
+import plotly.graph_objects as go  # noqa: E402
+from plotly.subplots import make_subplots  # noqa: E402
+
+from autmod.config import AppConfig, load_config  # noqa: E402
+from autmod.corpus_manifest import load_manifest  # noqa: E402
+from autmod.ingest.index_build import IndexBuild  # noqa: E402
+from autmod.envfile import load_env_file  # noqa: E402
+from autmod.query.rag import QAEngine, QAResult, build_engine  # noqa: E402
+from autmod.ui.deploy import (  # noqa: E402
+    copy_secrets_to_env,
+    missing_api_key_names,
+    missing_key_message,
+    resolve_repo_paths,
+)
+
+# 仓库内的数据路径都以仓库根为基准，不依赖启动时的工作目录。
+INDEX_BUILD_DIR = REPO_ROOT / "artifacts" / "index_builds" / "latest"
+# 环境变量 EVAL_REPORTS_DIR 只供测试指向合成报告目录；线上不设置，使用仓库里的报告。
+EVAL_REPORTS_DIR = Path(os.environ.get("EVAL_REPORTS_DIR") or REPO_ROOT / "artifacts" / "eval_reports")
 
 # Streamlit 不经过 cli.py，需要自己加载 .env（环境里已有的变量不会被覆盖）
 load_env_file()
+# Streamlit Community Cloud 的密钥写在 Secrets 里。这里写入环境变量，供 config/models.yaml 的 ${VAR} 占位符读取。
+# 只写入缺失的变量，不打印值。本地没有 secrets.toml 时静默跳过。
+copy_secrets_to_env(st.secrets)
 
 # Page configuration
 st.set_page_config(
@@ -53,7 +76,7 @@ def load_data():
         st.session_state.manifest = load_manifest()
         
         # Load index build
-        index_dir = Path("artifacts/index_builds/latest")
+        index_dir = INDEX_BUILD_DIR
         if index_dir.exists():
             st.session_state.index_build = IndexBuild.load(index_dir)
         
@@ -92,14 +115,25 @@ def format_configurations(configs: tuple[str, ...]) -> str:
 @st.cache_resource(show_spinner="正在建立检索（首次约需几秒）...")
 def get_engine(build_id: str, _index_build: Any, _config: Any) -> QAEngine:
     """按索引构建版本缓存问答引擎。重新入库后 build_id 变化，会自动重建。"""
-    return build_engine(_index_build, _config)
+    return build_engine(_index_build, resolve_repo_paths(_config, REPO_ROOT))
+
+
+def _api_keys_ready(config: AppConfig) -> bool:
+    """接口密钥都已配置时返回 True。缺少时在页面上提示变量名，且不调用任何模型。"""
+    missing = missing_api_key_names(config)
+    if missing:
+        st.error(missing_key_message(missing))
+        return False
+    return True
 
 
 def ask_question(question: str) -> QAResult | None:
-    """用当前索引回答问题。索引或配置没有加载时在页面上提示并返回 None。"""
+    """用当前索引回答问题。索引、配置或密钥不可用时在页面上提示并返回 None。"""
     index_build, config = st.session_state.index_build, st.session_state.config
     if index_build is None or config is None:
         st.error("索引或配置未加载，请点击侧边栏的“刷新数据”。")
+        return None
+    if not _api_keys_ready(config):
         return None
     try:
         engine = get_engine(index_build.build_id, index_build, config)
@@ -755,11 +789,11 @@ elif page == "语料浏览":
         
         # Show sample chunk if available
         if st.session_state.index_build:
-            chunks_dir = Path("artifacts/index_builds/latest/chunks.jsonl")
-            if chunks_dir.exists():
+            chunks_path = INDEX_BUILD_DIR / "chunks.jsonl"
+            if chunks_path.exists():
                 st.markdown("#### 示例知识块")
                 sample_chunks = []
-                with open(chunks_dir, "r", encoding="utf-8") as f:
+                with open(chunks_path, "r", encoding="utf-8") as f:
                     for i, line in enumerate(f):
                         if i >= 3:  # Show first 3 chunks
                             break
@@ -991,7 +1025,7 @@ elif page == "Demo 模式":
     }
 
     # Run demo button
-    if st.button("🚀 开始演示", use_container_width=True, type="primary"):
+    if st.button("🚀 开始演示", use_container_width=True, type="primary") and _api_keys_ready(st.session_state.config):
         selected = [
             q for q in DEMO_QUESTIONS
             if demo_category == "全部类别" or q["category"] == category_map.get(demo_category)
@@ -1034,7 +1068,7 @@ elif page == "评测结果":
     st.title("📈 评测结果")
     st.markdown("查看 RAG 系统的评测指标和性能表现。")
 
-    reports = list_eval_reports(Path("artifacts/eval_reports"))
+    reports = list_eval_reports(EVAL_REPORTS_DIR)
     if not reports:
         st.warning("⚠️ 没有可显示的完整评测报告。请先运行评测。")
         st.stop()

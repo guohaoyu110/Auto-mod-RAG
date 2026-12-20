@@ -1,3 +1,9 @@
+# Streamlit Community Cloud 只读取本文件安装依赖，不执行 pip install -e。
+# 问答界面（src/autmod/ui/app.py）导入时实际加载的包：streamlit、plotly、numpy、pyyaml、jieba、rank-bm25、
+# httpx、langchain-openai、langchain-ollama、pdfplumber、python-docx、python-pptx、openpyxl。
+# fastapi、uvicorn 只供 HTTP 接口（src/autmod/api）使用；hypothesis、pytest、reportlab 只用于测试。
+# 这些包都保留在本文件中，本地安装与云端安装使用同一份依赖清单。
+
 # 运行时依赖
 fastapi>=0.104.0
 uvicorn>=0.24.0
