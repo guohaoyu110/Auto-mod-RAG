@@ -183,6 +183,11 @@ def _load_run_eval() -> Any:
     return module
 
 
+def _mtime_or_none(path: Path) -> int | None:
+    """文件不存在时返回 None。向量缓存已在任务 13.12 中删除，测试仍要确认它没有被新建或改写。"""
+    return path.stat().st_mtime_ns if path.exists() else None
+
+
 def _real_artifacts_state() -> dict[str, Any]:
     """真实 artifacts/ 下与入库、问答、评测有关的内容。测试前后必须相同。"""
     root = PROJECT_ROOT / "artifacts"
@@ -190,7 +195,7 @@ def _real_artifacts_state() -> dict[str, Any]:
         "index_builds": sorted(p.name for p in (root / "index_builds").iterdir()),
         "latest_build_json": (root / "index_builds" / "latest" / "build.json").read_bytes(),
         "eval_reports": sorted(p.name for p in (root / "eval_reports").iterdir()),
-        "embed_cache_mtime": (root / "embed_cache.sqlite").stat().st_mtime_ns,
+        "embed_cache_mtime": _mtime_or_none(root / "embed_cache.sqlite"),
     }
 
 

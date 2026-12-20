@@ -1,6 +1,6 @@
 """语料切块长度的分布测试（任务 4.5，需求 4.6）。
 
-用 corpus/raw 的 35 份源文档经完整的 build_chunks 切块。上限 max_chars 从 config/pipeline.yaml 读取，
+用 corpus/raw 中的全部源文档经完整的 build_chunks 切块。上限 max_chars 从 config/pipeline.yaml 读取，
 本文件不写死任何数值，因此改动配置后测试仍然有效。检查项：
 
 - 标记为 oversize 的知识块恰好是长度超过 max_chars 的块；

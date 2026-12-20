@@ -582,11 +582,9 @@ def test_no_stage_raised_an_exception(checkpoint: CheckpointResult) -> None:
 
 
 def test_only_image_only_pdfs_produce_no_segments(checkpoint: CheckpointResult) -> None:
+    # 原来期望 fj_033、fj_053 两份纯图片扫描件没有片段。两份已于任务 13.12 从语料中删除，清单里不再有无片段的文档。
     empty = sorted(doc.file for doc in checkpoint.docs if doc.parsed_segments == 0 and doc.parse_error is None)
-    assert empty == [
-        "fj_033_pdf_2f_emission_control_repair_fj40.pdf",
-        "fj_053_pdf_fj_cruiser_product_reference_guide.pdf",
-    ]
+    assert empty == []
     for name in empty:
         doc = next(d for d in checkpoint.docs if d.file == name)
         assert doc.fmt == "pdf"

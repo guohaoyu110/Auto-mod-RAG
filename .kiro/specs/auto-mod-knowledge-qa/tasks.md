@@ -266,6 +266,9 @@
   - [x] 13.11 公开发布准备：完成 13.10 剩余的归档与无引用代码移动；添加 MIT 许可证（仅代码）；在 setup.py 填入作者与提交邮箱；写明语料为作者已获授权的第三方资料并补充 CC BY-SA 署名；脱敏第三方页面中的令牌样式字符串与本机绝对路径；确认密钥值不出现在将提交的文件与历史中
     - **现状：** 已完成。新增 MIT 许可证（仅代码）；setup.py 填入作者与提交邮箱（Haoyu Guo，haoyuguo@usc.edu）；语料授权说明写入 manifest、README 与项目报告，维基百科条目注明 CC BY-SA 4.0 署名；第三方页面中的令牌样式字符串已脱敏，本机绝对路径已替换；密钥模式扫描与暂存区扫描均无命中（仅测试假值）。提交前已取消跟踪 61 个缓存与 .DS_Store 文件。
     - _Requirements: 13.5, 14.10_
+  - [x] 13.12 删除缓存文件与无用语料：删除可再生成的缓存（__pycache__、.pytest_cache、.DS_Store、artifacts/embed_cache.sqlite）；删除不产生知识块、且不被演示或评测引用的语料（corpus/raw/fj_033、fj_053 两份扫描 PDF；corpus/source_html/fj_018，没有对应的 raw 文件且未被引用）；同步清单与文档中的文档数量
+    - **现状：** 已完成。删除缓存 18 项（11 个 __pycache__、1 个 .pytest_cache、5 个 .DS_Store、artifacts/embed_cache.sqlite）；删除 corpus/raw/fj_033、fj_053 两份扫描 PDF 与 corpus/source_html/fj_018；清单 54 条改为 52 条；文档数字同步（52 份、公开 33 份、合成 19 份占 37%）。索引未重建，批次报告仍列 54 份（历史记录）。测试 1376 通过、3 跳过；追溯检查通过。保留 .venv、src/autmod_rag.egg-info 与 src/autmod/ui/app.py.bak* 文件，待作者决定。
+    - _Requirements: 12.1, 12.2_
 
 - [x] 14. Streamlit 用户界面
   - [x] 14.1 创建 Streamlit 应用：`src/autmod/ui/app.py`，包含问答界面、语料浏览、索引状态等页面
@@ -453,7 +456,7 @@
   {"id": 30, "tasks": ["20.1"]},
   {"id": 31, "tasks": ["20.2"]},
   {"id": 32, "tasks": ["20.4", "21.1", "21.2", "21.3"]},
-  {"id": 33, "tasks": ["13.8", "13.9", "13.10", "13.11"]}
+  {"id": 33, "tasks": ["13.8", "13.9", "13.10", "13.11", "13.12"]}
 ]
 }
 ```

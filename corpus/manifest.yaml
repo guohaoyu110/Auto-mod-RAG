@@ -91,20 +91,6 @@ documents:
     document_name: "Toyota GR FJ60 Revival Parts"
     themes:
       - SKU表
-  - source_name: fj_033_pdf_2f_emission_control_repair_fj40
-    file_path: fj_033_pdf_2f_emission_control_repair_fj40.pdf
-    file_type: pdf
-    source_url: "https://www.serie4.be/_media/manuel-de-reparation-emission-control-moteur-2f-toyota-fj4-81-document-pdf-en-anglais.pdf"
-    document_name: "2F Emission Control Repair FJ40"
-    themes:
-      - 故障排查
-  - source_name: fj_053_pdf_fj_cruiser_product_reference_guide
-    file_path: fj_053_pdf_fj_cruiser_product_reference_guide.pdf
-    file_type: pdf
-    source_url: "https://www.lastgreatroadtrip.com/wp-content/uploads/2007/06/FJ-cruiser-product-reference-guide.pdf"
-    document_name: "FJ Cruiser Product Reference Guide"
-    themes:
-      - 参数表
   # ---- Markdown（由网页转换） ----
   - source_name: fj_038_md_advanceadapters_transmission_fj40
     file_path: fj_038_md_advanceadapters_transmission_fj40.md

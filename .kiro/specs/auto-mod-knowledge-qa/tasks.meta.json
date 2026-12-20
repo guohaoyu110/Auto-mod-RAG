@@ -1666,6 +1666,18 @@
         "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
         "timestamp": 1797758787365
       }
+    ],
+    "13.12 删除缓存文件与无用语料：删除可再生成的缓存（__pycache__、.pytest_cache、.DS_Store、artifacts/embed_cache.sqlite）；删除不产生知识块、且不被演示或评测引用的语料（corpus/raw/fj_033、fj_053 两份扫描 PDF；corpus/source_html/fj_018，没有对应的 raw 文件且未被引用）；同步清单与文档中的文档数量": [
+      {
+        "executionId": "bea16697-09f9-4e5c-8589-5976a78ea4ea",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797759221186
+      },
+      {
+        "executionId": "bea16697-09f9-4e5c-8589-5976a78ea4ea",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797759237573
+      }
     ]
   }
 }
