@@ -1678,6 +1678,13 @@
         "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
         "timestamp": 1797759237573
       }
+    ],
+    "13.13 重建索引并同步构建信息：先把当前构建归档为 artifacts/index_builds/20261220_105000/，再重建索引；核对新旧知识块与向量一致；重跑演示检查与检索检查点；删除 app.py.bak* 备份与 src/autmod_rag.egg-info（删除前后确认导入与测试正常）；更新项目报告与记录中引用的构建编号": [
+      {
+        "executionId": "21cca7cc-67b8-4a51-b2a4-4b46a09d4582",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797765611128
+      }
     ]
   }
 }

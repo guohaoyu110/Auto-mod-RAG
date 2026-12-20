@@ -267,8 +267,11 @@
     - **现状：** 已完成。新增 MIT 许可证（仅代码）；setup.py 填入作者与提交邮箱（Haoyu Guo，haoyuguo@usc.edu）；语料授权说明写入 manifest、README 与项目报告，维基百科条目注明 CC BY-SA 4.0 署名；第三方页面中的令牌样式字符串已脱敏，本机绝对路径已替换；密钥模式扫描与暂存区扫描均无命中（仅测试假值）。提交前已取消跟踪 61 个缓存与 .DS_Store 文件。
     - _Requirements: 13.5, 14.10_
   - [x] 13.12 删除缓存文件与无用语料：删除可再生成的缓存（__pycache__、.pytest_cache、.DS_Store、artifacts/embed_cache.sqlite）；删除不产生知识块、且不被演示或评测引用的语料（corpus/raw/fj_033、fj_053 两份扫描 PDF；corpus/source_html/fj_018，没有对应的 raw 文件且未被引用）；同步清单与文档中的文档数量
-    - **现状：** 已完成。删除缓存 18 项（11 个 __pycache__、1 个 .pytest_cache、5 个 .DS_Store、artifacts/embed_cache.sqlite）；删除 corpus/raw/fj_033、fj_053 两份扫描 PDF 与 corpus/source_html/fj_018；清单 54 条改为 52 条；文档数字同步（52 份、公开 33 份、合成 19 份占 37%）。索引未重建，批次报告仍列 54 份（历史记录）。测试 1376 通过、3 跳过；追溯检查通过。保留 .venv、src/autmod_rag.egg-info 与 src/autmod/ui/app.py.bak* 文件，待作者决定。
+    - **现状：** 已完成。删除缓存 18 项（11 个 __pycache__、1 个 .pytest_cache、5 个 .DS_Store、artifacts/embed_cache.sqlite）；删除 corpus/raw/fj_033、fj_053 两份扫描 PDF 与 corpus/source_html/fj_018；清单 54 条改为 52 条；文档数字同步（52 份、公开 33 份、合成 19 份占 37%）。索引未重建（见 13.13）。测试 1376 通过、3 跳过；追溯检查通过。保留 .venv、src/autmod_rag.egg-info 与 src/autmod/ui/app.py.bak* 文件，待作者决定。
     - _Requirements: 12.1, 12.2_
+  - [x] 13.13 重建索引并同步构建信息：先把当前构建归档为 artifacts/index_builds/20261220_105000/，再重建索引；核对新旧知识块与向量一致；重跑演示检查与检索检查点；删除 app.py.bak* 备份与 src/autmod_rag.egg-info（删除前后确认导入与测试正常）；更新项目报告与记录中引用的构建编号
+    - **现状：** 已完成。旧构建归档为 artifacts/index_builds/20261220_105000/；新构建 20261220_194513 为 latest。891 块的 chunk_id、文本哈希与 15 个元数据字段逐条一致，向量余弦相似度最小值 1.000000。演示检查 10/10，检索检查点 10/10。egg-info 已删除（导入与版本正常，测试通过）；app.py.bak 与 app.py.bak2 已删除。测试 1376 通过、3 跳过；追溯检查通过。记录：artifacts/reviews/rebuild_20261220.md。
+    - _Requirements: 5.4, 12.4_
 
 - [x] 14. Streamlit 用户界面
   - [x] 14.1 创建 Streamlit 应用：`src/autmod/ui/app.py`，包含问答界面、语料浏览、索引状态等页面
@@ -456,7 +459,7 @@
   {"id": 30, "tasks": ["20.1"]},
   {"id": 31, "tasks": ["20.2"]},
   {"id": 32, "tasks": ["20.4", "21.1", "21.2", "21.3"]},
-  {"id": 33, "tasks": ["13.8", "13.9", "13.10", "13.11", "13.12"]}
+  {"id": 33, "tasks": ["13.8", "13.9", "13.10", "13.11", "13.12", "13.13"]}
 ]
 }
 ```
