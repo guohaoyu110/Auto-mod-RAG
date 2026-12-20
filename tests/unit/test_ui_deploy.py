@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import dataclasses
+import os
 from collections.abc import Iterator, Mapping
 from pathlib import Path
 
@@ -95,14 +96,52 @@ def test_copy_without_secrets_file_is_silent(capsys):
     assert captured.out == "" and captured.err == ""
 
 
+def test_secret_names_are_both_api_keys_and_both_model_names():
+    assert set(SECRET_ENV_NAMES) == {
+        "DEEPSEEK_API_KEY",
+        "ALIBABA_EMBED_API_KEY",
+        "DEEPSEEK_CHAT_MODEL",
+        "ALIBABA_EMBED_MODEL",
+    }
+
+
+def test_copy_writes_api_keys_and_model_names_to_process_environment(monkeypatch, capsys):
+    # 先设为空再删除：monkeypatch 记下“原本没有这个变量”，测试结束后会删掉 copy 写入的值。
+    for name in SECRET_ENV_NAMES:
+        monkeypatch.setenv(name, "")
+        monkeypatch.delenv(name)
+    secrets = {name: "TEST_VALUE" for name in SECRET_ENV_NAMES}
+
+    assert copy_secrets_to_env(secrets) == list(SECRET_ENV_NAMES)
+    for name in SECRET_ENV_NAMES:
+        assert os.environ[name] == "TEST_VALUE"
+    assert "TEST_VALUE" not in capsys.readouterr().out
+
+
+def test_copy_keeps_existing_model_names_and_fills_missing_keys():
+    environ = {"DEEPSEEK_CHAT_MODEL": "already-set", "ALIBABA_EMBED_MODEL": "already-set"}
+    secrets = {name: "TEST_VALUE" for name in SECRET_ENV_NAMES}
+
+    copied = copy_secrets_to_env(secrets, environ=environ)
+
+    assert copied == ["DEEPSEEK_API_KEY", "ALIBABA_EMBED_API_KEY"]
+    assert environ["DEEPSEEK_CHAT_MODEL"] == "already-set"
+    assert environ["ALIBABA_EMBED_MODEL"] == "already-set"
+
+
 def test_default_secret_names_match_env_example():
-    """SECRET_ENV_NAMES 与 .env.example 中以 _API_KEY 结尾的变量名一致。只读取变量名。"""
+    """SECRET_ENV_NAMES 中的密钥与模型名，分别与 .env.example 中以 _API_KEY、_MODEL 结尾的变量名一致。只读取变量名。"""
     names = {
         line.split("=", 1)[0].strip()
         for line in ENV_EXAMPLE.read_text(encoding="utf-8").splitlines()
         if "=" in line and not line.lstrip().startswith("#")
     }
-    assert {name for name in names if name.endswith("_API_KEY")} == set(SECRET_ENV_NAMES)
+    assert {name for name in names if name.endswith("_API_KEY")} == {
+        name for name in SECRET_ENV_NAMES if name.endswith("_API_KEY")
+    }
+    assert {name for name in names if name.endswith("_MODEL")} == {
+        name for name in SECRET_ENV_NAMES if name.endswith("_MODEL")
+    }
 
 
 def test_missing_names_for_openai_backend_lists_both_keys():

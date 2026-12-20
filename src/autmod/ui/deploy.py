@@ -14,9 +14,14 @@ from typing import Any
 
 from autmod.config import AppConfig
 
-# 接口密钥的环境变量名，与 .env.example 中以 _API_KEY 结尾的变量一致。
-# config/models.yaml 通过 ${VAR} 占位符读取这些变量。
-SECRET_ENV_NAMES: tuple[str, ...] = ("DEEPSEEK_API_KEY", "ALIBABA_EMBED_API_KEY")
+# 接口密钥与模型名的环境变量名。config/models.yaml 通过 ${VAR} 占位符读取它们。
+# 两个密钥与 .env.example 中以 _API_KEY 结尾的变量一致。两个模型名与 .env.example 中的 _MODEL 变量对应。
+SECRET_ENV_NAMES: tuple[str, ...] = (
+    "DEEPSEEK_API_KEY",
+    "ALIBABA_EMBED_API_KEY",
+    "DEEPSEEK_CHAT_MODEL",
+    "ALIBABA_EMBED_MODEL",
+)
 
 _PLACEHOLDER_NAME = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
@@ -42,6 +47,9 @@ def copy_secrets_to_env(
     environ: MutableMapping[str, str] | None = None,
 ) -> list[str]:
     """把 secrets 中列出的键写入环境变量，返回实际写入的变量名（不含值）。
+
+    模型名也通过 Secrets 提供，因为配置文件用占位符引用它们（如 ${DEEPSEEK_CHAT_MODEL}），
+    与密钥走同一渠道，所以用同一个函数写入。
 
     环境变量已有非空值时不覆盖。本地没有 secrets.toml 时，Streamlit 访问 st.secrets 会抛异常，
     这里视为没有密钥，返回空列表。

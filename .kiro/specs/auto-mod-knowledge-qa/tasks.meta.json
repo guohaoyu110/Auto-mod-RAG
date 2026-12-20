@@ -1692,6 +1692,13 @@
         "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
         "timestamp": 1797768401711
       }
+    ],
+    "13.15 云端密钥与模型名：Streamlit Secrets 中需同时提供模型名 DEEPSEEK_CHAT_MODEL 与 ALIBABA_EMBED_MODEL，应用需把它们写入环境变量（当前只复制两个密钥），并给出 Secrets 的填写格式": [
+      {
+        "executionId": "28f698a5-dfb4-4295-b1ec-3ddcbe18503e",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797772330468
+      }
     ]
   }
 }

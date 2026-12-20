@@ -275,6 +275,9 @@
   - [x] 13.14 Streamlit 云端部署准备：把当前索引构建（仅 latest）纳入版本库；让应用不依赖可编辑安装即可导入 autmod 包；索引、配置与语料路径以仓库根为基准；密钥可从 Streamlit Secrets 读取；在干净环境中验证应用可以启动并渲染页面，且缺少密钥时不会在启动时崩溃
     - **现状：** 已完成。latest 索引（5 个文件，约 4.4 MiB）纳入版本库，归档与其他构建目录仍忽略。应用在导入前把 src 加入 sys.path，索引、配置与语料路径以仓库根为基准，密钥从 Streamlit Secrets 写入环境变量（只写缺失的变量，不打印值）。缺密钥时启动不崩溃，问答与演示页在调用模型前提示配置。干净环境（Python 3.11）安装 requirements.txt 成功，AppTest 与健康检查通过。测试 1392 通过、3 跳过。记录：artifacts/reviews/cloud_deploy_20261220.md。
     - _Requirements: 11.1, 11.4, 14.10_
+  - [x] 13.15 云端密钥与模型名：Streamlit Secrets 中需同时提供模型名 DEEPSEEK_CHAT_MODEL 与 ALIBABA_EMBED_MODEL，应用需把它们写入环境变量（当前只复制两个密钥），并给出 Secrets 的填写格式
+    - **现状：** 已完成。SECRET_ENV_NAMES 增加 DEEPSEEK_CHAT_MODEL 与 ALIBABA_EMBED_MODEL，与两个密钥一样写入环境变量（只写缺失的变量，不打印）。新增 3 项测试，并把已有的一项测试改为分别比对密钥与模型名。测试 1395 通过、3 跳过。Secrets 填写格式记录在 artifacts/reviews/cloud_deploy_20261220.md 第 9 节。
+    - _Requirements: 11.4, 14.10_
 
 - [x] 14. Streamlit 用户界面
   - [x] 14.1 创建 Streamlit 应用：`src/autmod/ui/app.py`，包含问答界面、语料浏览、索引状态等页面
@@ -462,7 +465,7 @@
   {"id": 30, "tasks": ["20.1"]},
   {"id": 31, "tasks": ["20.2"]},
   {"id": 32, "tasks": ["20.4", "21.1", "21.2", "21.3"]},
-  {"id": 33, "tasks": ["13.8", "13.9", "13.10", "13.11", "13.12", "13.13", "13.14"]}
+  {"id": 33, "tasks": ["13.8", "13.9", "13.10", "13.11", "13.12", "13.13", "13.14", "13.15"]}
 ]
 }
 ```

@@ -37,7 +37,7 @@
 ## 4. 密钥与缺密钥时的行为
 
 - 写入方式：`load_env_file()` 之后执行 `copy_secrets_to_env(st.secrets)`。只写入缺失或为空的环境变量，不覆盖已有值。`st.secrets` 不可用（没有 secrets.toml）时返回空列表，不报错。
-- 键名：`DEEPSEEK_API_KEY`、`ALIBABA_EMBED_API_KEY`。与 `.env.example` 中以 `_API_KEY` 结尾的变量一致。单元测试比对这两处，运行时不解析 `.env.example`。
+- 键名：`DEEPSEEK_API_KEY`、`ALIBABA_EMBED_API_KEY`，以及模型名 `DEEPSEEK_CHAT_MODEL`、`ALIBABA_EMBED_MODEL`（任务 13.15 起写入）。两个密钥与 `.env.example` 中以 `_API_KEY` 结尾的变量一致。单元测试比对这两处，运行时不解析 `.env.example`。模型名由 `config/models.yaml` 的占位符引用；缺失时配置会退回字面量占位符，问答失败（见第 8 节第 7 点）。
 - Streamlit 1.68 本身也会把顶层字符串 secrets 写入环境变量。这里的写入是显式的补充，重复执行无副作用。
 - 启动：不需要密钥。配置与索引加载不读取密钥，引擎在提问时才构建。
 - 提问：问答页和演示页的“开始演示”按钮在构建引擎之前检查密钥。缺失时页面显示 “未配置 ALIBABA_EMBED_API_KEY、DEEPSEEK_API_KEY，请在 Secrets 中设置（本地运行请写入 .env）。”，不调用任何模型。只有 `openai` 后端检查密钥，`ollama` 后端不检查。
@@ -46,7 +46,8 @@
 ## 5. 测试
 
 - `tests/unit` 与 `tests/integration`，未设置 `RUN_LIVE_INJECTION`：1392 通过，3 跳过（需要 `RUN_LIVE_INJECTION=1` 的用例）。改动前的记录为 1376 通过、3 跳过（见 `artifacts/reviews/rebuild_20261220.md`），本次新增 16 项。
-- `tests/unit/test_ui_deploy.py` 16 项，覆盖：
+- 任务 13.15 后：1395 通过，3 跳过。13.15 新增 3 项，均在 `tests/unit/test_ui_deploy.py`。
+- `tests/unit/test_ui_deploy.py` 19 项（13.14 的 16 项，加 13.15 的 3 项），覆盖：
   - 只写入 secrets 中存在的名字；
   - 不覆盖已有非空值，空值会被补写；
   - 跳过空白字符串和非字符串值；
@@ -97,6 +98,7 @@
 4. Streamlit 1.68 对 `use_container_width` 给出弃用警告，提示该参数将被移除。当前版本仍可用。若云端安装了更新的 Streamlit，可能需要改为 `width` 参数。
 5. 公开应用会使用作者的 DeepSeek 与阿里百炼密钥回答所有访问者的问题，没有速率限制或额度上限。作者已决定公开，这里只记录。
 6. 干净环境验证的脚本与结果在 `/tmp/cloud_check_work/`，不在仓库中。
+7. 模型名缺失：`missing_api_key_names` 只检查两个密钥，不检查模型名，所以页面不会提示缺少模型名。`config.py` 的 `_resolve_env_value` 在变量缺失时返回 None，`chat_model` 与 `embedding_model` 随后退回字面量（如 `${DEEPSEEK_CHAT_MODEL}`），提问时模型调用失败。任务 13.15 只补上写入环境变量，未改这一行为。
 
 ## 9. 部署时在 Streamlit Community Cloud 中填写的内容
 
@@ -104,5 +106,15 @@
 - Branch：`main`
 - Main file path：`src/autmod/ui/app.py`
 - Python version：3.11（本次验证版本）
-- Secrets 键名（值由作者在 Secrets 中填写，不写入仓库）：`DEEPSEEK_API_KEY`、`ALIBABA_EMBED_API_KEY`
+- Secrets 需要填写下面四行（TOML 格式，值由作者在 Streamlit 后台填写，不写入仓库）。尖括号处替换为真实值，模型名两行照抄：
+
+```toml
+DEEPSEEK_API_KEY = "<你的 DeepSeek 密钥>"
+ALIBABA_EMBED_API_KEY = "<你的阿里云百炼密钥>"
+DEEPSEEK_CHAT_MODEL = "deepseek-chat"
+ALIBABA_EMBED_MODEL = "text-embedding-v3"
+```
+
+- TOML 要求字符串用双引号。键名区分大小写。两个模型名与项目报告第 10.2 节的运行配置一致。
+- 保存 Secrets 后，在 Streamlit 后台对该应用点 Reboot app，新值才会生效。
 - 提交时需要包含：`.gitignore`、`requirements.txt`、`src/autmod/ui/app.py`、`src/autmod/ui/deploy.py`、`tests/unit/test_ui_deploy.py`、`tests/unit/test_ui_eval_page.py`、`artifacts/index_builds/latest/` 下的 5 个文件、本记录。不包含 `.kiro/` 下的规格文件修改。
