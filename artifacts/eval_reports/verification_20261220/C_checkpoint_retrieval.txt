@@ -1,0 +1,16 @@
+检查 10 个检索检查点（索引 20261220_105000）
+
+[通过] CP01  卫士90能不能装刹车片？
+[通过] CP02  2015 款 D90 能不能装 BRK-1234A？
+[通过] CP03  2020款 D90 能不能装 BRK-1234A？
+[通过] CP04  BRK-1234A 多少钱？
+[通过] CP05  brk1234a 多少钱？
+[通过] CP06  BRK-9999 多少钱？
+[通过] CP07  BRK-1234 多少钱？
+[通过] CP08  我的 FJ40 想换前碟刹，要注意啥？
+[通过] CP09  改装件装完之后，螺栓扭矩要不要复查？
+[通过] CP10  Defender 90 2.4T 能不能装 BRK-1234A？
+
+通过 10 / 10 个检查点；失败：无
+结果已写入 artifacts/checkpoints/retrieval_20261220.json 与 artifacts/checkpoints/retrieval_20261220.md
+EXIT=0

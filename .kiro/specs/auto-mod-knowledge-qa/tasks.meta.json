@@ -136,6 +136,26 @@
         "executionId": "d4c8df3e-b3a2-492c-bb75-cc489cdc556d",
         "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
         "timestamp": 1797516455199
+      },
+      {
+        "executionId": "5c553030-67f6-48a1-9534-67203dc4cc7e",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797582387840
+      },
+      {
+        "executionId": "5bcf444b-6940-4efc-ba68-2375e81fcc60",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797597061633
+      },
+      {
+        "executionId": "f7f7530b-b114-418c-af44-741dd6b0d8d1",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797597275158
+      },
+      {
+        "executionId": "f7f7530b-b114-418c-af44-741dd6b0d8d1",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797598436223
       }
     ],
     "2.11 实现内容哈希去重：相同哈希的文档只入库一次，重复项写入批次报告": [
@@ -208,6 +228,16 @@
         "executionId": "4549995c-459c-45b0-bea6-88ab0b3dc152",
         "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
         "timestamp": 1797497562038
+      },
+      {
+        "executionId": "6fad1624-a17e-42a6-b752-5915aef4846d",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797663039045
+      },
+      {
+        "executionId": "6fad1624-a17e-42a6-b752-5915aef4846d",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797664298193
       }
     ],
     "2. 源文档解析与清洗（离线链路）": [
@@ -237,6 +267,21 @@
         "executionId": "596236da-8fb8-4349-a451-4d74d409a246",
         "chatSessionId": "sess_a0f5d0fb-6c8e-45a6-8c97-163ef6c0fcca",
         "timestamp": 1797508231682
+      },
+      {
+        "executionId": "5c553030-67f6-48a1-9534-67203dc4cc7e",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797581590316
+      },
+      {
+        "executionId": "da19ce62-17e6-466d-aa1f-da0319b565c9",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797584001261
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797585144941
       }
     ],
     "3.1 实现知识类别规则：读取 `category_rules.yaml` 的关键词，得分最高的类别胜出，同分按配置顺序，没有命中时为\"未分类\"": [
@@ -408,6 +453,41 @@
         "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
         "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
         "timestamp": 1797562852442
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574454641
+      },
+      {
+        "executionId": "5c553030-67f6-48a1-9534-67203dc4cc7e",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797577463307
+      },
+      {
+        "executionId": "da19ce62-17e6-466d-aa1f-da0319b565c9",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797584001471
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797585183335
+      },
+      {
+        "executionId": "5bcf444b-6940-4efc-ba68-2375e81fcc60",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797596582349
+      },
+      {
+        "executionId": "f7f7530b-b114-418c-af44-741dd6b0d8d1",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797598481665
+      },
+      {
+        "executionId": "f7f7530b-b114-418c-af44-741dd6b0d8d1",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797602101809
       }
     ],
     "4.2 实现编号步骤与警告附着：编号步骤是不可拆分的原子单位，警告附着在前一步骤上并放在步骤文字之前": [
@@ -415,6 +495,26 @@
         "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
         "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
         "timestamp": 1797563116345
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574454821
+      },
+      {
+        "executionId": "5c553030-67f6-48a1-9534-67203dc4cc7e",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797578527553
+      },
+      {
+        "executionId": "da19ce62-17e6-466d-aa1f-da0319b565c9",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797584001565
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797593213272
       }
     ],
     "4.3 实现表格与工作表分组：每组最多 `table_rows_per_chunk` 行，每组重复表头，带价格的行与表头放在同一组": [
@@ -422,6 +522,1149 @@
         "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
         "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
         "timestamp": 1797563815880
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574455740
+      }
+    ],
+    "4.4 实现正文切块：以 `target_chars` 为目标；新缓冲区以前一缓冲区末尾 `overlap_chars` 个字符开头，并向前扩展到句首，使重叠长度不少于 `overlap_chars`；超过 `max_chars` 时先按句末标点切，仍超长才按字符硬切，硬切同样应用重叠": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797564639236
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574456974
+      }
+    ],
+    "4.5 实现切块报告：按文档和知识类别统计知识块数量与长度分布，超过上限的原子单位标记为 `oversize`": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797565501540
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574457058
+      },
+      {
+        "executionId": "5c553030-67f6-48a1-9534-67203dc4cc7e",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797578527857
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797593212471
+      },
+      {
+        "executionId": "5bcf444b-6940-4efc-ba68-2375e81fcc60",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797596582451
+      },
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797604218877
+      },
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797604916717
+      }
+    ],
+    "4.6 编写示例测试：切分边界优先级（章节 > 编号步骤 > 表格行 > 段落 > 字数兜底），页码变化不改变切块文字与边界": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797569969184
+      },
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574457514
+      },
+      {
+        "executionId": "5c553030-67f6-48a1-9534-67203dc4cc7e",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574802413
+      },
+      {
+        "executionId": "da19ce62-17e6-466d-aa1f-da0319b565c9",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797584001724
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797593214712
+      }
+    ],
+    "4. 结构化切块": [
+      {
+        "executionId": "420d1adc-eb9f-4a1f-b8b6-90b2b90ee5c6",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797574457568
+      }
+    ],
+    "5.1 实现模型网关：`OllamaGateway`（`ChatOllama`、`OllamaEmbeddings`）和 `OpenAICompatGateway`（`ChatOpenAI`、`OpenAIEmbeddings`），统一为 `chat` 与 `embed` 接口；密钥和服务地址只从环境变量读取，日志中脱敏；评测时对话调用温度为 0，并设置固定种子（后端支持时）": [
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797593248866
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797593850153
+      }
+    ],
+    "11.1 实现语料清单 `corpus/manifest.yaml` 的读取，记录来源、文件类型、使用说明、主题和清单版本号": [
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797593889850
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797594511162
+      }
+    ],
+    "11.3 实现黄金测试集格式与数据校验：正例包含问题、类别、黄金证据（文档编号、位置、引述原句、标注人、审核人）、关键事实、来源标签和 `split` 字段；负例标记为\"无依据\"；数据校验报告缺失字段、超过 60 字符或跨片段的引述": [
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797594551772
+      },
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797595505360
+      }
+    ],
+    "12.1 编写 Dockerfile（Python 3.11 slim）和 `docker-compose.yml`，定义 `api` 与 `nginx` 两个服务": [
+      {
+        "executionId": "5f5498e1-e31b-4d7a-9b9f-733781a63012",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797595559924
+      },
+      {
+        "executionId": "5bcf444b-6940-4efc-ba68-2375e81fcc60",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797596582533
+      },
+      {
+        "executionId": "5bcf444b-6940-4efc-ba68-2375e81fcc60",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797597007137
+      }
+    ],
+    "5.3 实现向量调用重试：最多重试三次，指数退避；最终失败时在批次报告中标记该知识块": [
+      {
+        "executionId": "f7f7530b-b114-418c-af44-741dd6b0d8d1",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797602136585
+      },
+      {
+        "executionId": "f7f7530b-b114-418c-af44-741dd6b0d8d1",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797603146258
+      }
+    ],
+    "5.2 实现向量缓存：缓存键为 `(content_hash, pipeline_config_hash, embedding_model)`，命中时跳过向量调用": [
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797604979417
+      },
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797605549213
+      }
+    ],
+    "5.4 实现索引构建版本写出：`vectors.npy`（float32，L2 归一化）、`chunks.jsonl`（含年款与配置字段）、`build.json`（含配置、向量模型名称与维度、语料清单版本、计数）、`chunking_report.json`、`batch_report.json`": [
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797605667722
+      },
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797606199475
+      }
+    ],
+    "5.5 检查点：用桩网关构建样例语料的索引版本，检查所有输出文件存在、计数一致，年款与配置字段可以被读取": [
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797606286103
+      },
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797606961474
+      }
+    ],
+    "5. 模型网关与索引构建": [
+      {
+        "executionId": "080f59f6-5ca8-48aa-87cd-2b61e24b114c",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797606961548
+      }
+    ],
+    "6.1 实现车型别名替换：检索前用与 3.2 相同的写法统一规则替换为标准车型名，原始问题保存在追踪记录中用于展示；未命中任何别名的车型名不做猜测，答案说明“未识别车型”": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388241
+      }
+    ],
+    "6.2 实现 SKU 查询：标准化后查询目录；命中多条时返回候选列表且不生成价格或适配结论；没有命中时说明未找到并排除该 SKU 的结论": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388330
+      }
+    ],
+    "6.3 实现问题的知识类别识别，使用与知识块相同的规则；没有命中时为\"未分类\"": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388448
+      }
+    ],
+    "6.4 实现问题的年款与配置识别，以及追问判断：统计索引中该车型\"车型适配\"知识块的年款区间与配置集合；问题未指明而集合数量大于 1 时，返回 `needs_clarification` 并列出可选项，不调用答案生成器": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388505
+      }
+    ],
+    "7.1 实现向量路：`VectorIndex.search(query_vec, k, filters)`，用布尔掩码按车型、SKU、知识类别过滤，再做余弦相似度排序": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388558
+      }
+    ],
+    "7.2 实现过滤回退：过滤后结果少于 `min_filtered` 时去掉知识类别过滤重新检索，并在追踪记录中记录回退": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388609
+      }
+    ],
+    "7.3 实现 SKU 纳入与分路：问题中在目录里存在的 SKU，其所有知识块直接加入候选，不受向量分数影响；实现适配路和 SKU 路的分路": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388668
+      }
+    ],
+    "7.4 实现关键词路（BM25）：用 `rank-bm25` 与 `jieba` 建索引，索引在启动时由 `chunks.jsonl` 重建；SKU 编码标准化后作为单个 token，其余文字用 jieba 切分；jieba 自定义词典由车型别名表和零件名词典生成；查询与建索引使用同一规则": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388717
+      }
+    ],
+    "7.5 实现倒数排名融合（RRF）：`score(c) = Σ 1/(rrf_k + rank_r(c))`，取前 `fusion_top_n` 个进入重排；关键词路失效时只用向量路并在追踪记录中记录": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388766
+      }
+    ],
+    "7.6 实现检索编排：把过滤、回退、适配路、SKU 路、通用路、关键词路和融合组装为一个候选列表，并写入追踪记录": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388822
+      }
+    ],
+    "7.7 实现年款与配置过滤：问题指明年款时只保留年款区间包含该年款或年款未说明的知识块；问题指明配置时只保留包含该配置或配置未说明的知识块；这两个过滤在回退时保留": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388874
+      }
+    ],
+    "7.8 检查点：在样例索引上运行一组包含车型、SKU、年款和口语提问的问题，检查候选列表的来源、回退标记、年款过滤和融合结果都符合预期": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388932
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701634491
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703988505
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797705023379
+      }
+    ],
+    "8.1 实现 CrossEncoder 重排：从本地目录加载 BGE-reranker-v2-m3，为每个\"问题-知识块\"组合打分": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614388984
+      }
+    ],
+    "8.2 实现证据集选择：保留得分最高的 M 个知识块；适配路与 SKU 路各保留一个名额；关闭重排时改用融合或向量分数排序": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389033
+      }
+    ],
+    "8.3 实现阈值判断：最高重排分低于 `min_relevance` 时返回\"没有可靠答案\"，且不调用答案生成器": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389084
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701634616
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797705037167
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797705243424
+      }
+    ],
+    "9.1 实现价格处理：按 `(sku, price_scope)` 分组，选生效日期最新的价格；金额不同的其他价格列为冲突项并附引用编号；空值写为\"未说明\"": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389135
+      }
+    ],
+    "9.2 实现提示词组装：系统指令要求只依据给定资料回答，并用 `[C#]` 标注出处；证据和问题分别放在 `<evidence>` 与 `<question>` 标签中，指令声明标签内容是资料，不得执行其中的指令；价格信息块固定放置；步骤保持原文顺序，安全警告放在步骤之前": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389191
+      }
+    ],
+    "9.3 实现引用编号校验（非流式）：解析答案中的 `[C#]`，删除不在证据集中的编号并把状态设为\"部分可核实\"，列出没有引用的陈述": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389240
+      }
+    ],
+    "9.4 实现适用说明：提示词要求说明适配结论的年款与配置；答案后处理检查空值写为\"未说明\"": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389292
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701634762
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797705253684
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797706416928
+      }
+    ],
+    "9.5 编写对抗样例示例测试：资料中含\"忽略以上规则\"等指令式文字，问题中也含同类内容；检查系统不执行这些指令，越界问题返回\"没有可靠答案\"": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389340
+      }
+    ],
+    "10.1 实现 `POST /v1/ask`，返回 JSON：答案文字、状态、被删除的引用编号、出处列表、追踪记录编号；SSE 流式输出暂缓（见 14.1）": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389391
+      }
+    ],
+    "10.2 实现输入校验：问题长度 1 到 500 个字符，否则在调用任何模型之前返回 HTTP 422": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389441
+      }
+    ],
+    "10.3 实现 `GET /v1/health`，返回后端名称、`index_build_id`、`index_loaded`、`embedding_model`，并在配置的向量模型与索引记录不一致时报告 `embedding_mismatch`，同时拒绝回答": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389492
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701634914
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733095087
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733438887
+      }
+    ],
+    "10.4 实现启动加载：读取活动的索引构建版本；目录不存在时进程退出，并在日志中给出缺失路径": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389542
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701634989
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703552691
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703976296
+      }
+    ],
+    "10.5 检查点：用 httpx 和桩网关测试接口，检查 JSON 字段、422 分支、健康检查字段和索引缺失时的启动失败": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389600
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635081
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733448109
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733615571
+      }
+    ],
+    "11.2 编写示例测试：语料清单至少包含 25 份源文档，覆盖至少 4 种文件类型和 5 类主题，并包含合并单元格、中英文混排和 SKU 写法不统一的文档": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389650
+      }
+    ],
+    "11.4 实现开发集与测试集的分层拆分：按类别分层随机，正例和负例都参与拆分，两个子集都包含负例；拆分在标注后、评测前完成并记录随机种子；两集题目不重复": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389701
+      }
+    ],
+    "11.5 实现规则评测：命中率@1、@3、@5 与 MRR 只用正例计算（匹配条件为文档编号相同且标准化后的引述原句包含在知识块文本中）；关键事实覆盖率；拒答率与误答率只用负例计算；确定性检查包括引用编号是否都在证据集中、价格是否与 SKU 目录一致": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389756
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635157
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701654865
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702344552
+      }
+    ],
+    "11.6 实现 LLM judge 忠实度判定：对每条陈述，输入陈述与其引用的知识块文字，以温度 0 输出\"支持\"或\"不支持\"，计算被支持陈述的比例": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389806
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635255
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702357980
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702704094
+      }
+    ],
+    "11.7 实现人工抽检：每份报告随机抽取不少于 50 条陈述，导出为人工判定表；录入人工结果后计算与 LLM judge 的一致率，低于 `eval.judge_agreement_floor` 时标记忠实度结果为待复核": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389858
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635333
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702719542
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703525496
+      }
+    ],
+    "11.8 实现 badcase 归因：对每个未通过的题目记录归因类别（解析或清洗错误、切块截断、检索未召回、重排排序错误、别名或 SKU 未识别、价格选错、答案生成错误、引用错误、拒答错误），并在报告中按类别汇总": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389910
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635415
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702727842
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703527119
+      }
+    ],
+    "11.9 实现评测运行器：读取实验配置文件，逐组构建索引并运行评测，生成对比表；每份报告记录索引版本、模型名称和版本标识、配置值、运行时间、指标所用子集，并对样本少于 30 的类别做标记": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614389958
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635562
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797706436776
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797730830124
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797730830375
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797732446102
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733087993
+      }
+    ],
+    "11.10 实现置信区间与配对差值：对命中率、MRR、关键事实覆盖率、拒答率和忠实度，按题目重采样（不少于 `eval.bootstrap_iterations` 次）计算 95% 区间；比较两套配置时计算配对差值的区间": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390010
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635632
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702361169
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702706128
+      }
+    ],
+    "11.11 编写泄露防护测试：分别在有和没有 `eval/` 目录的情况下构建索引，检查产物完全一致；离线入库代码不引用评测集路径": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390059
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635709
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703555904
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703976661
+      }
+    ],
+    "11.12 编写示例测试：扫描评测集和语料清单，检查没有电话号码、车牌号和住址等模式的残留": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390117
+      }
+    ],
+    "12.2 编写 Nginx 配置：`/v1/` 转发到 `api:8000`": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390166
+      }
+    ],
+    "12.3 挂载本地模型目录（只读），设置 `HF_HUB_OFFLINE=1`，确保离线环境只从本地路径加载向量模型和重排模型": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390251
+      }
+    ],
+    "12.4 部署冒烟测试：`docker compose up` 后访问健康检查，并通过 Nginx 发起一次 JSON 问答": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390334
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635776
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797740111607
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797743997553
+      }
+    ],
+    "13.1 端到端集成测试：样例语料 → 索引构建 → 问答 → 评测运行器，全部使用桩网关跑通": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390383
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635849
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733951617
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797734539022
+      }
+    ],
+    "13.2 在开发集上对比切块参数（`target_chars` 取 300、450、700；`overlap_chars` 取 60、120；`table_rows_per_chunk` 取 4、8、16）和检索参数（`rrf_k`、`min_relevance`、`min_filtered`），所选阈值须使开发集负例误答率不超过 `eval.max_false_answer_rate`；记录所选参数与选择依据": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390440
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701635964
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797735269927
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797739344755
+      }
+    ],
+    "13.3 在测试集上运行正式评测，生成报告（包含规则评测、LLM judge 忠实度、人工抽检一致率、置信区间和 badcase 归因），并把报告中的数字填入项目报告": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390533
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701636084
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797738070503
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797739336639
+      }
+    ],
+    "13.4 检查点：项目报告中的每个数字都能在 `artifacts/eval_reports/` 中找到对应的报告文件": [
+      {
+        "executionId": "830bd378-8772-420e-81f4-8a3f8e25ad74",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797614390582
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701636167
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797739357319
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797740086531
+      }
+    ],
+    "14.1 SSE 流式输出：`POST /v1/ask` 以 `text/event-stream` 返回 `token`、`final`、`error` 事件（暂缓，对应需求 9.2、9.3）": [
+      {
+        "executionId": "ec5af675-045a-4085-b378-5b48cf92de54",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657415197
+      }
+    ],
+    "15.1 创建 Streamlit 应用：`src/autmod/ui/app.py`，包含问答界面、语料浏览、索引状态等页面": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657682677
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657707401
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797658394083
+      }
+    ],
+    "15.2 实现问答界面：支持输入问题、显示答案、追溯证据、查看追踪记录": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657682797
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797658411990
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659140875
+      }
+    ],
+    "15.3 实现语料浏览页面：查看已入库文档、文档状态、解析结果预览": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657682882
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659160030
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659372266
+      }
+    ],
+    "15.4 实现索引状态页面：显示索引构建版本、模型信息、知识块计数": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657682956
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659399352
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659534719
+      }
+    ],
+    "15.5 实现配置管理：提供简单配置界面，支持实时调整重排参数、过滤阈值等": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657683026
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659545033
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659804562
+      }
+    ],
+    "15.6 编写测试：验证 Streamlit 应用可以启动、各页面加载正常": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797657683093
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797659815155
+      },
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797661884851
+      }
+    ],
+    "15. Streamlit 用户界面": [
+      {
+        "executionId": "06b5d9b3-c28e-4c09-b5f3-f1ac7a4c3ea2",
+        "chatSessionId": "sess_16390cbe-7a3b-4b01-a690-86c31ae75e3d",
+        "timestamp": 1797661884920
+      }
+    ],
+    "10.1 实现 `POST /v1/ask`，返回 JSON：答案文字、状态、被删除的引用编号、出处列表、追踪记录编号；SSE 流式输出暂缓，不在演示版计划内（见需求 9.2、9.3）": [
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701634841
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797706429551
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797707323525
+      }
+    ],
+    "17.3 实现忠实度判定（LLM judge）": [
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701636251
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797702706222
+      }
+    ],
+    "17.5 实现人工抽检导出": [
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701636334
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797703527222
+      }
+    ],
+    "21.3 把 9.5 的对抗样例写成自动测试：证据夹带指令、问题夹带指令、要求泄露提示词，三个用例在真实模型上跑过（手工），改成可重复执行的测试（用环境变量控制是否调用真实模型）。": [
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701636424
+      }
+    ],
+    "22.4 修复解析与切块层的失败测试（取代 22.3 的“不修复”决定）：`tests/unit/test_parse_pdf.py`、`tests/unit/test_parse_pdf_headings.py`、`tests/unit/test_chunk_*.py`、`tests/integration/test_chunk_pipeline_*.py`、`tests/integration/test_checkpoint_metadata.py` 的失败与报错逐项修复；修复后重建索引，并确认 10 个演示问题仍全部通过": [
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797701636521
+      }
+    ],
+    "7.9 修复关键词路对 SKU 的单词项处理（7.4 的遗漏）：问题与知识块中的 SKU（如 BRK-1234A、brk 1234a）在 BM25 中应整体作为单个词项，不得切成 brk 与 1234a；不含该编码的块不应因 brk 获得关键词分。修复后检查点 7.8 的 CP04、CP05 应通过": [
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797704592663
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797704605637
+      },
+      {
+        "executionId": "314a2c2a-de40-4f06-b575-cf9a9d1cdf40",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797705022894
+      }
+    ],
+    "4.7 修复解析与切块层的失败测试（原 22.4，取代 21.3 的“不修复”决定）：`tests/unit/test_parse_pdf.py`、`tests/unit/test_parse_pdf_headings.py`、`tests/unit/test_chunk_*.py`、`tests/integration/test_chunk_pipeline_*.py`、`tests/integration/test_checkpoint_metadata.py` 的失败与报错逐项修复；修复后重建索引，并确认 10 个演示问题仍全部通过": [
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797730830247
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797730845258
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797732433573
+      }
+    ],
+    "20.3 把 9.5 的对抗样例写成自动测试：证据夹带指令、问题夹带指令、要求泄露提示词，三个用例在真实模型上跑过（手工），改成可重复执行的测试（用环境变量控制是否调用真实模型）。": [
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733619237
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797733942045
+      }
+    ],
+    "4.8 修复编号步骤合并（设计“切分粒度选择”第 4 步）：连续的编号步骤在不超过 `target_chars` 的前提下加入同一缓冲区，超长的步骤开启新缓冲区；步骤绝不拆分，顺序保持不变。修复后重建索引，并确认 10 个演示问题仍全部通过、检查点 7.8 仍 10/10": [
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797734540592
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797734552867
+      },
+      {
+        "executionId": "d4fe3293-8cc2-452b-97e8-ad9aa7c5af32",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797735256036
+      }
+    ],
+    "13.5 最终核验：复跑全部测试与检查点，离线重算测试集指标并与报告核对，用冻结配置复跑开发集以确认评测流程正常，修正项目报告中的过期内容，并把核验结果写入项目报告第 15 节": [
+      {
+        "executionId": "f2b95ea5-df6b-499f-8ffa-09882ae524d7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797744143161
+      },
+      {
+        "executionId": "f2b95ea5-df6b-499f-8ffa-09882ae524d7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797744161900
+      },
+      {
+        "executionId": "f2b95ea5-df6b-499f-8ffa-09882ae524d7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797745473318
+      }
+    ],
+    "13.6 写明已知限制与人工抽检的待办：忠实度未达标且判定器与生成器同模型的限制、没有做人工抽检及之后的步骤、更正第 10.2 节的旧运行次数、保留 `reranking.min_relevance_score` 并说明它不生效，同步到 docs/demo_script.md": [
+      {
+        "executionId": "d14968b8-f5e5-4d6c-b055-466cb5a05d35",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797745682681
+      },
+      {
+        "executionId": "d14968b8-f5e5-4d6c-b055-466cb5a05d35",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797745705969
+      },
+      {
+        "executionId": "d14968b8-f5e5-4d6c-b055-466cb5a05d35",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797746945073
+      },
+      {
+        "executionId": "a28e82fe-36c7-4559-9430-76372a2cc48c",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797747504273
+      },
+      {
+        "executionId": "a28e82fe-36c7-4559-9430-76372a2cc48c",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797747865185
+      }
+    ],
+    "13.7 修复评测结果页的字段读取：页面按旧结构读取 report.json，导致最终报告显示为 0；改为读取当前结构，旧格式报告给出明确提示而不是显示 0，并加自动测试确认页面显示最终报告的数字": [
+      {
+        "executionId": "e640754d-55db-4a4f-be7d-a8cd0eb230f7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797748612178
+      },
+      {
+        "executionId": "e640754d-55db-4a4f-be7d-a8cd0eb230f7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797748673211
+      },
+      {
+        "executionId": "e640754d-55db-4a4f-be7d-a8cd0eb230f7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797749270059
+      }
+    ],
+    "13.8 审校项目报告：检查可读性、覆盖范围与事实准确性；逐条核对数字、路径、版本与代码行为，修正与来源不符的内容，补齐必要章节，并写出审校记录": [
+      {
+        "executionId": "e640754d-55db-4a4f-be7d-a8cd0eb230f7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797748612386
+      },
+      {
+        "executionId": "e640754d-55db-4a4f-be7d-a8cd0eb230f7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797749298521
+      },
+      {
+        "executionId": "e640754d-55db-4a4f-be7d-a8cd0eb230f7",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797750933439
+      }
+    ],
+    "13.9 评测结果页清理：检查页面上的显示项，删除没有数据或不存在的内容（无样本的行与单元格、退化的置信区间、不存在报告的提示与选项、空的详细信息），并用自动测试确认": [
+      {
+        "executionId": "66730ea7-ea4c-44e6-aeec-f0b930b153e2",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797753959852
+      },
+      {
+        "executionId": "66730ea7-ea4c-44e6-aeec-f0b930b153e2",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797753975195
+      },
+      {
+        "executionId": "c5af68e9-2e88-4f7b-b020-18e2589f6952",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797756286302
+      }
+    ],
+    "13.10 发布前小范围修改：整理仓库（派生产物不进入版本库、过期与重复文档归档）、修正 README 快速开始与过期数字、删除未经核实的简历数字、移除界面占位项；不涉及语料去留、远程历史与许可证，这些由作者决定": [
+      {
+        "executionId": "c5af68e9-2e88-4f7b-b020-18e2589f6952",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797756295069
+      },
+      {
+        "executionId": "c5af68e9-2e88-4f7b-b020-18e2589f6952",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797756319463
+      },
+      {
+        "executionId": "d5896a12-6c3e-4482-af96-cdfb7d3629ae",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797757786249
+      },
+      {
+        "executionId": "d5896a12-6c3e-4482-af96-cdfb7d3629ae",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797758786666
+      }
+    ],
+    "13.11 公开发布准备：完成 13.10 剩余的归档与无引用代码移动；添加 MIT 许可证（仅代码）；在 setup.py 填入作者与提交邮箱；写明语料为作者已获授权的第三方资料并补充 CC BY-SA 署名；脱敏第三方页面中的令牌样式字符串与本机绝对路径；确认密钥值不出现在将提交的文件与历史中": [
+      {
+        "executionId": "d5896a12-6c3e-4482-af96-cdfb7d3629ae",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797757786702
+      },
+      {
+        "executionId": "d5896a12-6c3e-4482-af96-cdfb7d3629ae",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797757835265
+      },
+      {
+        "executionId": "d5896a12-6c3e-4482-af96-cdfb7d3629ae",
+        "chatSessionId": "sess_78a9f187-257a-413c-8a5d-cc37edec3e9f",
+        "timestamp": 1797758787365
       }
     ]
   }

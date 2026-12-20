@@ -1,0 +1,9 @@
+{
+  "sample_size": 10,
+  "batch_request_size": 10,
+  "dim": 1024,
+  "min_cos_single_vs_batch": 0.9999986870875273,
+  "max_abs_diff_raw_single_vs_batch": 0.0002204161137342453,
+  "min_cos_stored_vs_batch": 0.9999986870875273,
+  "min_cos_stored_vs_single": 0.9999999999999998
+}

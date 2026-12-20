@@ -132,7 +132,9 @@ class VehicleAliasTable:
     """车型别名表。db_path 可以是文件路径，也可以是 ":memory:"。"""
 
     def __init__(self, db_path: str | Path) -> None:
-        self._conn = sqlite3.connect(str(db_path))
+        # check_same_thread=False：问答接口把引擎放进线程池执行，别名表在启动线程创建、在工作线程查询。
+        # 别名表加载完成后只读（写入只发生在构造和 load_file 期间），sqlite3 默认的序列化模式允许并发读，所以安全。
+        self._conn = sqlite3.connect(str(db_path), check_same_thread=False)
         with self._conn:
             self._conn.execute(_CREATE_TABLE)
 

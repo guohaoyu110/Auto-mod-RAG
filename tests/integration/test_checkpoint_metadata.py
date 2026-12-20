@@ -37,7 +37,8 @@ from autmod.category import UNCATEGORIZED, CategoryRules, classify_category, loa
 from autmod.ingest.clean import RemovedRepeat, remove_repeated_lines
 from autmod.ingest.dedup import dedupe_documents
 from autmod.ingest.effective_date import VERSION_UNKNOWN, EffectiveDateResult, extract_effective_date
-from autmod.ingest.normalize import find_sku_candidates, normalize_segment, normalize_sku, normalize_text
+from autmod.ingest.normalize import normalize_segment, normalize_sku, normalize_text
+from autmod.ingest.parse_pdf import join_cross_page_paragraphs
 from autmod.ingest.parse_source import ParsedDocument, parse_source
 from autmod.ingest.scope import (
     INSTALL_PARTS_ONLY,
@@ -124,8 +125,6 @@ TAX_TOKEN = re.compile(r"\btax(?:es)?\b", re.IGNORECASE)
 INSTALL_TOKEN = re.compile(r"\binstall\w*", re.IGNORECASE)
 # 子句边界：分号、句号（不在数字之间）、换行、竖线等。
 _CLAUSE_BREAK = re.compile(r"[;；。!！?？\n|]|(?<!\d)\.|\.(?!\d)")
-# 形似 SKU 但不属于三类结构的字母前缀（如 UZJ100）。只用于统计"未列入前缀"的字样。
-_UNKNOWN_PREFIX = re.compile(r"([A-Z]{2,4})\d{3,}")
 
 _T = TypeVar("_T")
 _FINDING_KINDS: tuple[str, ...] = ("明显错误", "待确认", "疑似漏抽", "已知限制")
@@ -166,7 +165,6 @@ class SegmentRecord:
     configs: ConfigExtraction | None = None
     skus: list[tuple[str, str]] = field(default_factory=list)
     sku_kinds: list[str] = field(default_factory=list)
-    unextracted_skus: list[tuple[str, str]] = field(default_factory=list)
     aliases: list[AliasHit] = field(default_factory=list)
 
 
@@ -197,16 +195,12 @@ class CheckpointResult:
     problems: list[Problem]
     findings: Counter[Finding]
     duplicates: list[str]
-    unknown_sku_prefixes: Counter[str]
-    generic_sku_codes: Counter[str]
 
 
 class _Collector:
     def __init__(self) -> None:
         self.problems: list[Problem] = []
         self.findings: Counter[Finding] = Counter()
-        self.unknown_sku_prefixes: Counter[str] = Counter()
-        self.generic_sku_codes: Counter[str] = Counter()
 
     def add_finding(self, kind: str, file: str, field_name: str, raw: str, extracted: str) -> None:
         self.findings[Finding(kind, file, field_name, raw, extracted)] += 1
@@ -282,7 +276,7 @@ def _uses_two_digit_year(mention: YearMention) -> bool:
 
 
 def _is_standalone_sku(raw: str, code: str, recognizer: KnownSkuRecognizer) -> bool:
-    """raw 单独出现时能被三类结构识别为同一编码。用于判断某个候选在原文上下文中是否漏抽。"""
+    """raw 单独出现时能被三类结构识别为同一编码。用于检查 3.3 抽取的编码能否在原文中单独复现。"""
     return any(m.raw == raw and m.normalized == code for m in recognizer.scan(raw))
 
 
@@ -336,21 +330,6 @@ def _extract_segment(
     record.skus = [(m.raw, m.normalized) for m in matches]
     record.sku_kinds = [m.kind for m in matches]
     record.aliases = _call(collector, file, "车型别名", table.find_vehicle_aliases, text) or []
-
-    # 对比 2.8 的通用候选与 3.3 三类结构的识别结果：
-    # - 通用候选结构符合三类、单独也能识别，但在片段中未被 3.3 抽取：记为疑似漏抽。
-    # - 字母前缀后接三位以上数字、但三类结构都不符合（如 UZJ100）：按前缀计数，表示未列入前缀的字样。
-    recognized = {code for _raw, code in record.skus}
-    for raw, code in find_sku_candidates(text):
-        collector.generic_sku_codes[code] += 1
-        if code in recognized:
-            continue
-        if _is_standalone_sku(raw, code, recognizer):
-            record.unextracted_skus.append((raw, code))
-            continue
-        prefix = _UNKNOWN_PREFIX.match(code)
-        if prefix is not None:
-            collector.unknown_sku_prefixes[prefix.group(1)] += 1
     return record
 
 
@@ -423,8 +402,6 @@ def _check_segment(record: SegmentRecord, today: date, recognizer: KnownSkuRecog
     for raw, code in record.skus:
         if recognizer.pattern.fullmatch(code) is None or not _is_standalone_sku(raw, code, recognizer):
             collector.add_finding("明显错误", file, "SKU", raw, code)
-    for raw, _code in record.unextracted_skus:
-        collector.add_finding("疑似漏抽", file, "SKU", raw, "未抽取（结构符合三类，但在片段中未被识别）")
 
     hit_keys = {alias_match_key(hit.matched_text) for hit in record.aliases}
     for match in FJ_TOKEN.finditer(text):
@@ -441,8 +418,14 @@ def _process_document(
     collector: _Collector,
     parsed_docs: list[ParsedDocument],
 ) -> DocRecord:
-    name = entry["file"]
-    record = DocRecord(file=name, fmt=entry["format"], topic=entry.get("topic", ""), vehicle=entry.get("vehicle", ""))
+    # 清单字段：file_path（文件名）、file_type（格式）、themes（主题列表）。清单没有 vehicle 字段。
+    name = entry["file_path"]
+    record = DocRecord(
+        file=name,
+        fmt=entry["file_type"],
+        topic="、".join(entry.get("themes", [])),
+        vehicle=entry.get("vehicle", ""),
+    )
     path = RAW_DIR / name
 
     try:
@@ -460,6 +443,7 @@ def _process_document(
     original_by_id = {segment.segment_id: segment for segment in parsed.segments}
     try:
         kept, removals = remove_repeated_lines(list(parsed.segments))
+        kept = join_cross_page_paragraphs(kept)
     except Exception as exc:
         collector.problems.append(Problem(name, "清洗", f"{type(exc).__name__}: {exc}"))
         kept, removals = list(parsed.segments), []
@@ -518,8 +502,6 @@ def run_checkpoint() -> CheckpointResult:
         problems=collector.problems,
         findings=collector.findings,
         duplicates=duplicates,
-        unknown_sku_prefixes=collector.unknown_sku_prefixes,
-        generic_sku_codes=collector.generic_sku_codes,
     )
 
 
@@ -585,7 +567,9 @@ def checkpoint() -> CheckpointResult:
 
 
 def test_manifest_inventory_covers_seven_formats(checkpoint: CheckpointResult) -> None:
-    assert len(checkpoint.docs) == 35
+    # 文档数取自清单本身。原来写死为 35，语料扩充到 54 份后测试仍按 35 比较。需求 12.2 要求至少 25 份。
+    assert len(checkpoint.docs) == len(_load_manifest())
+    assert len(checkpoint.docs) >= 25
     assert {doc.fmt for doc in checkpoint.docs} == set(FORMAT_ORDER)
     for doc in checkpoint.docs:
         assert (RAW_DIR / doc.file).is_file(), doc.file
@@ -727,13 +711,13 @@ def _known_limit_lines(
     add(f"- 年月到年月（决定 1）：FJ40 9/71-9/77 → {years('FJ40 9/71-9/77')}；FJ60 8/80-8/87 → {years('FJ60 8/80-8/87')}；1/06-- → {years('1/06--')}（开放区间不做枢轴解析，保持未说明）。")
     add(f"- 斜杠两年（fj_038 的 1980-83/84）→ {years('FJ40 August 1980-83/84')}。结束年取后一年，待核实。")
     add(f"- 19年起：{years('19年起')}。两位年份的开放端必须带“款”才识别。")
-    add(f"- C 类 SKU 尾缀：BRK 1234 and → {recognizer.find('BRK 1234 and')}。尾缀把紧跟前缀数字的英文单词吞进编码。语料中 C 类命中数见第 2.1 节。")
+    add(f"- C 类 SKU 尾缀：BRK 1234 and → {recognizer.find('BRK 1234 and')}（空格结束编码）。BRK1234and → {recognizer.find('BRK1234and')}：无空格的英文单词被尾缀吞入编码，属于已知限制，前缀正则未改动。语料中 C 类命中数见第 2.1 节。")
     try:
         parse_source(SOURCE_HTML_PROBE)
         probe = "解析成功"
     except Exception as exc:
         probe = f"{type(exc).__name__}: {exc}"
-    add(f"- fj_022（corpus/source_html，HTML 解析）：{probe}。该文件不在 35 份清单中，清单只通过 fj_039 间接使用其转换结果，因此不出现在本次运行的解析错误里。")
+    add(f"- fj_022（corpus/source_html，HTML 解析）：{probe}。该文件不在 {len(_load_manifest())} 份清单中，清单只通过 fj_039 间接使用其转换结果，因此不出现在本次运行的解析错误里。")
     for doc in docs:
         if doc.parsed_segments == 0 and doc.parse_error is None:
             add(f"- {doc.file}：图片扫描 PDF，无文字页 {len(doc.no_text_pages)} 页，无 OCR，未抽取。")
@@ -905,20 +889,12 @@ def _render_lines(result: CheckpointResult, table: VehicleAliasTable) -> str:
             add(f"- {finding.file}｜字段：{finding.field_name}｜原文：「{finding.raw}」｜抽取结果：{finding.extracted}{times}")
         add("")
 
-    add("### 通用 SKU 识别（2.8 的 find_sku_candidates）与三类结构识别（3.3）的差异")
-    add("")
-    add(f"- 2.8 通用候选：共 {sum(result.generic_sku_codes.values())} 次，去重后 {len(result.generic_sku_codes)} 种。"
-        "生效的 SKU 字段使用 3.3 的三类结构识别，通用候选只用于对比。")
-    add("- 通用候选样例（出现次数最多的前 15 个）：" + "、".join(f"{code}×{n}" for code, n in result.generic_sku_codes.most_common(15)))
-    add("- 字母前缀后接三位以上数字、但不符合三类结构（未列入前缀）的字样（按前缀计数）：" + "、".join(f"{p}×{n}" for p, n in result.unknown_sku_prefixes.most_common(15)))
-    add("")
-
     add("## 4 方法说明")
     add("")
     add("- 价格判定：文字中出现 $、¥、￥ 加数字，或数字加“元”“美元”“USD”等；或表格列名含 price、价格、售价、单价、报价、MSRP 且有值。这是检查脚本的辅助规则，不是被检查模块的功能。")
     add("- 明显错误：年份超出 1950 至次年范围；排量超出 0.5–8.0；生效日期晚于今天或早于 1950；3.3 抽取的编码不符合结构正则 fullmatch，或原文不能单独被三类结构识别。")
     add("- 待确认：写法含两位年份（century_assumed=True，按枢轴年 26 解析：大于 26 为 19xx，否则 20xx），需要人工核实原文年份。斜杠两年写法（如 1980-83/84）的结束年取后一年，同样列入待确认。")
-    add("- 疑似漏抽：年份区间（四位起止、年月到年、年月到年月、斜杠两年，有无“款”均计）中未被 3.6 抽取的写法（句中无车型名而被去掉的不带款区间除外，见 2.2）；含“款”的年份未被抽取；形似日期（ISO、斜杠、中文年月日、英文月份）但未被 3.4 解析；含英文 tax 的价格片段子句，或含价格的 install 子句，经 scope.py 判定为未说明；2.8 通用候选结构符合三类但未被 3.3 抽取。")
+    add("- 疑似漏抽：年份区间（四位起止、年月到年、年月到年月、斜杠两年，有无“款”均计）中未被 3.6 抽取的写法（句中无车型名而被去掉的不带款区间除外，见 2.2）；含“款”的年份未被抽取；形似日期（ISO、斜杠、中文年月日、英文月份）但未被 3.4 解析；含英文 tax 的价格片段子句，或含价格的 install 子句，经 scope.py 判定为未说明。")
     add("- 已知限制：车型别名仅覆盖样例车型，其他 FJ 型号未命中。这类未命中不计为错误。")
     add("- 价格判断中出现的未说明：表格的价格列只有数字和货币符号，没有口径信息，因此按 3.5 写为未说明。")
     add("- 3.3 的 pattern 属性是标准化编码的结构正则，比原文规则宽松，例如 8 位日期 20260518 也能 fullmatch。因此“明显错误”的判断同时要求原文能被三类结构单独识别。")

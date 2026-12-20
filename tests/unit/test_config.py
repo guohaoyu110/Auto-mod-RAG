@@ -115,9 +115,10 @@ def test_project_config_loads_with_documented_defaults() -> None:
     assert cfg.pipeline.retrieval.rrf_k == 60
     assert cfg.pipeline.retrieval.fusion_top_n == 30
     assert cfg.pipeline.eval.bootstrap_iterations == 1000
-    # 两个阈值未设默认值，加载成功但为未配置状态
+    # 忠实度人工一致率下限未设默认值，加载成功但为未配置状态
     assert cfg.pipeline.eval.judge_agreement_floor is None
-    assert cfg.pipeline.eval.max_false_answer_rate is None
+    # 开发集负例误答率目标：原为未配置，任务 13.2 按登记规则设为演示验收标准 0.10（见 artifacts/eval_reports/dev_sweep/selection.md）
+    assert cfg.pipeline.eval.max_false_answer_rate == 0.1
 
 
 def test_optional_fields_fall_back_to_defaults_when_missing(tmp_path: Path) -> None:

@@ -2,7 +2,10 @@
 chunking:
   target_chars: 450          # 目标知识块长度（字符）
   overlap_chars: 60          # 重叠长度（字符）
-  max_chars: 900            # 最大允许长度
+  # 知识块长度上限（字符）。表格组按行整体保留，不能按字符切开。语料中 51 个表格组的 95 分位为 3362 字符，
+  # 最长为 4140 字符；3600 覆盖其中 50 个（98%），剩下的 1 个标记为 oversize。
+  # 注意：正文段落不超过上限时整段保留，所以调大上限会让 900 到 3600 字符之间的正文段落不再按句切分。
+  max_chars: 3600
   table_rows_per_chunk: 8   # 每个知识块包含的表格行数
 
 retrieval:
@@ -10,12 +13,19 @@ retrieval:
   min_filtered: 3          # 过滤后的最少知识块数，低于此值会回退
   m_evidence: 5            # 证据集大小（重排后保留的数量）
   lexical_top_k: 20        # 关键词检索（BM25）返回的候选数量
-  rrf_k: 60                # 倒数排名融合（RRF）常数 k
+  rrf_k: 60                # 倒数排名融合（RRF）常数 k。开发集扫描 20、60、100，保留 60（见 artifacts/eval_reports/dev_sweep/selection.md）
   fusion_top_n: 30         # RRF 融合后交给重排器的候选数量
+  # 最低相关度阈值（retrieval.min_relevance）不写在这里：代码目前只在 scripts/run_eval.py 的实验组覆盖项中读取它，
+  # 问答引擎由 build_engine(min_relevance=...) 传入，默认 0（不拒答）。开发集选定为 0（见 selection.md），与引擎默认一致。
 
 reranking:
-  enabled: true
-  min_relevance_score: 0.5  # 最低相关度阈值
+  # 演示版不做 CrossEncoder 重排：本机没有 torch 与 BGE-reranker-v2-m3 模型，装上要约 4GB，
+  # 且每次提问多几秒。没有重排时证据集取 RRF 融合后的前 m_evidence 个（需求 7.7）。
+  # 这个开关目前不起作用，保持 false 是为了让配置和实际行为一致。
+  enabled: false
+  # 最低相关度阈值，目前没有被使用（0 之外的值也不会生效）。引擎的 min_relevance 参数默认 0（不拒答），
+  # 阈值要在评测的开发集上确定后再启用（需求 13.9）。
+  min_relevance_score: 0.5
 
 metadata:
   vehicle_alias_file: config/vehicle_aliases.yaml
@@ -32,6 +42,6 @@ eval:
   # 忠实度人工一致率下限（需求 13.15）。未设默认值，请由用户根据人工抽检结果填写，范围 0 到 1。
   # 保持 null 表示未配置：加载配置不报错，但运行评测时会明确报错并要求填写。
   judge_agreement_floor: null
-  # 开发集负例误答率目标（需求 13.9）。未设默认值，请由用户填写，范围 0 到 1。
-  # 保持 null 表示未配置：开发集调参前必须填写。
-  max_false_answer_rate: null
+  # 开发集负例误答率目标（需求 13.9）。原值为 null，本次选参数前按预先登记的规则设为 0.10（演示验收标准，
+  # 见 artifacts/eval_reports/dev_sweep/selection.md）。开发集只有 6 道负例，0.10 实际要求 6 道全部拒答。
+  max_false_answer_rate: 0.10

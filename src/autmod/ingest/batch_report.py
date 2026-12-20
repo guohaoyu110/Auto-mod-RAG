@@ -33,6 +33,8 @@ class FileReport:
     error_message: str | None = None
     duplicate_of_source_name: str | None = None
     duplicate_of_doc_id: str | None = None
+    # 只对 PDF 有值（任务 4.1）：标题识别的状态、计数和回退原因。其他格式没有这个键。
+    heading_detection: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data: dict[str, Any] = {
@@ -45,6 +47,8 @@ class FileReport:
             "error_type": self.error_type,
             "error_message": self.error_message,
         }
+        if self.heading_detection is not None:
+            data["heading_detection"] = self.heading_detection
         if self.status == "duplicate":
             data["duplicate_of"] = {
                 "source_name": self.duplicate_of_source_name,
@@ -65,6 +69,9 @@ class BatchReport:
             content_hash=document.content_hash,
             segment_count=len(document.segments),
             no_text_pages=document.no_text_pages,
+            heading_detection=(
+                document.heading_detection.to_dict() if document.heading_detection is not None else None
+            ),
         )
         self.files.append(report)
         return report

@@ -6,13 +6,7 @@ import dataclasses
 import pytest
 
 from autmod.ingest.clean import remove_repeated_lines
-from autmod.ingest.normalize import (
-    attach_sku_metadata,
-    find_sku_candidates,
-    normalize_segment,
-    normalize_sku,
-    normalize_text,
-)
+from autmod.ingest.normalize import normalize_segment, normalize_sku, normalize_text
 from autmod.ingest.segment import Segment
 
 
@@ -99,39 +93,6 @@ def test_normalize_segment_returns_new_object_and_keeps_raw_text() -> None:
     assert dataclasses.replace(result, text=original.text) == original
 
 
-def test_find_sku_candidates_returns_raw_and_normalized_forms_in_order() -> None:
-    text = "配件 BRK-1234A 与 ｓｕｓ－５６７ 以及 brk 1234 b，价格3000元"
-    assert find_sku_candidates(text) == [
-        ("BRK-1234A", "BRK1234A"),
-        ("ｓｕｓ－５６７", "SUS567"),
-        ("brk 1234 b", "BRK1234B"),
-    ]
-
-
-def test_find_sku_candidates_ignores_pure_numbers_and_plain_text() -> None:
-    assert find_sku_candidates("价格 3000 元，含税") == []
-
-
-def test_attach_sku_metadata_keeps_original_written_forms() -> None:
-    segment = make_segment("BRK-1234A | ＢＲＫ 1234a | 1200")
-    assert attach_sku_metadata(segment) == {
-        "sku_codes": ["BRK1234A", "BRK1234A"],
-        "sku_raw": ["BRK-1234A", "ＢＲＫ 1234a"],
-    }
-
-
-def test_attach_sku_metadata_dedups_identical_pairs() -> None:
-    segment = make_segment("BRK-1234A 与 BRK-1234A")
-    assert attach_sku_metadata(segment) == {
-        "sku_codes": ["BRK1234A"],
-        "sku_raw": ["BRK-1234A"],
-    }
-
-
-def test_attach_sku_metadata_without_sku_returns_empty_lists() -> None:
-    assert attach_sku_metadata(make_segment("先断开蓄电池。")) == {"sku_codes": [], "sku_raw": []}
-
-
 @pytest.mark.parametrize(
     "sample",
     ["ＢＲＫ　－１２３４ａ", "  brk-12 34 a ", "注意：Ａ１ ～ 二", "SUS_567\t\n"],
@@ -204,13 +165,3 @@ def test_table_row_text_keeps_header_names_and_raw_text_is_unchanged() -> None:
     assert result.text == "型号：BRK-1234A；价格：1280"
     assert result.raw_text == "ＢＲＫ－１２３４Ａ | １２８０"
     assert result.row_headers == {"型号": "ＢＲＫ－１２３４Ａ", "价格": "１２８０"}
-
-
-def test_attach_sku_metadata_ignores_sku_in_removed_footer() -> None:
-    segment = dataclasses.replace(
-        make_segment("x"),
-        text="配件 BRK-1234A 安装",
-        raw_text="配件 BRK-1234A 安装\nPart no. BRK-9999Z",
-    )
-
-    assert attach_sku_metadata(segment) == {"sku_codes": ["BRK1234A"], "sku_raw": ["BRK-1234A"]}

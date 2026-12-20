@@ -1,0 +1,82 @@
+# 评测实验配置（任务 11.9、13.2，需求 13.4、13.9）
+#
+# 用法（只用开发集，不要运行 test）：
+#   .venv/bin/python scripts/run_eval.py --split dev --experiments config/experiments.yaml --report-root artifacts/eval_reports/dev_sweep
+#
+# 写法：
+#   - default 组列出的值必须与 config/pipeline.yaml 当前值相同。运行时会检查，不一致则拒绝运行。
+#   - 其他组只写相对于 default 的改动，没写的键沿用 config/pipeline.yaml（与 default 相同）。
+#   - 每组只改一个参数，便于看出单个参数的影响。
+#
+# 下面每个键都已在代码中核对会被读取：
+#   chunking.*                 src/autmod/ingest/chunk_pipeline.py 与 index_build.py（切块与索引构建）
+#   retrieval.rrf_k            src/autmod/query/rag.py 的 HybridRetriever（RRF 常数）
+#   retrieval.min_relevance    scripts/run_eval.py 读取后作为 QAEngine 的 min_relevance 传入（需求 7.8）。
+#                              它不在 pipeline.yaml 的加载结构里（config.py 不读取），
+#                              目前只能经实验组设置；默认 0（不拒答）。
+#
+# 分两段运行（见 artifacts/eval_reports/dev_sweep/selection.md）：
+#   段 A：切块参数。本文件当前只含默认组与切块变体，每个切块变体单独重建索引到 artifacts/index_builds/exp_<组名>/。
+#   段 B：检索参数（rrf_k、min_relevance）。段 A 选出切块参数后，再加入对应的组。
+#
+# 不扫描的键：retrieval.min_filtered。类别过滤默认关闭（build_engine 固定 use_category=False），
+#   回退不会触发，它对结果没有影响（需求 13.2 的规则 5），所以不列入实验。
+#
+# 不在这里覆盖：reranking.*（演示版没有重排）、models.*、eval.*（不影响索引内容）。
+
+experiments:
+  default:
+    chunking:
+      target_chars: 450
+      overlap_chars: 60
+      max_chars: 3600
+      table_rows_per_chunk: 8
+    retrieval:
+      top_k: 20
+      min_filtered: 3
+      m_evidence: 5
+      lexical_top_k: 20
+      rrf_k: 60
+      fusion_top_n: 30
+      min_relevance: 0.0
+
+  # 段 A：切块长度，取值 300、450（默认）、700
+  target_chars_300:
+    chunking:
+      target_chars: 300
+  target_chars_700:
+    chunking:
+      target_chars: 700
+
+  # 段 A：重叠长度，取值 60（默认）、120。重叠不少于 60 字符（需求 13.13），所以不取 0
+  overlap_chars_120:
+    chunking:
+      overlap_chars: 120
+
+  # 段 A：表格每组行数，取值 4、8（默认）、16
+  table_rows_4:
+    chunking:
+      table_rows_per_chunk: 4
+  table_rows_16:
+    chunking:
+      table_rows_per_chunk: 16
+
+  # 段 B：倒数排名融合常数 rrf_k，取值 20、60（默认）、100。切块与默认相同，共用 latest
+  rrf_k_20:
+    retrieval:
+      rrf_k: 20
+  rrf_k_100:
+    retrieval:
+      rrf_k: 100
+
+  # 段 B：最低相关度阈值，三个候选值取自开发集 top_vector_score 的分位点（登记见 artifacts/eval_reports/dev_sweep/selection.md 第三节）。
+  # 0 为默认（不拒答）。阈值只影响拒答判定，不改变 Hit@K 与 MRR（证据仍然返回）。
+  min_relevance_pos_p25:
+    retrieval:
+      min_relevance: 0.6531
+  min_relevance_neg_p50:
+    retrieval:
+      min_relevance: 0.6677
+  min_relevance_neg_max:
+    retrieval:
+      min_relevance: 0.7087

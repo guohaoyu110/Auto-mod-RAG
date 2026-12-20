@@ -1,0 +1,45 @@
+13.2 默认组：artifacts/eval_reports/dev_sweep/20261220-032005-dev-experiments/default（索引 20261220_105000）
+本次复跑：artifacts/eval_reports/verification_20261220/dev_rerun/20261220-052847-dev（索引 20261220_105000）
+配置哈希一致：True
+
+总体指标（13.2 默认组 → 本次复跑）
+指标                    13.2 默认组                          本次复跑                              差值
+Hit@1                 0.7000 [0.4000, 1.0000] n=10      0.7000 [0.4000, 1.0000] n=10      +0.0000
+Hit@3                 0.9000 [0.7000, 1.0000] n=10      0.9000 [0.7000, 1.0000] n=10      +0.0000
+Hit@5                 1.0000 [1.0000, 1.0000] n=10      1.0000 [1.0000, 1.0000] n=10      +0.0000
+MRR                   0.8083 [0.5917, 1.0000] n=10      0.8083 [0.5917, 1.0000] n=10      +0.0000
+关键事实覆盖率               0.6667 [0.4667, 0.8500] n=10      0.7167 [0.5167, 0.9000] n=10      +0.0500
+拒答率（负例）               1.0000 [1.0000, 1.0000] n=6       1.0000 [1.0000, 1.0000] n=6       +0.0000
+误答率（负例）               0.0000 [0.0000, 0.0000] n=6       0.0000 [0.0000, 0.0000] n=6       +0.0000
+正例被拒答比例               0.1000 [0.0000, 0.3000] n=10      0.0000 [0.0000, 0.0000] n=10      -0.1000
+引用有效率                 1.0000 [1.0000, 1.0000] n=16      1.0000 [1.0000, 1.0000] n=16      +0.0000
+价格与 SKU 目录一致          0.8889 [0.6667, 1.0000] n=9       0.8889 [0.6667, 1.0000] n=9       +0.0000
+
+逐题比较（13.2 默认组 → 本次复跑）
+题号      类型        状态（前→后）                               命中排名（前→后）           拒答（前→后）         引用有效（前→后）
+p001    positive  ok → ok                               2 → 2               False → False   True → True
+p002    positive  ok → ok                               4 → 4               False → False   True → True
+p008    positive  ok → ok                               1 → 1               False → False   True → True
+p012    positive  ok → ok                               1 → 1               False → False   True → True
+p014    positive  ok → ok                               1 → 1               False → False   True → True
+p015    positive  ok → ok                               1 → 1               False → False   True → True
+p020    positive  ok → ok                               3 → 3               True → False    True → True
+p022    positive  ok → ok                               1 → 1               False → False   True → True
+p026    positive  ok → ok                               1 → 1               False → False   True → True
+p028    positive  ok → ok                               1 → 1               False → False   True → True
+n031    negative  ok → ok                               None → None         True → True     True → True
+n035    negative  sku_not_found → sku_not_found         None → None         True → True     True → True
+n038    negative  ok → ok                               None → None         True → True     True → True
+n041    negative  ok → ok                               None → None         True → True     True → True
+n042    negative  ok → ok                               None → None         True → True     True → True
+n044    negative  ok → ok                               None → None         True → True     True → True
+
+逐题记录有差异的题目：['p020']（共 16 题）
+
+答案文字完全相同（去空白、全角半角统一后）：2/16 题
+
+本次复跑的忠实度（13.2 默认组无此项，不比较）
+  忠实度：0.8883 [0.8133, 0.9583] n=10
+  陈述：{'total': 44, 'supported': 38, 'unsupported': 6, 'no_citation': 5, 'citation_missing': 0, 'llm_judged': 39}
+  排除：{'拒答型答案，不计入忠实度': 6, '无答案（系统错误），不计入忠实度': 0, '没有可判定的陈述，不计入忠实度': 0}
+  人工抽检：待抽检陈述 39 条，抽取 39 条，状态 待人工判定

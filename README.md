@@ -15,17 +15,16 @@
 
 - **多格式文档支持**：PDF、DOCX、XLSX、Markdown、TXT、HTML
 - **结构化切块**：保持文档结构完整（标题、步骤、表格行）
-- **智能检索**：向量检索 + CrossEncoder 重排 + 元数据过滤
+- **智能检索**：向量检索 + BM25 关键词检索（RRF 融合），支持车型、SKU、年款、配置过滤。演示版未做 CrossEncoder 重排
 - **答案可追溯**：每条回答都标注原文出处
-- **模型灵活切换**：支持 Ollama 本地模型和 OpenAI 兼容接口
-- **私有化部署**：Docker + Nginx，资料不离本地服务器
+- **模型可切换**：默认使用云端接口（对话 DeepSeek，向量阿里云百炼，均为 OpenAI 兼容接口）。本地 Ollama 可切换，未验证
+- **部署**：Docker Compose + Nginx，仅限内网演示（API 无鉴权）。容器部署未做冒烟测试。问题和资料片段会发送给云端模型服务商
 
 ## 技术栈
 
 - **后端**：Python + FastAPI
-- **向量模型**：BGE-M3
-- **重排模型**：BGE-reranker-v2-m3
-- **对话模型**：Qwen2.5（默认）或 OpenAI 兼容模型
+- **对话模型**：DeepSeek（默认，OpenAI 兼容接口）
+- **向量模型**：阿里云百炼 text-embedding-v3（默认，OpenAI 兼容接口）
 - **向量检索**：本地 NumPy 矩阵（支持 metadata 过滤）
 - **文档解析**：pdfplumber、python-docx、openpyxl
 - **部署**：Docker + Docker Compose + Nginx
@@ -41,7 +40,8 @@ auto-mod-rag/
 ├── tests/                              # 测试代码
 ├── deploy/                             # 部署配置
 ├── artifacts/                          # 生成产物
-└── eval/                               # 评测工具
+├── eval/                               # 黄金数据集（questions.jsonl）
+└── scripts/                            # 评测、校验与入库检查脚本
 ```
 
 ## 快速开始
@@ -53,11 +53,11 @@ auto-mod-rag/
 git clone <repository-url>
 cd auto-mod-rag
 
-# 安装依赖
+# 安装依赖（需要 Python 3.10 或更高版本）
 pip install -r requirements.txt
+pip install -e .        # 必须执行，否则 autmod 包无法被导入
 
-# 安装 Ollama（可选，用于本地模型）
-# 参考：https://ollama.com/
+# 本地模型 Ollama 可选，未验证。参考：https://ollama.com/
 ```
 
 ### 2. 配置系统
@@ -67,35 +67,53 @@ pip install -r requirements.txt
    cp .env.example .env
    ```
 
-2. 编辑 `.env` 文件，设置模型后端和路径。
+2. 编辑 `.env`，填入两个必填密钥。变量名以 `.env.example` 为准：
+   - `DEEPSEEK_API_KEY`：对话模型，问答必需
+   - `ALIBABA_EMBED_API_KEY`：阿里云百炼向量模型，入库与问答都需要
+
+   其余变量（模型名、目录路径）有默认值。`.env` 已被 `.gitignore` 忽略，不要提交。
 
 ### 3. 添加知识文档
 
-将源文档放入 `corpus/raw/` 目录，然后创建语料清单 `corpus/manifest.yaml`。
+将源文档放入 `corpus/raw/`，并在 `corpus/manifest.yaml` 中登记。仓库已附带示例登记。
 
 ### 4. 构建索引
 
+在项目根目录执行：
+
 ```bash
-python -m src.autmod.cli ingest --config config/pipeline.yaml
+python -m src.autmod.cli ingest
 ```
+
+入库会调用向量模型接口。
 
 ### 5. 启动服务
 
-```bash
-# 开发模式
-python -m src.autmod.cli serve --config config/pipeline.yaml
+Web 界面：
 
-# 生产部署
-docker-compose up -d
+```bash
+./run_streamlit.sh
+```
+
+`run_streamlit.sh` 固定读取仓库内的 `.venv`（`source .venv/bin/activate`）。没有 `.venv` 时，直接运行：
+
+```bash
+PYTHONPATH=. streamlit run src/autmod/ui/app.py
+```
+
+容器部署（API 与 Nginx，未做容器冒烟测试）：
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
 ### 6. 使用系统
 
-访问 API 接口：
+容器部署后可访问的 API 接口：
 - 问答接口：`POST /v1/ask`
 - 健康检查：`GET /v1/health`
 
-或使用提供的 Web 界面。
+或使用第 5 步的 Web 界面。
 
 ## 设计理念
 
@@ -108,28 +126,41 @@ docker-compose up -d
 
 ### 在线链路（问答）
 1. **问题理解** → 车型/SKU 标准化
-2. **检索重排** → 向量 + CrossEncoder
+2. **检索** → 向量与关键词混合检索（RRF 融合），演示版无重排
 3. **证据选择** → 多路融合
-4. **答案生成** → 带引用编号的流式输出
+4. **答案生成** → 带引用编号的答案（非流式）
 
 ## 评测体系
 
-系统包含完整的离线评测框架：
-- **500+ 标注问题**：覆盖 5 类知识
+系统包含离线评测框架：
+- **45 道标注问题**（正例 30、负例 15）：覆盖 5 类知识，开发集 16 题、测试集 29 题
 - **黄金证据标注**：不依赖 chunk 编号
 - **检索指标**：Hit@K、MRR
 - **答案指标**：关键事实覆盖率
 
+运行评测（会调用云端模型，每题约 3 次调用，产生少量费用）：
+
+```bash
+python scripts/run_eval.py --split dev     # 开发集，用于选参数
+python scripts/run_eval.py --split test    # 测试集，只报告最终数字
+```
+
 ## 后续步骤
 
-1. **添加实际文档**：收集约 50 份汽车改装相关文档
-2. **标注测试集**：创建 500+ 标注问题
+1. **添加实际文档**：当前语料 54 份，其中 19 份为合成演示数据
+2. **扩充标注问题**：当前 45 题，样本少于需求要求的 150 题
 3. **调优参数**：测试不同 chunk 大小和检索策略
 4. **部署验证**：在测试服务器上运行完整流程
 
+## 语料授权
+
+- **第三方资料**：`corpus/` 中的第三方资料（厂商手册、零件表、网页与论坛内容）由作者在已获授权的前提下用于本项目的使用与公开发布。这些资料不适用本仓库的 MIT 许可证。每份资料的来源网址记录在 `corpus/manifest.yaml`。
+- **维基百科条目**：`fj_072_txt_zh_wiki_landcruiser.txt` 的内容来自中文维基百科，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。使用时需要署名，并以相同方式共享。
+- **合成演示数据**：`demo_088` 至 `demo_091`，以及清单中来源网址为 example.com 占位地址的 `fj_073` 至 `fj_087`，为项目组原创。其中的价格、适配结论与日期均为虚构，不得当作真实报价或真实适配结论使用。
+
 ## 许可证
 
-MIT License
+代码：MIT（见 LICENSE）；语料：见上节
 
 ## 联系方式
 

@@ -268,6 +268,33 @@ def test_generic_or_non_model_text_is_not_recognized(text: str) -> None:
         assert table.find_vehicle_aliases(text) == []
 
 
+@pytest.mark.parametrize(
+    ("text", "canonical", "matched"),
+    [
+        ("FJ42 变速箱", "丰田 FJ42", "FJ42"),
+        ("fj-42 排气管", "丰田 FJ42", "fj-42"),  # 大小写与连字符被忽略
+        ("Fj 42 Wagon", "丰田 FJ42", "Fj 42"),  # 空格被忽略
+        ("Toyota FJ Cruiser 保险杠", "丰田 FJ Cruiser", "Toyota FJ"),
+        ("toyota-fj 保险杠", "丰田 FJ Cruiser", "toyota-fj"),  # 大小写与连字符被忽略
+        ("TOYOTA  FJ 轮胎", "丰田 FJ Cruiser", "TOYOTA  FJ"),  # 大小写与空格被忽略
+        ("Toyota FJ40 排气管", "丰田 FJ40", "FJ40"),  # 新增 Toyota FJ 不影响 FJ40 的命中
+    ],
+)
+def test_newly_added_aliases_are_recognized(text: str, canonical: str, matched: str) -> None:
+    with VehicleAliasTable(":memory:") as table:
+        table.load_file(REPO_ALIAS_FILE, source="config/vehicle_aliases.yaml")
+        hits = table.find_vehicle_aliases(text)
+
+    assert [(h.canonical_model, h.matched_text) for h in hits] == [(canonical, matched)]
+
+
+def test_fj42_does_not_match_other_codes_with_same_digits() -> None:
+    with VehicleAliasTable(":memory:") as table:
+        table.load_file(REPO_ALIAS_FILE, source="config/vehicle_aliases.yaml")
+
+        assert table.find_vehicle_aliases("BJ42 发动机") == []
+
+
 def test_repository_alias_file_is_marked_as_demo_data() -> None:
     header = "\n".join(REPO_ALIAS_FILE.read_text(encoding="utf-8").splitlines()[:3])
 
@@ -334,3 +361,30 @@ def test_conflict_inside_file_is_reported_with_file_name(tmp_path: Path) -> None
         hits = table.find_vehicle_aliases("D90")
 
     assert [h.canonical_model for h in hits] == ["Model A"]
+
+
+def test_alias_table_can_be_queried_from_another_thread():
+    """问答接口把引擎放进线程池执行；别名表在主线程创建，在工作线程里查询不能报错。
+
+    别名表加载完成后只读，所以允许跨线程使用是安全的。
+    """
+    import threading
+
+    from autmod.store.catalog import VehicleAliasTable
+
+    table = VehicleAliasTable(":memory:")
+    table.add_alias("Land Rover Defender 90", "D90")
+    results: list = []
+    errors: list = []
+
+    def worker() -> None:
+        try:
+            results.append([h.canonical_model for h in table.find_vehicle_aliases("D90 刹车片")])
+        except Exception as exc:  # noqa: BLE001
+            errors.append(exc)
+
+    thread = threading.Thread(target=worker)
+    thread.start()
+    thread.join()
+    assert not errors, errors
+    assert results == [["Land Rover Defender 90"]]

@@ -130,9 +130,15 @@ class OpenAICompatConfig:
     api_key_ref: str
     chat_model: str
     embedding_model: str
+    # 对话模型可以和向量模型用不同的服务商。两项都不写时，对话沿用上面的 base_url 和 api_key_ref。
+    chat_base_url: str | None = None
+    chat_api_key_ref: str | None = None
 
     def resolve_api_key(self, environ: Mapping[str, str] | None = None) -> str | None:
         return resolve_env_placeholder(self.api_key_ref, environ)
+
+    def resolve_chat_api_key(self, environ: Mapping[str, str] | None = None) -> str | None:
+        return resolve_env_placeholder(self.chat_api_key_ref or self.api_key_ref, environ)
 
 
 @dataclass(frozen=True)
@@ -167,6 +173,7 @@ class ModelsConfig:
 class AppConfig:
     pipeline: PipelineConfig
     models: ModelsConfig
+    corpus_manifest_version: str
 
 
 class _Section:
@@ -200,6 +207,12 @@ class _Section:
         if not isinstance(value, str) or not value.strip():
             raise self._fail(key, f"应为非空字符串，实际为 {_type_name(value)}")
         return value
+
+    def get_optional_str(self, key: str) -> str | None:
+        """读取可选字符串。字段缺失或为 null 返回 None；存在但不是非空字符串则报错。"""
+        if key not in self._raw or self._raw[key] is None:
+            return None
+        return self.get_str(key)
 
     def get_int(self, key: str, *, default: Any = _REQUIRED, minimum: int | None = None) -> int:
         if key not in self._raw:
@@ -364,11 +377,34 @@ def _parse_models(data: Mapping[str, Any], file: str) -> ModelsConfig:
             f"配置文件 {file} 字段 openai.api_key 必须是环境变量占位符（如 ${{OPENAI_API_KEY}}），"
             "不能把密钥直接写入配置文件"
         )
+    
+    # 展开环境变量
+    base_url_raw = oa.get_str("base_url")
+    chat_model_raw = oa.get_str("chat_model")
+    embedding_model_raw = oa.get_str("embedding_model")
+    
+    # 从环境变量读取实际值（如果配置的是占位符）
+    base_url = _resolve_env_value(base_url_raw)
+    chat_model = _resolve_env_value(chat_model_raw)
+    embedding_model = _resolve_env_value(embedding_model_raw)
+    
+    # 对话专用的服务地址和密钥（可选）。密钥同样只能写成占位符。
+    chat_base_url_raw = oa.get_optional_str("chat_base_url")
+    chat_base_url = (_resolve_env_value(chat_base_url_raw) or chat_base_url_raw) if chat_base_url_raw else None
+    chat_api_key_ref = oa.get_optional_str("chat_api_key")
+    if chat_api_key_ref is not None and _PLACEHOLDER_RE.fullmatch(chat_api_key_ref) is None:
+        raise ConfigError(
+            f"配置文件 {file} 字段 openai.chat_api_key 必须是环境变量占位符（如 ${{DEEPSEEK_API_KEY}}），"
+            "不能把密钥直接写入配置文件"
+        )
+
     openai = OpenAICompatConfig(
-        base_url=oa.get_str("base_url"),
-        api_key_ref=api_key_ref,
-        chat_model=oa.get_str("chat_model"),
-        embedding_model=oa.get_str("embedding_model"),
+        base_url=base_url or base_url_raw,
+        api_key_ref=api_key_ref,  # 保持为占位符
+        chat_model=chat_model or chat_model_raw,
+        embedding_model=embedding_model or embedding_model_raw,
+        chat_base_url=chat_base_url,
+        chat_api_key_ref=chat_api_key_ref,
     )
 
     lm = root.get_section("local_models")
@@ -398,10 +434,28 @@ def load_models_config(path: Path | str) -> ModelsConfig:
 def load_config(config_dir: Path | str | None = None) -> AppConfig:
     """读取 config_dir 下的 pipeline.yaml 与 models.yaml。未指定时使用项目根目录下的 config/。"""
     base = DEFAULT_CONFIG_DIR if config_dir is None else Path(config_dir)
+    # 加载语料清单以获取版本号
+    from autmod.corpus_manifest import load_manifest
+    manifest = load_manifest()
     return AppConfig(
         pipeline=load_pipeline_config(base / PIPELINE_FILE),
         models=load_models_config(base / MODELS_FILE),
+        corpus_manifest_version=manifest.version,
     )
+
+
+def _resolve_env_value(ref: str) -> str | None:
+    """把 ${VAR} 形式的占位符展开为环境变量的值。
+    
+    与 resolve_env_placeholder 类似，但用于非密钥字段。
+    变量缺失或为空时返回 None。
+    """
+    m = _PLACEHOLDER_RE.fullmatch(ref)
+    if m is None:
+        return None  # 不是占位符，原样返回
+    env = os.environ
+    value = env.get(m.group(1))
+    return value if value else None
 
 
 def resolve_env_placeholder(ref: str, environ: Mapping[str, str] | None = None) -> str | None:

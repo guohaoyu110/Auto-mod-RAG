@@ -1,0 +1,107 @@
+测试集正式运行：artifacts/eval_reports/20261220-035249-test-final
+索引版本：20261220_105000；重采样次数：1000；题数：29
+比较的指标行数：90
+
+区段                    指标                      重算                                        报告                                        结果
+整体                    hit@1                   n=20 v=0.55 [0.35, 0.75]                  n=20 v=0.55 [0.35, 0.75]                  一致
+整体                    hit@3                   n=20 v=0.8 [0.6, 0.95]                    n=20 v=0.8 [0.6, 0.95]                    一致
+整体                    hit@5                   n=20 v=0.9 [0.75, 1.0]                    n=20 v=0.9 [0.75, 1.0]                    一致
+整体                    mrr                     n=20 v=0.6808 [0.5092, 0.8417]            n=20 v=0.6808 [0.5092, 0.8417]            一致
+整体                    fact_coverage           n=20 v=0.7 [0.5167, 0.8583]               n=20 v=0.7 [0.5167, 0.8583]               一致
+整体                    refusal_rate            n=9 v=1.0 [1.0, 1.0]                      n=9 v=1.0 [1.0, 1.0]                      一致
+整体                    false_answer_rate       n=9 v=0.0 [0.0, 0.0]                      n=9 v=0.0 [0.0, 0.0]                      一致
+整体                    positive_refusal_rate   n=20 v=0.05 [0.0, 0.15]                   n=20 v=0.05 [0.0, 0.15]                   一致
+整体                    citation_valid          n=29 v=1.0 [1.0, 1.0]                     n=29 v=1.0 [1.0, 1.0]                     一致
+整体                    price_consistency       n=15 v=0.9333 [0.8, 1.0]                  n=15 v=0.9333 [0.8, 1.0]                  一致
+语料类型 public           hit@1                   n=13 v=0.6154 [0.3077, 0.8462]            n=13 v=0.6154 [0.3077, 0.8462]            一致
+语料类型 public           hit@3                   n=13 v=0.6923 [0.4615, 0.9231]            n=13 v=0.6923 [0.4615, 0.9231]            一致
+语料类型 public           hit@5                   n=13 v=0.8462 [0.6154, 1.0]               n=13 v=0.8462 [0.6154, 1.0]               一致
+语料类型 public           mrr                     n=13 v=0.6756 [0.4256, 0.8808]            n=13 v=0.6756 [0.4256, 0.8808]            一致
+语料类型 public           fact_coverage           n=13 v=0.6154 [0.3462, 0.8462]            n=13 v=0.6154 [0.3462, 0.8462]            一致
+语料类型 public           refusal_rate            n=9 v=1.0 [1.0, 1.0]                      n=9 v=1.0 [1.0, 1.0]                      一致
+语料类型 public           false_answer_rate       n=9 v=0.0 [0.0, 0.0]                      n=9 v=0.0 [0.0, 0.0]                      一致
+语料类型 public           positive_refusal_rate   n=13 v=0.0769 [0.0, 0.2308]               n=13 v=0.0769 [0.0, 0.2308]               一致
+语料类型 public           citation_valid          n=22 v=1.0 [1.0, 1.0]                     n=22 v=1.0 [1.0, 1.0]                     一致
+语料类型 public           price_consistency       n=9 v=0.8889 [0.6667, 1.0]                n=9 v=0.8889 [0.6667, 1.0]                一致
+语料类型 synthetic        hit@1                   n=7 v=0.4286 [0.1429, 0.8571]             n=7 v=0.4286 [0.1429, 0.8571]             一致
+语料类型 synthetic        hit@3                   n=7 v=1.0 [1.0, 1.0]                      n=7 v=1.0 [1.0, 1.0]                      一致
+语料类型 synthetic        hit@5                   n=7 v=1.0 [1.0, 1.0]                      n=7 v=1.0 [1.0, 1.0]                      一致
+语料类型 synthetic        mrr                     n=7 v=0.6905 [0.4762, 0.9048]             n=7 v=0.6905 [0.4762, 0.9048]             一致
+语料类型 synthetic        fact_coverage           n=7 v=0.8571 [0.6667, 1.0]                n=7 v=0.8571 [0.6667, 1.0]                一致
+语料类型 synthetic        refusal_rate            n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+语料类型 synthetic        false_answer_rate       n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+语料类型 synthetic        positive_refusal_rate   n=7 v=0.0 [0.0, 0.0]                      n=7 v=0.0 [0.0, 0.0]                      一致
+语料类型 synthetic        citation_valid          n=7 v=1.0 [1.0, 1.0]                      n=7 v=1.0 [1.0, 1.0]                      一致
+语料类型 synthetic        price_consistency       n=6 v=1.0 [1.0, 1.0]                      n=6 v=1.0 [1.0, 1.0]                      一致
+类别 installation       hit@1                   n=4 v=0.25 [0.0, 0.75]                    n=4 v=0.25 [0.0, 0.75]                    一致
+类别 installation       hit@3                   n=4 v=0.5 [0.0, 1.0]                      n=4 v=0.5 [0.0, 1.0]                      一致
+类别 installation       hit@5                   n=4 v=0.75 [0.25, 1.0]                    n=4 v=0.75 [0.25, 1.0]                    一致
+类别 installation       mrr                     n=4 v=0.3958 [0.0833, 0.8125]             n=4 v=0.3958 [0.0833, 0.8125]             一致
+类别 installation       fact_coverage           n=4 v=0.375 [0.0, 0.75]                   n=4 v=0.375 [0.0, 0.75]                   一致
+类别 installation       refusal_rate            n=1 v=1.0 [1.0, 1.0]                      n=1 v=1.0 [1.0, 1.0]                      一致
+类别 installation       false_answer_rate       n=1 v=0.0 [0.0, 0.0]                      n=1 v=0.0 [0.0, 0.0]                      一致
+类别 installation       positive_refusal_rate   n=4 v=0.0 [0.0, 0.0]                      n=4 v=0.0 [0.0, 0.0]                      一致
+类别 installation       citation_valid          n=5 v=1.0 [1.0, 1.0]                      n=5 v=1.0 [1.0, 1.0]                      一致
+类别 installation       price_consistency       n=1 v=1.0 [1.0, 1.0]                      n=1 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            hit@1                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            hit@3                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            hit@5                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            mrr                     n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            fact_coverage           n=4 v=0.8333 [0.5, 1.0]                   n=4 v=0.8333 [0.5, 1.0]                   一致
+类别 pricing            refusal_rate            n=2 v=1.0 [1.0, 1.0]                      n=2 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            false_answer_rate       n=2 v=0.0 [0.0, 0.0]                      n=2 v=0.0 [0.0, 0.0]                      一致
+类别 pricing            positive_refusal_rate   n=4 v=0.0 [0.0, 0.0]                      n=4 v=0.0 [0.0, 0.0]                      一致
+类别 pricing            citation_valid          n=6 v=1.0 [1.0, 1.0]                      n=6 v=1.0 [1.0, 1.0]                      一致
+类别 pricing            price_consistency       n=4 v=0.75 [0.25, 1.0]                    n=4 v=0.75 [0.25, 1.0]                    一致
+类别 sku_query          hit@1                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          hit@3                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          hit@5                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          mrr                     n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          fact_coverage           n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          refusal_rate            n=2 v=1.0 [1.0, 1.0]                      n=2 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          false_answer_rate       n=2 v=0.0 [0.0, 0.0]                      n=2 v=0.0 [0.0, 0.0]                      一致
+类别 sku_query          positive_refusal_rate   n=4 v=0.0 [0.0, 0.0]                      n=4 v=0.0 [0.0, 0.0]                      一致
+类别 sku_query          citation_valid          n=6 v=1.0 [1.0, 1.0]                      n=6 v=1.0 [1.0, 1.0]                      一致
+类别 sku_query          price_consistency       n=5 v=1.0 [1.0, 1.0]                      n=5 v=1.0 [1.0, 1.0]                      一致
+类别 troubleshooting    hit@1                   n=4 v=0.5 [0.0, 1.0]                      n=4 v=0.5 [0.0, 1.0]                      一致
+类别 troubleshooting    hit@3                   n=4 v=0.75 [0.25, 1.0]                    n=4 v=0.75 [0.25, 1.0]                    一致
+类别 troubleshooting    hit@5                   n=4 v=0.75 [0.25, 1.0]                    n=4 v=0.75 [0.25, 1.0]                    一致
+类别 troubleshooting    mrr                     n=4 v=0.5833 [0.1667, 1.0]                n=4 v=0.5833 [0.1667, 1.0]                一致
+类别 troubleshooting    fact_coverage           n=4 v=0.5 [0.0, 1.0]                      n=4 v=0.5 [0.0, 1.0]                      一致
+类别 troubleshooting    refusal_rate            n=1 v=1.0 [1.0, 1.0]                      n=1 v=1.0 [1.0, 1.0]                      一致
+类别 troubleshooting    false_answer_rate       n=1 v=0.0 [0.0, 0.0]                      n=1 v=0.0 [0.0, 0.0]                      一致
+类别 troubleshooting    positive_refusal_rate   n=4 v=0.25 [0.0, 0.75]                    n=4 v=0.25 [0.0, 0.75]                    一致
+类别 troubleshooting    citation_valid          n=5 v=1.0 [1.0, 1.0]                      n=5 v=1.0 [1.0, 1.0]                      一致
+类别 troubleshooting    price_consistency       n=1 v=1.0 [1.0, 1.0]                      n=1 v=1.0 [1.0, 1.0]                      一致
+类别 unclassified       hit@1                   n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 unclassified       hit@3                   n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 unclassified       hit@5                   n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 unclassified       mrr                     n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 unclassified       fact_coverage           n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 unclassified       refusal_rate            n=1 v=1.0 [1.0, 1.0]                      n=1 v=1.0 [1.0, 1.0]                      一致
+类别 unclassified       false_answer_rate       n=1 v=0.0 [0.0, 0.0]                      n=1 v=0.0 [0.0, 0.0]                      一致
+类别 unclassified       positive_refusal_rate   n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 unclassified       citation_valid          n=1 v=1.0 [1.0, 1.0]                      n=1 v=1.0 [1.0, 1.0]                      一致
+类别 unclassified       price_consistency       n=0 v=None [None, None]                   n=0 v=None [None, None]                   一致
+类别 vehicle_compatibilityhit@1                   n=4 v=0.0 [0.0, 0.0]                      n=4 v=0.0 [0.0, 0.0]                      一致
+类别 vehicle_compatibilityhit@3                   n=4 v=0.75 [0.25, 1.0]                    n=4 v=0.75 [0.25, 1.0]                    一致
+类别 vehicle_compatibilityhit@5                   n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+类别 vehicle_compatibilitymrr                     n=4 v=0.425 [0.275, 0.5]                  n=4 v=0.425 [0.275, 0.5]                  一致
+类别 vehicle_compatibilityfact_coverage           n=4 v=0.7917 [0.5833, 1.0]                n=4 v=0.7917 [0.5833, 1.0]                一致
+类别 vehicle_compatibilityrefusal_rate            n=2 v=1.0 [1.0, 1.0]                      n=2 v=1.0 [1.0, 1.0]                      一致
+类别 vehicle_compatibilityfalse_answer_rate       n=2 v=0.0 [0.0, 0.0]                      n=2 v=0.0 [0.0, 0.0]                      一致
+类别 vehicle_compatibilitypositive_refusal_rate   n=4 v=0.0 [0.0, 0.0]                      n=4 v=0.0 [0.0, 0.0]                      一致
+类别 vehicle_compatibilitycitation_valid          n=6 v=1.0 [1.0, 1.0]                      n=6 v=1.0 [1.0, 1.0]                      一致
+类别 vehicle_compatibilityprice_consistency       n=4 v=1.0 [1.0, 1.0]                      n=4 v=1.0 [1.0, 1.0]                      一致
+
+题数统计一致：True；确定性检查一致：True
+忠实度聚合（逐题判定取自 results.jsonl，判定本身未重算）：
+  metric 重算 {'name': '忠实度（逐题平均）', 'n': 19, 'value': 0.7975, 'ci_low': 0.7114, 'ci_high': 0.8812, 'small_sample': True} / 报告 {'name': '忠实度（逐题平均）', 'n': 19, 'value': 0.7975, 'ci_low': 0.7114, 'ci_high': 0.8812, 'small_sample': True}
+  题数 19，排除 {'拒答型答案，不计入忠实度': 10, '无答案（系统错误），不计入忠实度': 0, '没有可判定的陈述，不计入忠实度': 0}，陈述 {'total': 91, 'supported': 72, 'unsupported': 19, 'no_citation': 12, 'citation_missing': 0, 'llm_judged': 79}
+  按类别一致：True
+
+命中排名：记录值与全文重算逐题一致的题数 29/29
+若直接用截断后的 200 字符文本重算，以下题目的命中排名会变化：['p004', 'p005', 'p011', 'p017', 'p018', 'p019']
+
+结论：全部一致
+EXIT=0

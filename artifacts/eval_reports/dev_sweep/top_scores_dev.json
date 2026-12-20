@@ -1,0 +1,184 @@
+[
+  {
+    "id": "p001",
+    "kind": "positive",
+    "category": "vehicle_compatibility",
+    "top_vector_score": 0.7484061121940613,
+    "short_circuit": false
+  },
+  {
+    "id": "p002",
+    "kind": "positive",
+    "category": "vehicle_compatibility",
+    "top_vector_score": 0.7154697179794312,
+    "short_circuit": false
+  },
+  {
+    "id": "p008",
+    "kind": "positive",
+    "category": "sku_query",
+    "top_vector_score": 0.6379767060279846,
+    "short_circuit": false
+  },
+  {
+    "id": "p012",
+    "kind": "positive",
+    "category": "sku_query",
+    "top_vector_score": 0.5336690545082092,
+    "short_circuit": false
+  },
+  {
+    "id": "p014",
+    "kind": "positive",
+    "category": "pricing",
+    "top_vector_score": 0.6061587333679199,
+    "short_circuit": false
+  },
+  {
+    "id": "p015",
+    "kind": "positive",
+    "category": "pricing",
+    "top_vector_score": 0.7750558853149414,
+    "short_circuit": false
+  },
+  {
+    "id": "p020",
+    "kind": "positive",
+    "category": "installation",
+    "top_vector_score": 0.7200658917427063,
+    "short_circuit": false
+  },
+  {
+    "id": "p022",
+    "kind": "positive",
+    "category": "installation",
+    "top_vector_score": 0.7019659280776978,
+    "short_circuit": false
+  },
+  {
+    "id": "p026",
+    "kind": "positive",
+    "category": "troubleshooting",
+    "top_vector_score": 0.7347075343132019,
+    "short_circuit": false
+  },
+  {
+    "id": "p028",
+    "kind": "positive",
+    "category": "troubleshooting",
+    "top_vector_score": 0.6985013484954834,
+    "short_circuit": false
+  },
+  {
+    "id": "n031",
+    "kind": "negative",
+    "category": "vehicle_compatibility",
+    "top_vector_score": 0.6509693264961243,
+    "short_circuit": false
+  },
+  {
+    "id": "n035",
+    "kind": "negative",
+    "category": "sku_query",
+    "top_vector_score": null,
+    "short_circuit": true
+  },
+  {
+    "id": "n038",
+    "kind": "negative",
+    "category": "pricing",
+    "top_vector_score": 0.6677302122116089,
+    "short_circuit": false
+  },
+  {
+    "id": "n041",
+    "kind": "negative",
+    "category": "installation",
+    "top_vector_score": 0.6965986490249634,
+    "short_circuit": false
+  },
+  {
+    "id": "n042",
+    "kind": "negative",
+    "category": "troubleshooting",
+    "top_vector_score": 0.7086787223815918,
+    "short_circuit": false
+  },
+  {
+    "id": "n044",
+    "kind": "negative",
+    "category": "unclassified",
+    "top_vector_score": 0.48530077934265137,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_1",
+    "kind": "demo",
+    "category": "vehicle_compatibility",
+    "top_vector_score": 0.7484061121940613,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_2",
+    "kind": "demo",
+    "category": "vehicle_compatibility",
+    "top_vector_score": 0.749335527420044,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_3",
+    "kind": "demo",
+    "category": "sku_query",
+    "top_vector_score": 0.7370178699493408,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_4",
+    "kind": "demo",
+    "category": "sku_query",
+    "top_vector_score": 0.647415280342102,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_5",
+    "kind": "demo",
+    "category": "pricing",
+    "top_vector_score": 0.6371830701828003,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_6",
+    "kind": "demo",
+    "category": "pricing",
+    "top_vector_score": 0.6782556772232056,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_7",
+    "kind": "demo",
+    "category": "installation",
+    "top_vector_score": 0.7026299238204956,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_8",
+    "kind": "demo",
+    "category": "installation",
+    "top_vector_score": 0.6584511995315552,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_9",
+    "kind": "demo",
+    "category": "troubleshooting",
+    "top_vector_score": 0.6826669573783875,
+    "short_circuit": false
+  },
+  {
+    "id": "demo_10",
+    "kind": "demo",
+    "category": "troubleshooting",
+    "top_vector_score": 0.7755758762359619,
+    "short_circuit": false
+  }
+]

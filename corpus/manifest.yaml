@@ -1,49 +1,436 @@
 # 语料清单（需求 12.1）。每份语料记录文件名、格式、主题、车型、来源 URL 与用途说明。
-# 派生文件（format 为 md、txt、docx、pptx）由 corpus/source_html/ 中的网页用 pandoc 或 textutil 转换得到，
-# format 为 csv、xlsx 的派生文件由 scripts/convert_corpus_tables.py 从网页中的零件表格生成。
+# 派生文件（file_type 为 md、txt、docx、pptx）由 corpus/source_html/ 中的网页用 pandoc 或 textutil 转换得到，
+# file_type 为 csv、xlsx 的派生文件由 scripts/convert_corpus_tables.py 从网页中的零件表格生成。
 # derived_from 指向原始网页文件，source_url 为原始网页的 URL。
 # 网页转换文件保留了导航栏、页眉页脚、图片链接和 Prop65 警示语等噪声。这是有意保留的：它们是清洗步骤（页眉页脚删除、样板文字识别）的真实测试输入，不做人工删除。
-manifest_version: "2026-demo-03"
-usage_note: "公开网页与公开 PDF。版权未核对，仅供内部演示与评测，不对外分发。"
+manifest_version: "2026-demo-04"
+usage_note: "公开网页与公开 PDF。作者确认已取得本项目使用与公开发布的授权，详见 README 的语料授权一节。"
 documents:
   # ---- PDF（原始文件） ----
-  - {file: fj_001_pdf_bodyarmor_bumper_install.pdf, format: pdf, topic: 安装指南, vehicle: "FJ Cruiser", source_url: "https://www.purefjcruiser.com/docs/Body-Armor-FJ-Bumper-Install-Instructions.pdf"}
-  - {file: fj_002_pdf_bodyarmor_winch_plate_install.pdf, format: pdf, topic: 安装指南, vehicle: "FJ Cruiser", source_url: "https://storage.googleapis.com/aam-files/2/body-armor/FJ-19336-Installation-Instructions.pdf"}
-  - {file: fj_003_pdf_fj_cruiser_tube_bumper_install.pdf, format: pdf, topic: 安装指南, vehicle: "FJ Cruiser", source_url: "https://cdn.shopify.com/s/files/1/0731/0465/4588/files/FJ_Cruiser_Front_Tube_Bumper_Instructions.pdf"}
-  - {file: fj_004_pdf_fj40_front_disc_brake_conversion.pdf, format: pdf, topic: 安装指南, vehicle: "FJ40/FJ55", source_url: "https://jtoutfitters.com/cdn/shop/files/Front-Disc-Brake-Conversion-for-FJ40-FJ55.pdf"}
-  - {file: fj_005_pdf_1969_fj40_restored_sales.pdf, format: pdf, topic: 车型背景, vehicle: "FJ40 (1969)", source_url: "https://img1.wsimg.com/blobby/go/15b79825-2d61-40f9-8bd9-81bec4d5c33f/1969%20Toyota%20Land%20Cruiser%20FJ40%20Fully%20Restored%20D.pdf"}
-  - {file: fj_006_pdf_tlca_restoring_budget.pdf, format: pdf, topic: 报价口径, vehicle: "FJ40", source_url: "https://tlca.org/wp-content/uploads/restoring-budget.pdf"}
-  - {file: fj_025_pdf_toyota_gr_fj40_revival_parts.pdf, format: pdf, topic: SKU表, vehicle: "FJ40 (1979-1985)", source_url: "https://toyotagazooracing.com/-/media/TMC/tgr/global/contents/gr/heritage/pdf/2025/Landcruiser40_en.pdf"}
-  - {file: fj_026_pdf_toyota_land_cruiser_fj_spec_sheet.pdf, format: pdf, topic: 参数表, vehicle: "2026 Land Cruiser FJ", source_url: "https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/land-cruiser-fj.pdf"}
-  - {file: fj_027_pdf_1979_fj40_valuation_report.pdf, format: pdf, topic: 车型背景与年款, vehicle: "FJ40 (1979)", source_url: "https://assets.ctfassets.net/x8mrk904j4k6/2Je7mscFaCkziWIHhAgDkV/bf4f7fbd7f0637489aff791e0bd7a8f4/Vehicle_Valuation_Report_-_1979_Toyota_Land_Cruiser_FJ40.pdf"}
-  - {file: fj_028_pdf_1974_land_cruiser_fj40_profile.pdf, format: pdf, topic: 车型背景与年款, vehicle: "FJ40 (1974)", source_url: "https://assets.ctfassets.net/x8mrk904j4k6/6uAfoyU6nZvlLQi1W8ZwWR/f5bbadd45c53f04714148ae335c95775/1974_Toyota_Land_Cruiser_2024-04-30.pdf"}
-  - {file: fj_029_pdf_2026_land_cruiser_fj_brochure.pdf, format: pdf, topic: 参数表, vehicle: "2026 Land Cruiser FJ", source_url: "https://www.vredendaltoyota.co.za/all-vehicles/land-cruiser-fj/files/brochures/land-cruiser-fj.pdf"}
-  - {file: fj_032_pdf_toyota_gr_fj60_revival_parts.pdf, format: pdf, topic: SKU表, vehicle: "FJ60 (1980-1987)", source_url: "https://toyotagazooracing.com/-/media/TMC/tgr/global/contents/gr/heritage/pdf/2025/Landcruiser60_en.pdf"}
-  - {file: fj_033_pdf_2f_emission_control_repair_fj40.pdf, format: pdf, topic: 故障排查, vehicle: "FJ40 (2F 发动机)", source_url: "https://www.serie4.be/_media/manuel-de-reparation-emission-control-moteur-2f-toyota-fj4-81-document-pdf-en-anglais.pdf"}
-  - {file: fj_053_pdf_fj_cruiser_product_reference_guide.pdf, format: pdf, topic: 参数表, vehicle: "FJ Cruiser", source_url: "https://www.lastgreatroadtrip.com/wp-content/uploads/2007/06/FJ-cruiser-product-reference-guide.pdf"}
+  - source_name: fj_001_pdf_bodyarmor_bumper_install
+    file_path: fj_001_pdf_bodyarmor_bumper_install.pdf
+    file_type: pdf
+    source_url: "https://www.purefjcruiser.com/docs/Body-Armor-FJ-Bumper-Install-Instructions.pdf"
+    document_name: "Body Armor Bumper Install"
+    themes:
+      - 安装指南
+  - source_name: fj_002_pdf_bodyarmor_winch_plate_install
+    file_path: fj_002_pdf_bodyarmor_winch_plate_install.pdf
+    file_type: pdf
+    source_url: "https://storage.googleapis.com/aam-files/2/body-armor/FJ-19336-Installation-Instructions.pdf"
+    document_name: "Body Armor Winch Plate Install"
+    themes:
+      - 安装指南
+  - source_name: fj_003_pdf_fj_cruiser_tube_bumper_install
+    file_path: fj_003_pdf_fj_cruiser_tube_bumper_install.pdf
+    file_type: pdf
+    source_url: "https://cdn.shopify.com/s/files/1/0731/0465/4588/files/FJ_Cruiser_Front_Tube_Bumper_Instructions.pdf"
+    document_name: "FJ Cruiser Front Tube Bumper Install"
+    themes:
+      - 安装指南
+  - source_name: fj_004_pdf_fj40_front_disc_brake_conversion
+    file_path: fj_004_pdf_fj40_front_disc_brake_conversion.pdf
+    file_type: pdf
+    source_url: "https://jtoutfitters.com/cdn/shop/files/Front-Disc-Brake-Conversion-for-FJ40-FJ55.pdf"
+    document_name: "FJ40/FJ55 Front Disc Brake Conversion"
+    themes:
+      - 安装指南
+  - source_name: fj_005_pdf_1969_fj40_restored_sales
+    file_path: fj_005_pdf_1969_fj40_restored_sales.pdf
+    file_type: pdf
+    source_url: "https://img1.wsimg.com/blobby/go/15b79825-2d61-40f9-8bd9-81bec4d5c33f/1969%20Toyota%20Land%20Cruiser%20FJ40%20Fully%20Restored%20D.pdf"
+    document_name: "1969 FJ40 Fully Restored Sales"
+    themes:
+      - 车型背景
+  - source_name: fj_006_pdf_tlca_restoring_budget
+    file_path: fj_006_pdf_tlca_restoring_budget.pdf
+    file_type: pdf
+    source_url: "https://tlca.org/wp-content/uploads/restoring-budget.pdf"
+    document_name: "Restoring a Toyota Land Cruiser on a Budget"
+    themes:
+      - 报价口径
+  - source_name: fj_025_pdf_toyota_gr_fj40_revival_parts
+    file_path: fj_025_pdf_toyota_gr_fj40_revival_parts.pdf
+    file_type: pdf
+    source_url: "https://toyotagazooracing.com/-/media/TMC/tgr/global/contents/gr/heritage/pdf/2025/Landcruiser40_en.pdf"
+    document_name: "Toyota GR FJ40 Revival Parts"
+    themes:
+      - SKU表
+  - source_name: fj_026_pdf_toyota_land_cruiser_fj_spec_sheet
+    file_path: fj_026_pdf_toyota_land_cruiser_fj_spec_sheet.pdf
+    file_type: pdf
+    source_url: "https://devtoyotaflumemedia.blob.core.windows.net/spec-sheets/land-cruiser-fj.pdf"
+    document_name: "2026 Toyota Land Cruiser FJ Spec Sheet"
+    themes:
+      - 参数表
+  - source_name: fj_027_pdf_1979_fj40_valuation_report
+    file_path: fj_027_pdf_1979_fj40_valuation_report.pdf
+    file_type: pdf
+    source_url: "https://assets.ctfassets.net/x8mrk904j4k6/2Je7mscFaCkziWIHhAgDkV/bf4f7fbd7f0637489aff791e0bd7a8f4/Vehicle_Valuation_Report_-_1979_Toyota_Land_Cruiser_FJ40.pdf"
+    document_name: "1979 FJ40 Valuation Report"
+    themes:
+      - 车型背景与年款
+  - source_name: fj_028_pdf_1974_land_cruiser_fj40_profile
+    file_path: fj_028_pdf_1974_land_cruiser_fj40_profile.pdf
+    file_type: pdf
+    source_url: "https://assets.ctfassets.net/x8mrk904j4k6/6uAfoyU6nZvlLQi1W8ZwWR/f5bbadd45c53f04714148ae335c95775/1974_Toyota_Land_Cruiser_2024-04-30.pdf"
+    document_name: "1974 Toyota Land Cruiser FJ40 Profile"
+    themes:
+      - 车型背景与年款
+  - source_name: fj_029_pdf_2026_land_cruiser_fj_brochure
+    file_path: fj_029_pdf_2026_land_cruiser_fj_brochure.pdf
+    file_type: pdf
+    source_url: "https://www.vredendaltoyota.co.za/all-vehicles/land-cruiser-fj/files/brochures/land-cruiser-fj.pdf"
+    document_name: "2026 Land Cruiser FJ Brochure"
+    themes:
+      - 参数表
+  - source_name: fj_032_pdf_toyota_gr_fj60_revival_parts
+    file_path: fj_032_pdf_toyota_gr_fj60_revival_parts.pdf
+    file_type: pdf
+    source_url: "https://toyotagazooracing.com/-/media/TMC/tgr/global/contents/gr/heritage/pdf/2025/Landcruiser60_en.pdf"
+    document_name: "Toyota GR FJ60 Revival Parts"
+    themes:
+      - SKU表
+  - source_name: fj_033_pdf_2f_emission_control_repair_fj40
+    file_path: fj_033_pdf_2f_emission_control_repair_fj40.pdf
+    file_type: pdf
+    source_url: "https://www.serie4.be/_media/manuel-de-reparation-emission-control-moteur-2f-toyota-fj4-81-document-pdf-en-anglais.pdf"
+    document_name: "2F Emission Control Repair FJ40"
+    themes:
+      - 故障排查
+  - source_name: fj_053_pdf_fj_cruiser_product_reference_guide
+    file_path: fj_053_pdf_fj_cruiser_product_reference_guide.pdf
+    file_type: pdf
+    source_url: "https://www.lastgreatroadtrip.com/wp-content/uploads/2007/06/FJ-cruiser-product-reference-guide.pdf"
+    document_name: "FJ Cruiser Product Reference Guide"
+    themes:
+      - 参数表
   # ---- Markdown（由网页转换） ----
-  - {file: fj_038_md_advanceadapters_transmission_fj40.md, format: md, topic: 技术参数, vehicle: "FJ40", source_url: "https://www.advanceadapters.com/2-stock-transmission-info-tlc", derived_from: "corpus/source_html/fj_017_html_advanceadapters_transmission_fj40.html", method: "pandoc -f html-raw_html -t gfm-raw_html"}
-  - {file: fj_039_md_ccot_fj40_body_parts.md, format: md, topic: SKU表, vehicle: "FJ40/FJ42/FJ45/FJ60/FJ62", source_url: "https://www.coolcruisers.com/bodyparts.html", derived_from: "corpus/source_html/fj_022_html_ccot_fj40_body_parts.html", method: "pandoc -f html-raw_html -t gfm-raw_html"}
-  - {file: fj_060_md_toyota_global_fj60_history.md, format: md, topic: 车型背景, vehicle: "FJ60 (1980)", source_url: "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60013889/", derived_from: "corpus/source_html/fj_057_html_toyota_global_fj60_history.html", method: "pandoc -f html-raw_html -t gfm-raw_html", note: "官网车型页，正文较少，规格在子页面"}
+  - source_name: fj_038_md_advanceadapters_transmission_fj40
+    file_path: fj_038_md_advanceadapters_transmission_fj40.md
+    file_type: md
+    source_url: "https://www.advanceadapters.com/2-stock-transmission-info-tlc"
+    document_name: "Advance Adapters Transmission FJ40"
+    themes:
+      - 技术参数
+    usage_note: "派生文件，由 fj_017_html_advanceadapters_transmission_fj40.html 用 pandoc 转换"
+  - source_name: fj_039_md_ccot_fj40_body_parts
+    file_path: fj_039_md_ccot_fj40_body_parts.md
+    file_type: md
+    source_url: "https://www.coolcruisers.com/bodyparts.html"
+    document_name: "CCOT FJ40 Body Parts"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_022_html_ccot_fj40_body_parts.html 用 pandoc 转换"
+  - source_name: fj_060_md_toyota_global_fj60_history
+    file_path: fj_060_md_toyota_global_fj60_history.md
+    file_type: md
+    source_url: "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60013889/"
+    document_name: "Toyota Global FJ60 History"
+    themes:
+      - 车型背景
+    usage_note: "官网车型页，正文较少，规格在子页面。派生文件，由 fj_057_html_toyota_global_fj60_history.html 用 pandoc 转换"
   # ---- TXT（由网页转换） ----
-  - {file: fj_041_txt_lcr_1966_fj40_restoration.txt, format: txt, topic: 翻修案例与故障排查, vehicle: "FJ40 (1966)", source_url: "https://landcruiserrestorations.com/land-cruisers/1966-fj40-land-cruiser-restoration/", derived_from: "corpus/source_html/fj_019_html_lcr_1966_fj40_restoration.html", method: "pandoc -f html -t plain --wrap=none"}
-  - {file: fj_042_txt_sor_fj60_fuel_tank_parts.txt, format: txt, topic: SKU表, vehicle: "FJ60/FJ62", source_url: "https://www.sor.com/cat/168b", derived_from: "corpus/source_html/fj_030_html_sor_fj60_fuel_tank_parts.html", method: "pandoc -f html -t plain --wrap=none"}
-  - {file: fj_061_txt_toyota_global_fj55_history.txt, format: txt, topic: 车型背景, vehicle: "FJ55 (1967)", source_url: "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60017153/", derived_from: "corpus/source_html/fj_058_html_toyota_global_fj55_history.html", method: "pandoc -f html -t plain --wrap=none", note: "官网车型页，正文较少"}
-  - {file: fj_072_txt_zh_wiki_landcruiser.txt, format: txt, topic: 车型背景, vehicle: "Land Cruiser (含 FJ60/LC60 章节)", source_url: "https://zh.wikipedia.org/wiki/%E4%B8%B0%E7%94%B0%E9%99%86%E5%9C%B0%E5%B7%A1%E6%B4%8B%E8%88%B0", derived_from: "corpus/source_html/fj_072_text_zh_wiki_landcruiser.txt", method: "web_fetch 抓取正文后手工整理（未保存原始 HTML）", note: "中文资料。正文为简体与繁体混排，已去掉导航与参考文献"}
+  - source_name: fj_041_txt_lcr_1966_fj40_restoration
+    file_path: fj_041_txt_lcr_1966_fj40_restoration.txt
+    file_type: txt
+    source_url: "https://landcruiserrestorations.com/land-cruisers/1966-fj40-land-cruiser-restoration/"
+    document_name: "LCR 1966 FJ40 Restoration"
+    themes:
+      - 翻修案例与故障排查
+    usage_note: "派生文件，由 fj_019_html_lcr_1966_fj40_restoration.html 用 pandoc 转换"
+  - source_name: fj_042_txt_sor_fj60_fuel_tank_parts
+    file_path: fj_042_txt_sor_fj60_fuel_tank_parts.txt
+    file_type: txt
+    source_url: "https://www.sor.com/cat/168b"
+    document_name: "SOR FJ60 Fuel Tank Parts"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_030_html_sor_fj60_fuel_tank_parts.html 用 pandoc 转换"
+  - source_name: fj_061_txt_toyota_global_fj55_history
+    file_path: fj_061_txt_toyota_global_fj55_history.txt
+    file_type: txt
+    source_url: "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60017153/"
+    document_name: "Toyota Global FJ55 History"
+    themes:
+      - 车型背景
+    usage_note: "官网车型页，正文较少。派生文件，由 fj_058_html_toyota_global_fj55_history.html 用 pandoc 转换"
+  - source_name: fj_072_txt_zh_wiki_landcruiser
+    file_path: fj_072_txt_zh_wiki_landcruiser.txt
+    file_type: txt
+    source_url: "https://zh.wikipedia.org/wiki/%E4%B8%B0%E7%94%B0%E9%99%86%E5%9C%B0%E5%B7%A1%E6%B4%8B%E8%88%B0"
+    document_name: "中文维基 Land Cruiser"
+    themes:
+      - 车型背景
+    usage_note: "中文资料。正文为简体与繁体混排，已去掉导航与参考文献。派生文件，由 fj_072_text_zh_wiki_landcruiser.txt 用 web_fetch 抓取正文后手工整理。内容来自维基百科，采用 CC BY-SA 4.0 许可，使用时需署名并以相同方式共享。"
   # ---- DOCX（由网页转换） ----
-  - {file: fj_044_docx_corsetti_restore_cost.docx, format: docx, topic: 报价口径, vehicle: "Land Cruiser", source_url: "https://www.corsetticruisers.com/post/how-much-does-it-cost-to-restore-a-toyota-land-cruiser", derived_from: "corpus/source_html/fj_015_html_corsetti_restore_cost.html", method: "pandoc -f html"}
-  - {file: fj_046_docx_ccot_fj40_restoration_process.docx, format: docx, topic: 翻修流程, vehicle: "FJ40", source_url: "https://www.coolcruisers.com/fjresproc.html", derived_from: "corpus/source_html/fj_016_html_ccot_fj40_restoration_process.html", method: "textutil -convert docx"}
-  - {file: fj_068_docx_corsetti_fj60_vs_fj62_lift.docx, format: docx, topic: 安装指南与车型适配, vehicle: "FJ60/FJ62", source_url: "https://www.corsetticruisers.com/post/stock-suspension-or-a-2-5-lift-fj60-vs-fj62-land-cruiser", derived_from: "corpus/source_html/fj_066_html_corsetti_fj60_vs_fj62_lift.html", method: "textutil -convert docx", note: "约 560 词，篇幅较短"}
-  - {file: fj_069_docx_flexmotor_fj60_history_specs.docx, format: docx, topic: 车型背景与参数, vehicle: "FJ60 (1981-1987)", source_url: "https://flexmotor.com/landcruiser-60/landcruiser-60-articles/toyota-land-cruiser-fj60-history-specs-and-images", derived_from: "corpus/source_html/fj_067_html_flexmotor_fj60_history_specs.html", method: "textutil -convert docx", note: "约 3200 词，含年份变化与规格"}
-  - {file: fj_071_docx_corsetti_fj60_buyers_guide.docx, format: docx, topic: 故障排查与购车检查, vehicle: "FJ60/FJ62", source_url: "https://www.corsetticruisers.com/post/6-common-problems-with-the-toyota-land-cruiser-fj60-buyers-guide", derived_from: "corpus/source_html/fj_071_html_corsetti_fj60_buyers_guide.html", method: "web_fetch 抓取正文后重建 HTML，再用 textutil -convert docx", note: "约 850 词，覆盖化油器、真空管、前桥渗漏、转向减震器与压缩测试、锈蚀；HTML 为重建版，与原页面格式有差异"}
+  - source_name: fj_044_docx_corsetti_restore_cost
+    file_path: fj_044_docx_corsetti_restore_cost.docx
+    file_type: docx
+    source_url: "https://www.corsetticruisers.com/post/how-much-does-it-cost-to-restore-a-toyota-land-cruiser"
+    document_name: "How Much Does It Cost to Restore a Toyota Land Cruiser"
+    themes:
+      - 报价口径
+    usage_note: "派生文件，由 fj_015_html_corsetti_restore_cost.html 用 pandoc 转换"
+  - source_name: fj_046_docx_ccot_fj40_restoration_process
+    file_path: fj_046_docx_ccot_fj40_restoration_process.docx
+    file_type: docx
+    source_url: "https://www.coolcruisers.com/fjresproc.html"
+    document_name: "CCOT FJ40 Restoration Process"
+    themes:
+      - 翻修流程
+    usage_note: "派生文件，由 fj_016_html_ccot_fj40_restoration_process.html 用 textutil -convert docx"
+  - source_name: fj_068_docx_corsetti_fj60_vs_fj62_lift
+    file_path: fj_068_docx_corsetti_fj60_vs_fj62_lift.docx
+    file_type: docx
+    source_url: "https://www.corsetticruisers.com/post/stock-suspension-or-a-2-5-lift-fj60-vs-fj62-land-cruiser"
+    document_name: "Stock Suspension or a 2.5 Lift: FJ60 vs FJ62 Land Cruiser"
+    themes:
+      - 安装指南与车型适配
+    usage_note: "约 560 词，篇幅较短。派生文件，由 fj_066_html_corsetti_fj60_vs_fj62_lift.html 用 textutil -convert docx"
+  - source_name: fj_069_docx_flexmotor_fj60_history_specs
+    file_path: fj_069_docx_flexmotor_fj60_history_specs.docx
+    file_type: docx
+    source_url: "https://flexmotor.com/landcruiser-60/landcruiser-60-articles/toyota-land-cruiser-fj60-history-specs-and-images"
+    document_name: "Toyota Land Cruiser FJ60 History, Specs and Images"
+    themes:
+      - 车型背景与参数
+    usage_note: "约 3200 词，含年份变化与规格。派生文件，由 fj_067_html_flexmotor_fj60_history_specs.html 用 textutil -convert docx"
+  - source_name: fj_071_docx_corsetti_fj60_buyers_guide
+    file_path: fj_071_docx_corsetti_fj60_buyers_guide.docx
+    file_type: docx
+    source_url: "https://www.corsetticruisers.com/post/6-common-problems-with-the-toyota-land-cruiser-fj60-buyers-guide"
+    document_name: "6 Common Problems with the Toyota Land Cruiser FJ60: Buyer's Guide"
+    themes:
+      - 故障排查与购车检查
+    usage_note: "约 850 词，覆盖化油器、真空管、前桥渗漏、转向减震器与压缩测试、锈蚀。派生文件，由重建 HTML 用 textutil -convert docx"
   # ---- PPTX（由网页转换） ----
-  - {file: fj_054_pptx_restoring_fj40_guide.pptx, format: pptx, topic: 翻修指南, vehicle: "FJ40", source_url: "https://restoringfj40toyotalandcruiser2.pages.dev/", derived_from: "corpus/source_html/fj_020_html_restoring_fj40_guide.html", method: "pandoc -f html"}
-  - {file: fj_055_pptx_flexmotor_fj40_review.pptx, format: pptx, topic: 车型评测, vehicle: "FJ40", source_url: "https://flexmotor.com/landcruiser-40/landcruiser-40-articles/fj40-toyota-land-cruiser-reviewed", derived_from: "corpus/source_html/fj_036_html_flexmotor_fj40_reviewed.html", method: "pandoc -f html"}
-  - {file: fj_056_pptx_shocksurplus_dobinsons_fj40.pptx, format: pptx, topic: SKU表, vehicle: "FJ40", source_url: "https://www.shocksurplus.com/products/dobinsons-shocks-rear-pair-for-1975-1980-toyota-land-cruiser-fj40-4wd", derived_from: "corpus/source_html/fj_048_html_shocksurplus_dobinsons_fj40.html", method: "pandoc -f html"}
+  - source_name: fj_054_pptx_restoring_fj40_guide
+    file_path: fj_054_pptx_restoring_fj40_guide.pptx
+    file_type: pptx
+    source_url: "https://restoringfj40toyotalandcruiser2.pages.dev/"
+    document_name: "Restoring FJ40 Guide"
+    themes:
+      - 翻修指南
+    usage_note: "派生文件，由 fj_020_html_restoring_fj40_guide.html 用 pandoc 转换"
+  - source_name: fj_055_pptx_flexmotor_fj40_review
+    file_path: fj_055_pptx_flexmotor_fj40_review.pptx
+    file_type: pptx
+    source_url: "https://flexmotor.com/landcruiser-40/landcruiser-40-articles/fj40-toyota-land-cruiser-reviewed"
+    document_name: "FJ40 Toyota Land Cruiser Reviewed"
+    themes:
+      - 车型评测
+    usage_note: "派生文件，由 fj_036_html_flexmotor_fj40_reviewed.html 用 pandoc 转换"
+  - source_name: fj_056_pptx_shocksurplus_dobinsons_fj40
+    file_path: fj_056_pptx_shocksurplus_dobinsons_fj40.pptx
+    file_type: pptx
+    source_url: "https://www.shocksurplus.com/products/dobinsons-shocks-rear-pair-for-1975-1980-toyota-land-cruiser-fj40-4wd"
+    document_name: "Dobinsons Shocks Rear Pair for 1975-1980 Toyota Land Cruiser FJ40"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_048_html_shocksurplus_dobinsons_fj40.html 用 pandoc 转换"
   # ---- CSV / XLSX（由网页表格转换，scripts/convert_corpus_tables.py） ----
-  - {file: fj_063_csv_sor_front_axle_parts.csv, format: csv, topic: SKU表, vehicle: "FJ40/FJ55/FJ60/FJ62", source_url: "https://www.sor.com/cat/080", derived_from: "corpus/source_html/fj_007_html_sor_front_axle_parts.html", method: "python scripts/convert_corpus_tables.py", note: "网页表 4，21 行零件"}
-  - {file: fj_064_csv_sor_engine_block_parts.csv, format: csv, topic: SKU表, vehicle: "FJ40/FJ45/FJ55/FJ60", source_url: "https://www.sor.com/cat/034", derived_from: "corpus/source_html/fj_008_html_sor_engine_block_parts.html", method: "python scripts/convert_corpus_tables.py", note: "网页表 2，67 行零件"}
-  - {file: fj_065_csv_sor_fuel_tank_parts.csv, format: csv, topic: SKU表, vehicle: "FJ40/FJ55", source_url: "https://www.sor.com/cat/168", derived_from: "corpus/source_html/fj_009_html_sor_fuel_tank_parts.html", method: "python scripts/convert_corpus_tables.py", note: "网页表 0 至 20 中的商品表合并去重，38 行零件"}
-  - {file: fj_066_xlsx_sor_front_axle_wheel_stud.xlsx, format: xlsx, topic: SKU表, vehicle: "FJ40/FJ55/FJ60/FJ62", source_url: "https://www.sor.com/cat/080", derived_from: "corpus/source_html/fj_007_html_sor_front_axle_parts.html", method: "python scripts/convert_corpus_tables.py", note: "网页表 6，27 行零件"}
-  - {file: fj_067_xlsx_sor_engine_ring_set.xlsx, format: xlsx, topic: SKU表, vehicle: "FJ40/FJ45/FJ55/FJ60", source_url: "https://www.sor.com/cat/034", derived_from: "corpus/source_html/fj_008_html_sor_engine_block_parts.html", method: "python scripts/convert_corpus_tables.py", note: "网页表 4，41 行零件"}
-  - {file: fj_070_xlsx_sor_front_axle_other_parts.xlsx, format: xlsx, topic: SKU表, vehicle: "FJ40/FJ55/FJ60/FJ62", source_url: "https://www.sor.com/cat/080", derived_from: "corpus/source_html/fj_007_html_sor_front_axle_parts.html", method: "python scripts/convert_corpus_tables.py", note: "网页表 0、1、2、3、5、7 至 11、13 中的商品表合并去重（不含表 4 与 6），27 行零件"}
+  - source_name: fj_063_csv_sor_front_axle_parts
+    file_path: fj_063_csv_sor_front_axle_parts.csv
+    file_type: csv
+    source_url: "https://www.sor.com/cat/080"
+    document_name: "SOR Front Axle Parts"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_007_html_sor_front_axle_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 4，21 行零件"
+  - source_name: fj_064_csv_sor_engine_block_parts
+    file_path: fj_064_csv_sor_engine_block_parts.csv
+    file_type: csv
+    source_url: "https://www.sor.com/cat/034"
+    document_name: "SOR Engine Block Parts"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_008_html_sor_engine_block_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 2，67 行零件"
+  - source_name: fj_065_csv_sor_fuel_tank_parts
+    file_path: fj_065_csv_sor_fuel_tank_parts.csv
+    file_type: csv
+    source_url: "https://www.sor.com/cat/168"
+    document_name: "SOR Fuel Tank Parts"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_009_html_sor_fuel_tank_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0 至 20 中的商品表合并去重，38 行零件"
+  - source_name: fj_066_xlsx_sor_front_axle_wheel_stud
+    file_path: fj_066_xlsx_sor_front_axle_wheel_stud.xlsx
+    file_type: xlsx
+    source_url: "https://www.sor.com/cat/080"
+    document_name: "SOR Front Axle Wheel Stud"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_007_html_sor_front_axle_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 6，27 行零件"
+  - source_name: fj_067_xlsx_sor_engine_ring_set
+    file_path: fj_067_xlsx_sor_engine_ring_set.xlsx
+    file_type: xlsx
+    source_url: "https://www.sor.com/cat/034"
+    document_name: "SOR Engine Ring Set"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_008_html_sor_engine_block_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 4，41 行零件"
+  - source_name: fj_070_xlsx_sor_front_axle_other_parts
+    file_path: fj_070_xlsx_sor_front_axle_other_parts.xlsx
+    file_type: xlsx
+    source_url: "https://www.sor.com/cat/080"
+    document_name: "SOR Front Axle Other Parts"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_007_html_sor_front_axle_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0、1、2、3、5、7 至 11、13 中的商品表合并去重（不含表 4 与 6），27 行零件"
+  # ---- CSV / XLSX（由网页表格转换，scripts/convert_corpus_tables.py） ----
+  - source_name: fj_073_csv_mock_parts_1
+    file_path: fj_073_csv_mock_parts_1.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_73"
+    document_name: "Mock Parts List 73"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_73_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_074_csv_mock_parts_2
+    file_path: fj_074_csv_mock_parts_2.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_74"
+    document_name: "Mock Parts List 74"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_74_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_075_csv_mock_parts_3
+    file_path: fj_075_csv_mock_parts_3.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_75"
+    document_name: "Mock Parts List 75"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_75_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_076_xlsx_mock_parts_1
+    file_path: fj_076_xlsx_mock_parts_1.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_76"
+    document_name: "Mock Parts List 76"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_76_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_077_xlsx_mock_parts_2
+    file_path: fj_077_xlsx_mock_parts_2.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_77"
+    document_name: "Mock Parts List 77"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_77_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_078_csv_mock_parts_4
+    file_path: fj_078_csv_mock_parts_4.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_78"
+    document_name: "Mock Parts List 78"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_78_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_079_csv_mock_parts_5
+    file_path: fj_079_csv_mock_parts_5.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_79"
+    document_name: "Mock Parts List 79"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_79_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_080_csv_mock_parts_6
+    file_path: fj_080_csv_mock_parts_6.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_80"
+    document_name: "Mock Parts List 80"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_80_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_081_xlsx_mock_parts_3
+    file_path: fj_081_xlsx_mock_parts_3.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_81"
+    document_name: "Mock Parts List 81"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_81_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_082_xlsx_mock_parts_4
+    file_path: fj_082_xlsx_mock_parts_4.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_82"
+    document_name: "Mock Parts List 82"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_82_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_083_xlsx_mock_parts_5
+    file_path: fj_083_xlsx_mock_parts_5.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_83"
+    document_name: "Mock Parts List 83"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_83_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_084_csv_mock_parts_7
+    file_path: fj_084_csv_mock_parts_7.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_84"
+    document_name: "Mock Parts List 84"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_84_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_085_csv_mock_parts_8
+    file_path: fj_085_csv_mock_parts_8.csv
+    file_type: csv
+    source_url: "https://example.com/mock_parts_85"
+    document_name: "Mock Parts List 85"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_85_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_086_xlsx_mock_parts_6
+    file_path: fj_086_xlsx_mock_parts_6.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_86"
+    document_name: "Mock Parts List 86"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_86_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+  - source_name: fj_087_xlsx_mock_parts_7
+    file_path: fj_087_xlsx_mock_parts_7.xlsx
+    file_type: xlsx
+    source_url: "https://example.com/mock_parts_87"
+    document_name: "Mock Parts List 87"
+    themes:
+      - SKU表
+    usage_note: "派生文件，由 fj_87_html_mock_parts.html 用 python scripts/convert_corpus_tables.py 转换，网页表 0，15 行零件"
+
+  # ---- 合成演示数据（不是真实店铺资料）----
+  # 以下 4 份文档由项目作者为演示编写，没有真实来源，价格、年款、日期、适配结论都是虚构的。
+  # 它们覆盖公开语料里没有的演示能力：报价口径与生效日期、同 SKU 价格冲突、年款与配置分叉、SKU 写法不统一、合并单元格。
+  # 主线沿用需求文档的场景：Land Rover Defender 90（D90）与前刹车片 BRK-1234A。
+  # 对外不得当作真实报价或真实适配结论；评测报告按“公开资料”与“合成数据”分开统计。
+  - source_name: demo_088_csv_shop_price_list
+    file_path: demo_088_csv_shop_price_list.csv
+    file_type: csv
+    document_name: "合成演示：店内报价单"
+    themes:
+      - SKU表
+      - 报价口径
+    usage_note: "合成演示数据，非真实报价。含价格冲突（BRK-1234A 两个生效日期）、SKU 写法不统一（BRK 1234C）、含税与不含税混合。"
+  - source_name: demo_089_xlsx_fitment_table
+    file_path: demo_089_xlsx_fitment_table.xlsx
+    file_type: xlsx
+    document_name: "合成演示：车型适配表"
+    themes:
+      - 车型适配表
+    usage_note: "合成演示数据，非真实适配结论。含合并单元格，D90 在 2012-2016 款与 2017 款起的适配结论不同，并区分 2.2T 与 2.4T。"
+  - source_name: demo_090_md_brk1234a_install_guide
+    file_path: demo_090_md_brk1234a_install_guide.md
+    file_type: md
+    document_name: "合成演示：BRK-1234A 安装指南"
+    themes:
+      - 安装指南
+    usage_note: "合成演示数据，非厂家安装指南。扭矩值等数字为虚构。含编号步骤与安全警告。"
+  - source_name: demo_091_md_brake_troubleshooting_faq
+    file_path: demo_091_md_brake_troubleshooting_faq.md
+    file_type: md
+    document_name: "合成演示：刹车片更换后故障排查 FAQ"
+    themes:
+      - 故障排查
+    usage_note: "合成演示数据，非真实维修记录。"

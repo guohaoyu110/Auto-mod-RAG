@@ -16,7 +16,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.pdfgen import canvas
 
-from autmod.ingest.parse_pdf import PdfParseError, parse_pdf
+from autmod.ingest.parse_pdf import PdfParseError, join_cross_page_paragraphs, parse_pdf
+from autmod.ingest.segment import Segment
 
 pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
 FONT = "STSong-Light"
@@ -196,3 +197,244 @@ def test_encrypted_file_raises_parse_error(tmp_path: Path) -> None:
 def test_missing_file_raises_parse_error(tmp_path: Path) -> None:
     with pytest.raises(PdfParseError):
         parse_pdf(tmp_path / "does-not-exist.pdf")
+
+
+# ---------------------------------------------------------------------------
+# 任务 4.6：跨页续接段落合并（join_cross_page_paragraphs）
+# ---------------------------------------------------------------------------
+
+
+def _prose(text: str, location: str, index: int, segment_type: str = "prose") -> Segment:
+    return Segment(
+        segment_id=f"doc1:{index}",
+        doc_id="doc1",
+        source_name="manual.pdf",
+        location=location,
+        segment_type=segment_type,  # type: ignore[arg-type]
+        text=text,
+        raw_text=text,
+        heading_path=(),
+        row_headers=None,
+        content_hash="hash-1",
+    )
+
+
+def test_continued_paragraph_is_merged_and_records_start_and_end_page() -> None:
+    segments = [
+        _prose("拧紧螺栓时必须按照规定的顺序进行，并且每次", "p3", 0),
+        _prose("都要使用扭力扳手复核数值。", "p4", 1),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert len(merged) == 1
+    assert merged[0].location == "p3-4"
+    assert merged[0].segment_id == "doc1:0"
+    assert merged[0].text == "拧紧螺栓时必须按照规定的顺序进行，并且每次\n都要使用扭力扳手复核数值。"
+    assert merged[0].raw_text == merged[0].text
+    assert merged[0].source_parts == (
+        ("p3", "拧紧螺栓时必须按照规定的顺序进行，并且每次"),
+        ("p4", "都要使用扭力扳手复核数值。"),
+    )
+
+
+def test_continuation_starting_with_lowercase_english_is_merged() -> None:
+    segments = [
+        _prose("Tighten the caliper bolts to the value listed in the table and", "p1", 0),
+        _prose("recheck them after the first road test.", "p2", 1),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p1-2"]
+
+
+@pytest.mark.parametrize(
+    "ending",
+    ["结束。", "结束！", "结束？", "结束；", "end.", "end!", "end?", "end;", "结束。”", "see note.)", "结束。）"],
+)
+def test_paragraph_ending_with_sentence_punctuation_is_not_merged(ending: str) -> None:
+    segments = [
+        _prose(f"前一段正文{ending}", "p1", 0),
+        _prose("下一页的正文", "p2", 1),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p1", "p2"]
+
+
+@pytest.mark.parametrize(
+    "opening",
+    ["• 拆下卡钳", "· 拆下卡钳", "- 拆下卡钳", "1. Remove the caliper", "(2) 拧下螺栓", "a) Remove the bolt",
+     "一、准备工作", "第3步 拧下螺栓", "Step 4 remove the pad", "3.2 安装说明"],
+)
+def test_next_page_starting_with_bullet_or_numbering_is_not_merged(opening: str) -> None:
+    segments = [
+        _prose("上一页的段落没有句末标点", "p1", 0),
+        _prose(opening, "p2", 1),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p1", "p2"]
+
+
+def test_numeric_text_that_is_not_a_list_marker_is_merged() -> None:
+    # "2019" 不是编号，后面的文字是上一段的延续。
+    segments = [_prose("适用于车型，年款范围", "p1", 0), _prose("2019 款以后", "p2", 1)]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p1-2"]
+
+
+def test_table_row_on_either_side_blocks_merge() -> None:
+    before_table = [
+        _prose("上一段没有句末标点", "p3", 0),
+        _prose("型号：BRK-1234A", "p4", 1, segment_type="table_row"),
+    ]
+    after_table = [
+        _prose("表格行 型号：BRK-1234A", "p3", 0, segment_type="table_row"),
+        _prose("下一页的正文", "p4", 1),
+    ]
+
+    assert [s.location for s in join_cross_page_paragraphs(before_table)] == ["p3", "p4"]
+    assert [s.location for s in join_cross_page_paragraphs(after_table)] == ["p3", "p4"]
+
+
+def test_heading_between_pages_blocks_merge() -> None:
+    segments = [
+        _prose("上一段没有句末标点", "p3", 0),
+        _prose("安装步骤", "p4", 1, segment_type="heading"),
+        _prose("下一页的正文", "p4", 2),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [(s.segment_type, s.location) for s in merged] == [
+        ("prose", "p3"),
+        ("heading", "p4"),
+        ("prose", "p4"),
+    ]
+
+
+def test_pages_that_are_not_adjacent_are_not_merged() -> None:
+    # 中间的第 4 页没有文字（扫描页），两段不算续接。
+    segments = [
+        _prose("上一段没有句末标点", "p3", 0),
+        _prose("第五页的正文", "p5", 1),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p3", "p5"]
+
+
+def test_paragraph_continued_over_three_pages_merges_into_one_segment() -> None:
+    segments = [
+        _prose("第一页的段落还没有", "p2", 0),
+        _prose("结束，继续到第二页", "p3", 1),
+        _prose("最后在第三页结束。", "p4", 2),
+        _prose("新的段落", "p4", 3),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p2-4", "p4"]
+    assert [loc for loc, _ in merged[0].source_parts] == ["p2", "p3", "p4"]
+    assert merged[1].text == "新的段落"
+
+
+def test_input_segments_are_not_modified() -> None:
+    first = _prose("上一段没有句末标点", "p1", 0)
+    second = _prose("下一页的正文", "p2", 1)
+
+    join_cross_page_paragraphs([first, second])
+
+    assert first.location == "p1" and first.source_parts == ()
+    assert second.location == "p2"
+
+
+def test_pdf_paragraph_broken_by_page_break_is_one_segment_after_parsing(tmp_path: Path) -> None:
+    path = _build_pdf(
+        tmp_path,
+        "continued.pdf",
+        [
+            _text_page([["第一页的段落在句子中间断开，没有句末标点"]]),
+            _text_page([["在第二页继续，最后才结束。"]]),
+        ],
+    )
+
+    parsed = parse_pdf(path, doc_id="DOC-9")
+    merged = join_cross_page_paragraphs(list(parsed.segments))
+
+    assert [s.location for s in parsed.segments] == ["p1", "p2"]
+    assert len(merged) == 1
+    assert merged[0].location == "p1-2"
+    assert merged[0].text == "第一页的段落在句子中间断开，没有句末标点\n在第二页继续，最后才结束。"
+
+
+@pytest.mark.parametrize(
+    ("previous_text", "following_text"),
+    [
+        ("上一页正文没有句末标点\nIssued on: 2026/12/17", "下一页的正文"),
+        ("上一页正文没有句末标点\nEffective date: 2026-01-01", "Hardware Kit"),
+        ("上一页正文没有句末标点", "Issued on: 2026/12/17\n下一页的正文"),
+    ],
+)
+def test_version_line_at_page_edge_blocks_merge(previous_text: str, following_text: str) -> None:
+    # 版本行是页脚或页眉，不是正文的延续，不与相邻页面合并。
+    segments = [_prose(previous_text, "p1", 0), _prose(following_text, "p2", 1)]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p1", "p2"]
+
+
+def test_running_header_on_two_pages_blocks_merge() -> None:
+    # 两页文档中的页眉没有被清洗删除（需要至少三页），它出现在第二页页首，不应拼到第一页的段落末尾。
+    segments = [
+        _prose("两页文档的标题行", "p1", 0),
+        _prose("第一页的段落没有句末标点", "p1", 1),
+        _prose("两页文档的标题行", "p2", 2),
+        _prose("第二页的正文", "p2", 3),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p1", "p1", "p2", "p2"]
+
+
+def test_page_number_line_at_page_edge_blocks_merge() -> None:
+    # 页末的裸页码（两页文档中只有两页有此页码）不是正文，不与下一页合并。
+    segments = [
+        _prose("第一页的段落没有句末标点", "p2", 0),
+        _prose("2", "p2", 1),
+        _prose("3", "p3", 2),
+        _prose("第三页的正文", "p3", 3),
+    ]
+
+    merged = join_cross_page_paragraphs(segments)
+
+    assert [s.location for s in merged] == ["p2", "p2", "p3", "p3"]
+
+
+def test_sentence_ending_with_a_number_at_page_edge_still_merges() -> None:
+    # 句中末尾的数字（"from an 89"）只出现在一页，不是页码，续接不受影响。
+    segments = [
+        _prose("The rotor is from an 89", "p4", 0),
+        _prose("Chevy pickup. The common number is a Bendix", "p5", 1),
+    ]
+    merged = join_cross_page_paragraphs(segments)
+    assert [s.location for s in merged] == ["p4-5"]
+
+
+def test_two_page_trailing_footer_blocks_merge() -> None:
+    # 两页文档的页脚 "Publication Date: 09/17/2025 1" 与 "... 2" 页码差值相同，在两页出现，是页码行，不拼到段落末尾。
+    segments = [
+        _prose("第一页的段落没有句末标点\nPublication Date: 09/17/2025 1", "p1", 0),
+        _prose("Publication Date: 09/17/2025 2\n第二页的正文", "p2", 1),
+    ]
+    merged = join_cross_page_paragraphs(segments)
+    assert [s.location for s in merged] == ["p1", "p2"]

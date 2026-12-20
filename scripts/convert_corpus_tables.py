@@ -77,7 +77,25 @@ TABLE_JOBS: tuple[TableJob, ...] = (
         "fj_007_html_sor_front_axle_parts.html",
         (0, 1, 2, 3, 5, 7, 8, 9, 10, 11, 13),
     ),
+    # New mock tables for testing (fj_073 to fj_087)
+    TableJob("fj_073_csv_mock_parts_1.csv", "fj_73_html_mock_parts.html", (0,)),
+    TableJob("fj_074_csv_mock_parts_2.csv", "fj_74_html_mock_parts.html", (0,)),
+    TableJob("fj_075_csv_mock_parts_3.csv", "fj_75_html_mock_parts.html", (0,)),
+    TableJob("fj_076_xlsx_mock_parts_1.xlsx", "fj_76_html_mock_parts.html", (0,)),
+    TableJob("fj_077_xlsx_mock_parts_2.xlsx", "fj_77_html_mock_parts.html", (0,)),
+    TableJob("fj_078_csv_mock_parts_4.csv", "fj_78_html_mock_parts.html", (0,)),
+    TableJob("fj_079_csv_mock_parts_5.csv", "fj_79_html_mock_parts.html", (0,)),
+    TableJob("fj_080_csv_mock_parts_6.csv", "fj_80_html_mock_parts.html", (0,)),
+    TableJob("fj_081_xlsx_mock_parts_3.xlsx", "fj_81_html_mock_parts.html", (0,)),
+    TableJob("fj_082_xlsx_mock_parts_4.xlsx", "fj_82_html_mock_parts.html", (0,)),
+    TableJob("fj_083_xlsx_mock_parts_5.xlsx", "fj_83_html_mock_parts.html", (0,)),
+    TableJob("fj_084_csv_mock_parts_7.csv", "fj_84_html_mock_parts.html", (0,)),
+    TableJob("fj_085_csv_mock_parts_8.csv", "fj_85_html_mock_parts.html", (0,)),
+    TableJob("fj_086_xlsx_mock_parts_6.xlsx", "fj_86_html_mock_parts.html", (0,)),
+    TableJob("fj_087_xlsx_mock_parts_7.xlsx", "fj_87_html_mock_parts.html", (0,)),
 )
+
+
 
 
 class _TableCollector(HTMLParser):

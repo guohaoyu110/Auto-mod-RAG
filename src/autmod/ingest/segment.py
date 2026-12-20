@@ -30,3 +30,5 @@ class Segment:
     heading_path: tuple[str, ...]
     row_headers: dict[str, str] | None
     content_hash: str
+    # 跨页续接合并后，每一页的原文（位置, 文字）。未合并的片段为空元组（任务 4.6）。
+    source_parts: tuple[tuple[str, str], ...] = ()

@@ -1,0 +1,5 @@
+共 45 题 | kind={'negative': 15, 'positive': 30} | split={'dev': 16, 'test': 29} | corpus_kind={'public': 33, 'synthetic': 12}
+类别={'installation': 8, 'pricing': 9, 'sku_query': 9, 'troubleshooting': 8, 'unclassified': 2, 'vehicle_compatibility': 9}
+
+校验通过。
+EXIT=0

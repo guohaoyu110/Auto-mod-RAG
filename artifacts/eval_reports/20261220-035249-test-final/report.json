@@ -1,0 +1,1234 @@
+{
+  "run_id": "20261220-035249-test-final",
+  "experiment": null,
+  "split": "test",
+  "complete": true,
+  "iterations": 1000,
+  "faithfulness": {
+    "definition": "忠实度 = 每题中被所引用知识块支持的陈述所占比例，再对已判定的题目取平均（逐题平均，不按陈述加权）。拒答型答案（不含事实陈述）、系统错误和没有陈述的答案不进入分母，单独计数。无引用的陈述和引用编号不在证据集中的陈述，按规则判为不支持，计入分母。系统在答案末尾附加的适用说明不是模型生成的陈述，判定前去掉，只计数。",
+    "metric": {
+      "name": "忠实度（逐题平均）",
+      "n": 19,
+      "value": 0.7975,
+      "ci_low": 0.7114,
+      "ci_high": 0.8812,
+      "small_sample": true
+    },
+    "by_category": {
+      "installation": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.6786,
+        "ci_low": 0.5,
+        "ci_high": 0.875,
+        "small_sample": true
+      },
+      "pricing": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.8125,
+        "ci_low": 0.625,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      "sku_query": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.9167,
+        "ci_low": 0.75,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      "troubleshooting": {
+        "name": "忠实度（逐题平均）",
+        "n": 3,
+        "value": 0.8571,
+        "ci_low": 0.7143,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      "vehicle_compatibility": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.7375,
+        "ci_low": 0.6,
+        "ci_high": 0.9,
+        "small_sample": true
+      }
+    },
+    "judged_questions": 19,
+    "excluded": {
+      "拒答型答案，不计入忠实度": 10,
+      "无答案（系统错误），不计入忠实度": 0,
+      "没有可判定的陈述，不计入忠实度": 0
+    },
+    "statements": {
+      "total": 91,
+      "supported": 72,
+      "unsupported": 19,
+      "no_citation": 12,
+      "citation_missing": 0,
+      "llm_judged": 79
+    },
+    "appended_notes_removed": 0
+  },
+  "human_check": {
+    "file": "human_check.csv",
+    "pool_size": 79,
+    "sample_size": 50,
+    "min_sample": 50,
+    "seed": 20260101,
+    "note": "人工抽检：从可抽检陈述 79 条中，按固定随机种子 20260101 抽取 50 条。",
+    "judged_rows": 0,
+    "total_rows": 50,
+    "agreement_rate": null,
+    "floor": null,
+    "status": "待人工判定"
+  },
+  "subset": {
+    "split": "test",
+    "split_total": 29,
+    "overall": {
+      "questions": 29,
+      "positives": 20,
+      "negatives": 9,
+      "small_sample": true
+    },
+    "by_category": {
+      "installation": {
+        "questions": 5,
+        "positives": 4,
+        "negatives": 1,
+        "small_sample": true
+      },
+      "pricing": {
+        "questions": 6,
+        "positives": 4,
+        "negatives": 2,
+        "small_sample": true
+      },
+      "sku_query": {
+        "questions": 6,
+        "positives": 4,
+        "negatives": 2,
+        "small_sample": true
+      },
+      "troubleshooting": {
+        "questions": 5,
+        "positives": 4,
+        "negatives": 1,
+        "small_sample": true
+      },
+      "unclassified": {
+        "questions": 1,
+        "positives": 0,
+        "negatives": 1,
+        "small_sample": true
+      },
+      "vehicle_compatibility": {
+        "questions": 6,
+        "positives": 4,
+        "negatives": 2,
+        "small_sample": true
+      }
+    }
+  },
+  "config": {
+    "declared_overrides": {
+      "retrieval": {
+        "min_relevance": 0.0
+      }
+    },
+    "changed_vs_pipeline": {},
+    "engine": {
+      "min_relevance": 0.0
+    },
+    "effective": {
+      "chunking": {
+        "target_chars": 450,
+        "overlap_chars": 60,
+        "max_chars": 3600,
+        "table_rows_per_chunk": 8
+      },
+      "retrieval": {
+        "top_k": 20,
+        "min_filtered": 3,
+        "m_evidence": 5,
+        "lexical_top_k": 20,
+        "rrf_k": 60,
+        "fusion_top_n": 30
+      },
+      "reranking": {
+        "enabled": false,
+        "min_relevance_score": 0.5
+      },
+      "eval": {
+        "bootstrap_iterations": 1000,
+        "judge_agreement_floor": null,
+        "max_false_answer_rate": 0.1
+      },
+      "metadata": {
+        "vehicle_alias_file": "config/vehicle_aliases.yaml",
+        "category_rules_file": "config/category_rules.yaml",
+        "sku_prefixes_file": "config/sku_prefixes.yaml"
+      },
+      "output": {
+        "index_build_dir": "artifacts/index_builds",
+        "embed_cache": "artifacts/embed_cache.sqlite"
+      },
+      "models": {
+        "backend": "openai",
+        "chat_model": "deepseek-chat",
+        "embedding_model": "text-embedding-v3",
+        "ollama": {
+          "chat_model": "deepseek-r1:8b",
+          "embedding_model": "qwen3-embedding:0.6b",
+          "embedding_dim": 768
+        },
+        "openai": {
+          "chat_model": "deepseek-chat",
+          "embedding_model": "text-embedding-v3"
+        },
+        "local_models": {
+          "reranker_dir": "models/bge-reranker-v2-m3",
+          "embedding_cache_dir": "models/bge-m3"
+        }
+      }
+    }
+  },
+  "environment": {
+    "index_build_id": "20261220_105000",
+    "index_created_at": "2026-12-20T10:50:00.366482",
+    "index_dir": "artifacts/index_builds/latest",
+    "index_source": "latest（已有，未重建）",
+    "index_built_in_this_run": false,
+    "index_config_hash": "fd799221f7328e3f8888a0086a06f37012b108a2ef3f5c26a2831b840a4405ba",
+    "corpus_manifest_version": "2026-demo-04",
+    "config_hash": "fd799221f7328e3f8888a0086a06f37012b108a2ef3f5c26a2831b840a4405ba",
+    "chat_model": "deepseek-chat",
+    "chat_model_version": "未记录（网关只返回文字，见 src/autmod/models/gateway.py）",
+    "embedding_model": "text-embedding-v3",
+    "embedding_dim": 1024,
+    "embedding_model_version": "未记录（网关只返回文字，见 src/autmod/models/gateway.py）",
+    "min_relevance": 0.0,
+    "started_at": "2026-12-20T03:52:49+00:00",
+    "finished_at": "2026-12-20T03:55:18+00:00",
+    "index_seconds": null,
+    "eval_seconds": 82.6,
+    "duration_s": 82.6,
+    "git_revision": "1fd198b（工作区有未提交的改动）",
+    "python": "3.11.15"
+  },
+  "dataset": {
+    "path": "eval/questions.jsonl",
+    "total": 45,
+    "validated": true
+  },
+  "overall": [
+    {
+      "key": "hit@1",
+      "name": "Hit@1",
+      "n": 20,
+      "value": 0.55,
+      "ci_low": 0.35,
+      "ci_high": 0.75,
+      "small_sample": true
+    },
+    {
+      "key": "hit@3",
+      "name": "Hit@3",
+      "n": 20,
+      "value": 0.8,
+      "ci_low": 0.6,
+      "ci_high": 0.95,
+      "small_sample": true
+    },
+    {
+      "key": "hit@5",
+      "name": "Hit@5",
+      "n": 20,
+      "value": 0.9,
+      "ci_low": 0.75,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    {
+      "key": "mrr",
+      "name": "MRR",
+      "n": 20,
+      "value": 0.6808,
+      "ci_low": 0.5092,
+      "ci_high": 0.8417,
+      "small_sample": true
+    },
+    {
+      "key": "fact_coverage",
+      "name": "关键事实覆盖率",
+      "n": 20,
+      "value": 0.7,
+      "ci_low": 0.5167,
+      "ci_high": 0.8583,
+      "small_sample": true
+    },
+    {
+      "key": "refusal_rate",
+      "name": "拒答率（负例）",
+      "n": 9,
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    {
+      "key": "false_answer_rate",
+      "name": "误答率（负例）",
+      "n": 9,
+      "value": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "small_sample": true
+    },
+    {
+      "key": "positive_refusal_rate",
+      "name": "正例被拒答比例",
+      "n": 20,
+      "value": 0.05,
+      "ci_low": 0.0,
+      "ci_high": 0.15,
+      "small_sample": true
+    },
+    {
+      "key": "citation_valid",
+      "name": "引用有效率",
+      "n": 29,
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    {
+      "key": "price_consistency",
+      "name": "价格与 SKU 目录一致",
+      "n": 15,
+      "value": 0.9333,
+      "ci_low": 0.8,
+      "ci_high": 1.0,
+      "small_sample": true
+    }
+  ],
+  "by_corpus_kind": {
+    "public": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 13,
+        "value": 0.6154,
+        "ci_low": 0.3077,
+        "ci_high": 0.8462,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 13,
+        "value": 0.6923,
+        "ci_low": 0.4615,
+        "ci_high": 0.9231,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 13,
+        "value": 0.8462,
+        "ci_low": 0.6154,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 13,
+        "value": 0.6756,
+        "ci_low": 0.4256,
+        "ci_high": 0.8808,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 13,
+        "value": 0.6154,
+        "ci_low": 0.3462,
+        "ci_high": 0.8462,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 9,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 9,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 13,
+        "value": 0.0769,
+        "ci_low": 0.0,
+        "ci_high": 0.2308,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 22,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 9,
+        "value": 0.8889,
+        "ci_low": 0.6667,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "synthetic": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 7,
+        "value": 0.4286,
+        "ci_low": 0.1429,
+        "ci_high": 0.8571,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 7,
+        "value": 0.6905,
+        "ci_low": 0.4762,
+        "ci_high": 0.9048,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 7,
+        "value": 0.8571,
+        "ci_low": 0.6667,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 7,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ]
+  },
+  "by_category": {
+    "installation": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 4,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.75,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 4,
+        "value": 0.3958,
+        "ci_low": 0.0833,
+        "ci_high": 0.8125,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 4,
+        "value": 0.375,
+        "ci_low": 0.0,
+        "ci_high": 0.75,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "pricing": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 4,
+        "value": 0.8333,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "sku_query": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "troubleshooting": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 4,
+        "value": 0.5833,
+        "ci_low": 0.1667,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 4,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.75,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "unclassified": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      }
+    ],
+    "vehicle_compatibility": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 4,
+        "value": 0.425,
+        "ci_low": 0.275,
+        "ci_high": 0.5,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 4,
+        "value": 0.7917,
+        "ci_low": 0.5833,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "price_consistency",
+        "name": "价格与 SKU 目录一致",
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ]
+  },
+  "deterministic_checks": {
+    "citation_valid": {
+      "checked": 29,
+      "passed": 29,
+      "failed_ids": []
+    },
+    "price_matches_catalog": {
+      "checked": 15,
+      "passed": 14,
+      "failed": [
+        {
+          "id": "n037",
+          "items": [
+            "答案「证据中与 BRK-1234A 相关但不能直接回答的内容：SVC-INST01 前刹车片安装工时费备注提到“与 BRK-1234A 一起购买时按 1580 元含安装报价”，但该备注未说明适用年款，且该 SKU 本身是工时费（300 元，含税，」中的 1,580 在索引里找不到 BRK1234A 的这个金额",
+            "答案「证据中与 BRK-1234A 相关但不能直接回答的内容：SVC-INST01 前刹车片安装工时费备注提到“与 BRK-1234A 一起购买时按 1580 元含安装报价”，但该备注未说明适用年款，且该 SKU 本身是工时费（300 元，含税，」中的 300 在索引里找不到 BRK1234A 的这个金额"
+          ]
+        }
+      ],
+      "unlinked": 14
+    }
+  },
+  "price_catalog": {
+    "skus": 454
+  },
+  "attribution": {
+    "failed_total": 3,
+    "categories": [
+      {
+        "category": "解析或清洗错误",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "切块截断",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "别名或 SKU 未识别",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "检索未召回",
+        "count": 2,
+        "share": 0.6666666666666666,
+        "ids": [
+          "p023",
+          "p030"
+        ],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "重排排序错误",
+        "count": 0,
+        "share": null,
+        "ids": [],
+        "secondary_ids": [],
+        "note": "未启用重排，不适用"
+      },
+      {
+        "category": "价格选错",
+        "count": 1,
+        "share": 0.3333333333333333,
+        "ids": [
+          "n037"
+        ],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "答案生成错误",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "引用错误",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [],
+        "note": null
+      },
+      {
+        "category": "拒答错误",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [
+          "p030"
+        ],
+        "note": null
+      },
+      {
+        "category": "未分类，待人工判定",
+        "count": 0,
+        "share": 0.0,
+        "ids": [],
+        "secondary_ids": [],
+        "note": null
+      }
+    ],
+    "key_fact_gaps": [
+      "p004",
+      "p006",
+      "p013",
+      "p021",
+      "p024",
+      "p029"
+    ],
+    "gold_doc_parse_errors": {}
+  },
+  "acceptance": [
+    {
+      "id": 1,
+      "criterion": "演示问题清单每题重复 3 次全部通过（10/10）",
+      "threshold": "10/10",
+      "actual": "10/10，每题运行 3 次",
+      "status": "达标",
+      "source": "artifacts/eval_reports/demo_check/20261220-114413-runs3.txt"
+    },
+    {
+      "id": 2,
+      "criterion": "引用有效率",
+      "threshold": "100%",
+      "actual": "100.0%（29 题）",
+      "status": "达标",
+      "source": "20261220-035249-test-final/report.json overall.citation_valid"
+    },
+    {
+      "id": 3,
+      "criterion": "价格与 SKU 目录一致（不一致数为 0，或每处有说明）",
+      "threshold": "不一致 0 处",
+      "actual": "核对 15 题，不一致 1 题；无法核对的价格 14 处",
+      "status": "待定",
+      "source": "20261220-035249-test-final/report.json deterministic_checks.price_matches_catalog"
+    },
+    {
+      "id": 4,
+      "criterion": "开发集负例误答率",
+      "threshold": "≤ 10%",
+      "actual": "0.0%（开发集负例 6 道）",
+      "status": "达标",
+      "source": "artifacts/eval_reports/dev_sweep/20261220-032005-dev-experiments/default/report.json"
+    },
+    {
+      "id": 5,
+      "criterion": "测试集正例 Hit@5 ≥ 80%，关键事实覆盖率 ≥ 70%，忠实度 ≥ 90%",
+      "threshold": "80% / 70% / 90%",
+      "actual": "Hit@5 90.0%（n=20，达标）；关键事实覆盖率 70.0%（n=20，达标）；忠实度 79.8%（n=19，未达标，人工一致率：待人工判定）",
+      "status": "未达标",
+      "source": "20261220-035249-test-final/report.json overall, faithfulness"
+    },
+    {
+      "id": 6,
+      "criterion": "样本少于 30 的类别标注“样本偏少”，人工一致率标注“待人工判定”",
+      "threshold": "标注完整",
+      "actual": "6 个类别标注样本偏少（installation、pricing、sku_query、troubleshooting、unclassified、vehicle_compatibility）；人工一致率：待人工判定",
+      "status": "达标",
+      "source": "20261220-035249-test-final/report.json subset, human_check"
+    }
+  ]
+}

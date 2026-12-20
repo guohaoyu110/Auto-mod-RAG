@@ -184,20 +184,28 @@ class KnownSkuRecognizer:
         """
         return self._normalized_pattern
 
-    def scan(self, text: str) -> list[SkuMatch]:
-        """返回文本中所有 SKU 候选，按出现顺序排列，附带结构类别。未命中时返回空列表。"""
+    def locate(self, text: str) -> list[tuple[int, int, SkuMatch]]:
+        """返回每个 SKU 候选在原文中的 (起点, 终点, 匹配)，终点不含，按出现顺序排列。
+
+        起点和终点是 text 中的下标，text[起点:终点] 即 match.raw。
+        """
         folded, starts, ends = _fold(text)
-        results: list[SkuMatch] = []
+        results: list[tuple[int, int, SkuMatch]] = []
         for match in self._pattern.finditer(folded):
-            raw = text[starts[match.start()] : ends[match.end() - 1]]
+            start, end = starts[match.start()], ends[match.end() - 1]
+            raw = text[start:end]
             if match.group("A") is not None:
                 kind = "A"
             elif match.group("B") is not None:
                 kind = "B"
             else:
                 kind = "C"
-            results.append(SkuMatch(raw=raw, normalized=normalize_sku(raw), kind=kind))
+            results.append((start, end, SkuMatch(raw=raw, normalized=normalize_sku(raw), kind=kind)))
         return results
+
+    def scan(self, text: str) -> list[SkuMatch]:
+        """返回文本中所有 SKU 候选，按出现顺序排列，附带结构类别。未命中时返回空列表。"""
+        return [match for _start, _end, match in self.locate(text)]
 
     def find(self, text: str) -> list[tuple[str, str]]:
         """返回文本中所有 SKU 的 (原始写法, 标准化写法)。未命中时返回空列表。"""

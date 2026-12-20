@@ -1,0 +1,41 @@
+# ---- 密钥与本地配置 ----
+# .env 里有真实 API 密钥，绝不能提交。模板 .env.example 只放占位符，需要提交。
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- 运行产物与缓存 ----
+# 向量缓存是纯缓存，删除后会重新生成。
+artifacts/embed_cache.sqlite
+*.sqlite-journal
+*.log
+
+# ---- 编辑器、系统文件与手工备份 ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.orig
+*.bak
+*.bak[0-9]
+# 追踪记录含客户提问，不入库。
+artifacts/traces/
+
+# ---- 派生产物：含知识块原文与向量，不入库（可由语料与 API 重新生成）----
+artifacts/index_builds/
+artifacts/checkpoints/

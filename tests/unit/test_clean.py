@@ -7,7 +7,12 @@ from __future__ import annotations
 
 import pytest
 
-from autmod.ingest.clean import REPEAT_PAGE_THRESHOLD, RemovedRepeat, remove_repeated_lines
+from autmod.ingest.clean import (
+    REPEAT_PAGE_THRESHOLD,
+    RemovedRepeat,
+    remove_repeated_lines,
+    trailing_candidate,
+)
 from autmod.ingest.segment import Segment
 
 
@@ -104,16 +109,18 @@ def test_repeated_body_paragraph_on_three_pages_is_removed() -> None:
     ],
 )
 def test_page_number_lines_are_removed_by_template(page_text: str, template: str) -> None:
+    # 正文用中文数字写页序，避免正文本身含有 "第N页" 写法而被当作页码归一化（见下方测试）。
+    chinese_numbers = {1: "一", 2: "二", 3: "三"}
     segments = _pages(
         {
-            page: [page_text.format(n=page), f"第{page}页的正文"]
+            page: [page_text.format(n=page), f"第{chinese_numbers[page]}页的正文"]
             for page in (1, 2, 3)
         }
     )
 
     kept, report = remove_repeated_lines(segments)
 
-    assert [s.text for s in kept] == ["第1页的正文", "第2页的正文", "第3页的正文"]
+    assert [s.text for s in kept] == ["第一页的正文", "第二页的正文", "第三页的正文"]
     assert report == [
         RemovedRepeat(kind="page_number", key=template, pages=(1, 2, 3), removed_line_count=3)
     ]
@@ -358,3 +365,285 @@ def test_repeated_disclaimer_without_date_is_still_removed() -> None:
 
     assert [s.text for s in kept] == ["正文一", "正文二", "正文三"]
     assert [r.kind for r in report] == ["line"]
+
+
+# ---------------------------------------------------------------------------
+# 任务 4.6：页码归一化后删除页眉页脚（需求 2.1、4.8）
+# ---------------------------------------------------------------------------
+
+BODY_LINES = ["alpha note", "beta note", "gamma note", "delta note"]
+
+
+def _paged_with_header(header_for_page: str, pages: int) -> list[Segment]:
+    """每页一个页眉行加一个正文行。正文不含数字，不会被误判为页码。"""
+    return _pages({n: [header_for_page.format(n=n), BODY_LINES[n - 1]] for n in range(1, pages + 1)})
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        "Service Manual Page {n} of 4",
+        "Front Disc Brakes Page {n} JT Outfitters Inc.",
+        "第 {n} 页 共 4 页",
+        "{n} / 4",
+    ],
+)
+def test_page_number_header_on_four_pages_is_removed_after_normalization(header: str) -> None:
+    segments = _paged_with_header(header, pages=4)
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert [s.text for s in kept] == BODY_LINES
+    assert {r.kind for r in report} == {"page_number"}
+    assert [r.removed_line_count for r in report] == [4]
+    assert report[0].pages == (1, 2, 3, 4)
+
+
+def test_page_one_of_four_through_page_four_of_four_are_all_removed() -> None:
+    segments = _paged_with_header("Service Manual Page {n} of 4", pages=4)
+
+    kept, _ = remove_repeated_lines(segments)
+
+    assert all("Service Manual" not in s.text for s in kept)
+    assert len(kept) == 4
+
+
+def test_two_page_document_with_page_number_header_is_not_removed_and_is_reported() -> None:
+    segments = _paged_with_header("Service Manual Page {n} of 2", pages=2)
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert report == [
+        RemovedRepeat(
+            kind="page_number_two_pages",
+            key="service manual page # of #",
+            pages=(1, 2),
+            removed_line_count=0,
+        )
+    ]
+
+
+def test_page_number_text_in_body_that_repeats_only_twice_is_kept() -> None:
+    segments = [
+        _seg("详见第 3 页的说明", location="p1", index=0),
+        _seg("详见第 3 页的说明", location="p2", index=1),
+        _seg("第二页正文", location="p3", index=2),
+    ]
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert [r.kind for r in report] == ["page_number_two_pages"]
+    assert report[0].removed_line_count == 0
+
+
+def test_single_page_number_text_in_body_is_kept() -> None:
+    segments = [
+        _seg("如第 2 页所示，螺栓位于左侧。", location="p1", index=0),
+        _seg("第二页正文", location="p2", index=1),
+        _seg("第三页正文", location="p3", index=2),
+    ]
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert report == []
+
+
+def test_standalone_fraction_is_not_a_page_number_when_it_changes_with_the_body() -> None:
+    # 整行的 "1 / 2" 在不同页上没有随页码变化，不是页码行，保留。
+    segments = _pages(
+        {
+            5: ["1 / 2", "正文五"],
+            6: ["1 / 2", "正文六"],
+            7: ["1 / 2", "正文七"],
+        }
+    )
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert [s.text for s in kept].count("1 / 2") == 3
+    assert report == []
+
+
+def test_bare_numbers_that_do_not_track_page_numbers_are_kept() -> None:
+    # 正文中的数量列表："12" 在三页都出现，但与页码没有固定差值，保留。
+    segments = _pages(
+        {
+            1: ["12", "甲正文"],
+            2: ["12", "乙正文"],
+            3: ["12", "丙正文"],
+        }
+    )
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert [s.text for s in kept].count("12") == 3
+    assert report == []
+
+
+def test_bare_page_number_footer_with_constant_offset_is_removed() -> None:
+    # 物理第 2 至 4 页的页脚为 11 至 13：页码与物理页码的差值恒为 9，视为页码。
+    segments = _pages(
+        {
+            2: ["11", "甲正文"],
+            3: ["12", "乙正文"],
+            4: ["13", "丙正文"],
+        }
+    )
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert [s.text for s in kept] == ["甲正文", "乙正文", "丙正文"]
+    assert [r.kind for r in report] == ["page_number"]
+    assert report[0].key == "#"
+    assert report[0].pages == (2, 3, 4)
+
+
+
+# ---------------------------------------------------------------------------
+# 任务 4.6：行末页码（需求 2.1、4.8）。规则见 clean.trailing_candidate。
+# ---------------------------------------------------------------------------
+
+
+def _trailing_footer_pages(footer: str, pages: int, numbers: list[int] | None = None) -> list[Segment]:
+    """第 1 至 pages 页，每页一行正文和一行页脚。页脚中的 {n} 为 numbers 中的值，默认等于物理页码。"""
+    numbers = numbers or list(range(1, pages + 1))
+    return _pages({page: [BODY_LINES[page - 1], footer.format(n=numbers[page - 1])] for page in range(1, pages + 1)})
+
+
+@pytest.mark.parametrize("pages", [3, 4])
+def test_publication_date_footer_with_trailing_page_number_is_removed(pages: int) -> None:
+    segments = _trailing_footer_pages("Publication Date: 09/17/2025 {n}", pages)
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert [s.text for s in kept] == BODY_LINES[:pages]
+    assert report == [
+        RemovedRepeat(
+            kind="page_number",
+            key="publication date: 09/17/2025 #",
+            pages=tuple(range(1, pages + 1)),
+            removed_line_count=pages,
+        )
+    ]
+
+
+def test_trailing_page_number_footer_on_two_pages_is_kept_and_reported() -> None:
+    segments = _trailing_footer_pages("Publication Date: 09/17/2025 {n}", pages=2)
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert report == [
+        RemovedRepeat(
+            kind="page_number_two_pages",
+            key="publication date: 09/17/2025 #",
+            pages=(1, 2),
+            removed_line_count=0,
+        )
+    ]
+
+
+def test_trailing_numbers_that_do_not_track_the_physical_page_are_kept() -> None:
+    # 页脚为 1、2、4：第 3 页的差值为 1，与前两页不同，前两页不构成三页重复。
+    segments = _trailing_footer_pages("Publication Date: 09/17/2025 {n}", pages=3, numbers=[1, 2, 4])
+
+    kept, _ = remove_repeated_lines(segments)
+
+    assert kept == segments
+
+
+@pytest.mark.parametrize(
+    ("footer", "number_for_page"),
+    [
+        # 年份：四位数字不是页码，即使差值恒定（2023 + 页码）。
+        ("Price list {n}", lambda page: 2023 + page),
+        ("Price 2025 {n}", lambda page: page),  # 前一个词为纯数字：数值对
+        # 日期中的日与月：月份名、年份后的分隔符。
+        ("Updated Sep {n}", lambda page: page + 16),
+        ("Released 2025- {n}", lambda page: page),
+        ("Revision 2025年 {n}", lambda page: page),
+        # 型号、标签、货币：差值恒为 0，本身就是页码的写法。
+        ("Model FJ40 {n}", lambda page: page),
+        ("Step {n}", lambda page: page),
+        ("Qty {n}", lambda page: page),
+        ("Price $ {n}", lambda page: page),
+    ],
+)
+def test_trailing_numbers_in_date_model_label_or_value_context_are_not_page_numbers(
+    footer: str, number_for_page
+) -> None:
+    segments = _pages(
+        {
+            page: [BODY_LINES[page - 1], footer.format(n=number_for_page(page))]
+            for page in (1, 2, 3)
+        }
+    )
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert [r for r in report if r.kind == "page_number"] == []
+
+
+def test_model_number_at_end_of_line_is_not_removed_when_it_matches_the_page() -> None:
+    # "FJ40 2" 在第 2 页出现，"FJ40 3" 在第 3 页，差值都是 0。型号末尾数字不是页码，不能删除。
+    segments = _pages(
+        {
+            1: ["FJ40 1", BODY_LINES[0]],
+            2: ["FJ40 2", BODY_LINES[1]],
+            3: ["FJ40 3", BODY_LINES[2]],
+        }
+    )
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert report == []
+
+
+def test_sentence_numbers_that_appear_once_are_not_page_numbers() -> None:
+    # 句中末尾的数字只出现在一页，差值不构成重复。
+    segments = _pages(
+        {
+            1: ["The rotor is from an 89"],
+            2: ["Chevy pickup 12"],
+            3: ["Item 5", "Item 9"],
+        }
+    )
+
+    kept, report = remove_repeated_lines(segments)
+
+    assert kept == segments
+    assert report == []
+
+
+@pytest.mark.parametrize(
+    ("key", "template", "number", "guard"),
+    [
+        ("publication date: 09/17/2025 1", "publication date: 09/17/2025 #", 1, None),
+        ("the rotor is from an 89", "the rotor is from an #", 89, None),
+        ("fj40 2", "fj40 #", 2, "model_code"),
+        ("step 2", "step #", 2, "label"),
+        ("qty 6", "qty #", 6, "label"),
+        ("256 256", "256 #", 256, "number_pair"),
+        ("value 25 2", "value 25 #", 2, "number_pair"),
+        ("sep 17", "sep #", 17, "month_day"),
+        ("released 2025- 17", "released 2025- #", 17, "date_separator"),
+        ("revision 2025年 17", "revision 2025年 #", 17, "date_separator"),
+        ("price $ 2", "price $ #", 2, "value_symbol"),
+        ("第 2", "第 #", 2, "label"),
+    ],
+)
+def test_trailing_candidate_guards(key: str, template: str, number: int, guard: str | None) -> None:
+    candidate = trailing_candidate(key)
+
+    assert candidate is not None
+    assert (candidate.template, candidate.number, candidate.guard) == (template, number, guard)
+
+
+@pytest.mark.parametrize("key", ["data as of 2024", "price 1748", "no digits here", "2025"])
+def test_trailing_candidate_rejects_four_digit_years_and_lines_without_trailing_number(key: str) -> None:
+    assert trailing_candidate(key) is None

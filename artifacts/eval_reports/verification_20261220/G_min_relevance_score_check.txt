@@ -1,0 +1,13 @@
+G 步：reranking.min_relevance_score 读取点检查
+--- grep（排除 artifacts、.venv、.git）
+./config/pipeline.yaml:28:  min_relevance_score: 0.5
+./tests/unit/test_config.py:33:    "reranking": {"enabled": True, "min_relevance_score": 0.5},
+./.kiro/specs/auto-mod-knowledge-qa/design.md:14:| CrossEncoder 重排与最低相关度阈值 | 没有实现；`reranking.enabled` 与 `min_relevance_score` 在配置里存在但不起作用（任务 20.3、20.5） |
+./src/autmod/ui/app.py.bak2:407:            st.metric("最小相关度", config.pipeline.reranking.min_relevance_score)
+./src/autmod/ui/app.py:580:            st.metric("最小相关度", config.pipeline.reranking.min_relevance_score)
+./src/autmod/ui/app.py.bak:407:            st.metric("最小相关度", config.pipeline.reranking.min_relevance_score)
+./src/autmod/config.py:70:    min_relevance_score: float
+./src/autmod/config.py:318:        min_relevance_score=rr.get_float("min_relevance_score"),
+--- 临时副本注释该行后的加载结果（真实 config/ 未修改）
+ConfigError : 配置文件 pipeline.yaml 缺少必需字段 reranking.min_relevance_score
+--- 结论：注释该行会导致配置加载失败，故未修改 config/pipeline.yaml

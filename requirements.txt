@@ -12,6 +12,8 @@ rank-bm25>=0.2.2
 numpy>=1.24.0
 pyyaml>=6.0.0
 httpx>=0.25.0
+streamlit>=1.28.0
+plotly>=5.15.0
 
 # 测试依赖
 hypothesis>=6.0.0

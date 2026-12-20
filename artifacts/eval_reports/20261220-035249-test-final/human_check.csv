@@ -1,0 +1,447 @@
+﻿题目编号,陈述原文,引用编号,引用的知识块全文,LLM judge 判定,人工判定（支持/不支持）,备注
+p003,BRK-1234A 前刹车片套装适配 Land Rover Defender 90 2012-2016款，2015款在适用范围内；适配表显示 2.2T 柴油和 2.4T 柴油配置均可直接安装，原厂卡钳规格一致，无需改装。,C2,"[C2]
+表头：车型；年款；配置；可装商品；适配结论；说明
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.2T 柴油；可装商品: BRK-1234A；适配结论: 可直接安装；说明: 原厂卡钳规格一致，无需改装
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.4T 柴油；可装商品: BRK-1234A；适配结论: 可直接安装；说明: 原厂卡钳规格一致，无需改装
+车型: Land Rover Defender 90；年款: 2017款起；配置: 2.2T 柴油；可装商品: BRK-1234A；适配结论: 不可直接安装；说明: 2017款起卡钳规格变更，需改用 BRK-1234B 并加装 BRK-5001 适配支架
+车型: Land Rover Defender 90；年款: 2017款起；配置: 2.2T 柴油；可装商品: BRK-1234B；适配结论: 需配合适配支架；说明: 必须同时安装 BRK-5001
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.2T 柴油；可装商品: SUS-2201；适配结论: 需加购加强弹簧；说明: 2.2T 柴油版需另加 SUS-2201-D
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.4T 柴油；可装商品: SUS-2201；适配结论: 可直接安装；说明: 2.4T 无需加强弹簧
+车型: 丰田 FJ40；年款: 1975-1980款；配置: 四驱；可装商品: EXH-3305；适配结论: 可直接安装；说明: 按原厂排气吊点安装",支持,,
+p003,安装指南也明确适用于 2012-2016款，2017款起不适用。,C4,"[C4]
+适用：Land Rover Defender 90，2012-2016款。2017款起不适用本指南，见适配表。",支持,,
+p003,补充：该套装含刹车片磨损传感器线。,C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p003,"价格方面，BRK-1234A 采用价 1,280 元（含税，仅配件，生效日期 2025-03-01）；旧价 1,180 元（仅配件，生效日期 2024-06-01）已被更新的报价取代，仅作冲突项说明。",C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p004,D90 2020款属于 2017款起，卡钳规格已变更，BRK-1234A 不适用，需改用 BRK-1234B 并加装 BRK-5001 适配支架。,C2,"[C2]
+表头：车型；年款；配置；可装商品；适配结论；说明
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.2T 柴油；可装商品: BRK-1234A；适配结论: 可直接安装；说明: 原厂卡钳规格一致，无需改装
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.4T 柴油；可装商品: BRK-1234A；适配结论: 可直接安装；说明: 原厂卡钳规格一致，无需改装
+车型: Land Rover Defender 90；年款: 2017款起；配置: 2.2T 柴油；可装商品: BRK-1234A；适配结论: 不可直接安装；说明: 2017款起卡钳规格变更，需改用 BRK-1234B 并加装 BRK-5001 适配支架
+车型: Land Rover Defender 90；年款: 2017款起；配置: 2.2T 柴油；可装商品: BRK-1234B；适配结论: 需配合适配支架；说明: 必须同时安装 BRK-5001
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.2T 柴油；可装商品: SUS-2201；适配结论: 需加购加强弹簧；说明: 2.2T 柴油版需另加 SUS-2201-D
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.4T 柴油；可装商品: SUS-2201；适配结论: 可直接安装；说明: 2.4T 无需加强弹簧
+车型: 丰田 FJ40；年款: 1975-1980款；配置: 四驱；可装商品: EXH-3305；适配结论: 可直接安装；说明: 按原厂排气吊点安装",支持,,
+p004,BRK-1234A 的安装指南也只适用于 2012-2016款，2017款起不适用。,C4,"[C4]
+适用：Land Rover Defender 90，2012-2016款。2017款起不适用本指南，见适配表。",不支持,,
+p004,补充：BRK-1234B 适配 2017款起，需配合 BRK-5001 使用。,"C1, C2","[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要
+
+[C2]
+表头：车型；年款；配置；可装商品；适配结论；说明
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.2T 柴油；可装商品: BRK-1234A；适配结论: 可直接安装；说明: 原厂卡钳规格一致，无需改装
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.4T 柴油；可装商品: BRK-1234A；适配结论: 可直接安装；说明: 原厂卡钳规格一致，无需改装
+车型: Land Rover Defender 90；年款: 2017款起；配置: 2.2T 柴油；可装商品: BRK-1234A；适配结论: 不可直接安装；说明: 2017款起卡钳规格变更，需改用 BRK-1234B 并加装 BRK-5001 适配支架
+车型: Land Rover Defender 90；年款: 2017款起；配置: 2.2T 柴油；可装商品: BRK-1234B；适配结论: 需配合适配支架；说明: 必须同时安装 BRK-5001
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.2T 柴油；可装商品: SUS-2201；适配结论: 需加购加强弹簧；说明: 2.2T 柴油版需另加 SUS-2201-D
+车型: Land Rover Defender 90；年款: 2012-2016款；配置: 2.4T 柴油；可装商品: SUS-2201；适配结论: 可直接安装；说明: 2.4T 无需加强弹簧
+车型: 丰田 FJ40；年款: 1975-1980款；配置: 四驱；可装商品: EXH-3305；适配结论: 可直接安装；说明: 按原厂排气吊点安装",支持,,
+p005,SUS-2201 的适配年款为“2012款起”，覆盖 2015款。,C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p005,"SUS-2201：5,980 元，报价口径为不含税，安装口径为仅配件，生效日期 2025-01-15。",C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p005,SUS-2201-D：680 元，报价口径为不含税，安装口径为仅配件，生效日期 2025-01-15。,C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p005,补充：SUS-2201 含前后减震器与弹簧。,C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p006,按美国市场年款，FJ60（1981–1987）配 4 速手动变速箱，FJ62（1988–1990）配 4 速自动变速箱。,"C1, C3","[C1]
+The FJ62 engine is fuel injected, and the EPA lists the 1988 to 1990 Land Cruiser only with a 4-speed automatic, rated at 11 mpg city and 13 mpg highway.
+FJ60 vs FJ62: Key Differences
+Item
+FJ60
+FJ62
+US model years
+1981–1987
+1988–1990
+Engine
+4.2L 2F, carbureted
+4.0L 3F-E, fuel injected, 155 hp
+Transmission
+4-speed manual
+4-speed automatic
+Headlights
+Two round
+Four rectangular
+EPA fuel economy
+10 city / 12 highway mpg
+11 city / 13 highway mpg
+
+[C3]
+The 60 Series went on sale in Japan in August 1980. In the US, the FJ60 covers the 1981 to 1987 model years and the FJ62 covers 1988 to 1990. The 80 Series replaced it in the US in spring 1990 as a 1991 model.
+What is the difference between the FJ60 and FJ62?
+The FJ60 has a carbureted 4.2L six, a 4-speed manual and round headlights. The FJ62 has a fuel-injected 4.0L six with 155 hp, a 4-speed automatic and four rectangular headlights.",支持,,
+p006,证据  中有一句“FJ62（1988-90）的 A440F & A440L 4 速自动变速箱与 FJ60 所用的是同一种”，但这与  的对照表（FJ60 为 4 速手动）相矛盾，且该文件年款标注为“未说明”，建议以  为准。,"C5, C1, C3","[C5]
+. The FJ60 has a square body with 2 pair of round headlights.
+**L. FJ62 (1988-90) (A440F & A440L) 4 Speed Automatic Transmission:** This is the same transmission used in the FJ60s. The transfer case that coupled to this transmission was still the split-case 19 spline unit. This transmission/transfer case combination did not use bellhousing mounts, but used a crossmember support that bolted to the transmission case. The engine found in this FJ62 is an in-line 6 cylinder 3F-EFI (electronic fuel injected) engine. To convert this vehicle and retain the automatic, the stock engine must have been the 3F with or without the EFI. The transfer case adapters we offer for the split transfer case all fit this transfer case; however, be aware of your crossmember support. The stock crossmember may have to be modified or a new one fabricated to support your new transmission. The FJ62 has a square body with 2 pair of rectangular headlights.
+
+[C1]
+The FJ62 engine is fuel injected, and the EPA lists the 1988 to 1990 Land Cruiser only with a 4-speed automatic, rated at 11 mpg city and 13 mpg highway.
+FJ60 vs FJ62: Key Differences
+Item
+FJ60
+FJ62
+US model years
+1981–1987
+1988–1990
+Engine
+4.2L 2F, carbureted
+4.0L 3F-E, fuel injected, 155 hp
+Transmission
+4-speed manual
+4-speed automatic
+Headlights
+Two round
+Four rectangular
+EPA fuel economy
+10 city / 12 highway mpg
+11 city / 13 highway mpg
+
+[C3]
+The 60 Series went on sale in Japan in August 1980. In the US, the FJ60 covers the 1981 to 1987 model years and the FJ62 covers 1988 to 1990. The 80 Series replaced it in the US in spring 1990 as a 1991 model.
+What is the difference between the FJ60 and FJ62?
+The FJ60 has a carbureted 4.2L six, a 4-speed manual and round headlights. The FJ62 has a fuel-injected 4.0L six with 155 hp, a 4-speed automatic and four rectangular headlights.",支持,,
+p007,零件号 080-60A 是 OEM 轮毂螺栓（Wheel stud），适用于 1958-7/80 年款，长度 36mm，每车需 6 个。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number: 080-60A；Description: OEM Wheel stud Fits 1958-7/80 - 36mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $9.26
+Part Number: 080-60A-U；Description: USED Wheel stud Fits 1958-7/80 - 36mm long - 6 required PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $5.00
+Part Number: 080-60AL；Description: OEM Wheel stud Fits 1958-7/80 - 45mm long - For use with mag wheels - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $10.46
+Part Number: 080-60ALA；Description: AFTERMARKET Wheel stud Fits 1958-7/80 - 45mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $4.00
+Part Number: 080-60ALA-KIT；Description: AFTERMARKET Wheel stud and lug nut kit Fits 1961-8/80 FJ40/FJ55/FJ45 - Kit contains quantity 6 cad coated wheel studs and quantity 6 cad coated lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $31.00
+Part Number: 080-60ALA-U；Description: USED Wheel stud Fits 1958-7/80 - 45mm long PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.00
+Part Number: 080-60B-A；Description: AFTERMARKET Wheel stud Fits 8/80-8/87 FJ40/60 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.72
+Part Number: 080-60B-KIT；Description: AFTERMARKET Wheel stud and chrome lug nut kit Fits 8/80-8/87 FJ40/FJ60 - Kit contains quantity 6 wheel studs and quantity 6 chrome lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $28.00",支持,,
+p009,080-06A 前桥轮毂法兰盘（粗花键，适配 1958-9/75）价格为 $60.99。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：080-06A；Description：Front axle hub flange Fits 1958-9/75 Coarse spline WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$60.99
+Part Number：080-06A-KIT；Description：Full time 4 wheel drive kit Fits 1958-9/75 with coarse spline axles. Comes with hub flange, flange cap, hub gasket and snap ring. Hardware sold separately see 080-07A and 08a. Kit does one side. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$130.00
+Part Number：080-06A-U；Description：USED Front axle hub flange Fits 1958-9/75 Coarse spline PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$35.00
+Part Number：080-06B；Description：Front axle hub flange Fits 9/75-1/79 Fine spline WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$68.00
+Part Number：080-06B-KIT；Description：Full time 4 wheel drive kit Fits 9/75-1/79 with fine spline axles. Comes with hub flange, flange cap, hub gasket and snap ring. Hardware sold separately see 080-67-KIT, flange made to accept cone washers. Kit does one side. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$130.00
+Part Number：080-06B-U；Description：USED Front axle hub flange Fits 9/75-1/79 Fine spline PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$35.00
+Part Number：080-06C；Description：Front Axle Hub Flange Fits 1/79-1/90 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$133.05
+Part Number：080-06C-U；Description：USED Front Axle Hub Flange Fits 1/79-1/90 PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$48.00",支持,,
+p009,该报价的税务口径原文未说明，安装口径原文未说明，生效日期原文未说明。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：080-06A；Description：Front axle hub flange Fits 1958-9/75 Coarse spline WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$60.99
+Part Number：080-06A-KIT；Description：Full time 4 wheel drive kit Fits 1958-9/75 with coarse spline axles. Comes with hub flange, flange cap, hub gasket and snap ring. Hardware sold separately see 080-07A and 08a. Kit does one side. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$130.00
+Part Number：080-06A-U；Description：USED Front axle hub flange Fits 1958-9/75 Coarse spline PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$35.00
+Part Number：080-06B；Description：Front axle hub flange Fits 9/75-1/79 Fine spline WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$68.00
+Part Number：080-06B-KIT；Description：Full time 4 wheel drive kit Fits 9/75-1/79 with fine spline axles. Comes with hub flange, flange cap, hub gasket and snap ring. Hardware sold separately see 080-67-KIT, flange made to accept cone washers. Kit does one side. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$130.00
+Part Number：080-06B-U；Description：USED Front axle hub flange Fits 9/75-1/79 Fine spline PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$35.00
+Part Number：080-06C；Description：Front Axle Hub Flange Fits 1/79-1/90 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$133.05
+Part Number：080-06C-U；Description：USED Front Axle Hub Flange Fits 1/79-1/90 PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$48.00",支持,,
+p009,补充：同料号还有二手件 080-06A-U，$35.00，适配 1958-9/75 粗花键；另有 080-06A-KIT 全时四驱套件 $130.00（含法兰盘、盖、垫片、卡环，单侧，适配 1958-9/75 粗花键）。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：080-06A；Description：Front axle hub flange Fits 1958-9/75 Coarse spline WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$60.99
+Part Number：080-06A-KIT；Description：Full time 4 wheel drive kit Fits 1958-9/75 with coarse spline axles. Comes with hub flange, flange cap, hub gasket and snap ring. Hardware sold separately see 080-07A and 08a. Kit does one side. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$130.00
+Part Number：080-06A-U；Description：USED Front axle hub flange Fits 1958-9/75 Coarse spline PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$35.00
+Part Number：080-06B；Description：Front axle hub flange Fits 9/75-1/79 Fine spline WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$68.00
+Part Number：080-06B-KIT；Description：Full time 4 wheel drive kit Fits 9/75-1/79 with fine spline axles. Comes with hub flange, flange cap, hub gasket and snap ring. Hardware sold separately see 080-67-KIT, flange made to accept cone washers. Kit does one side. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$130.00
+Part Number：080-06B-U；Description：USED Front axle hub flange Fits 9/75-1/79 Fine spline PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$35.00
+Part Number：080-06C；Description：Front Axle Hub Flange Fits 1/79-1/90 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$133.05
+Part Number：080-06C-U；Description：USED Front Axle Hub Flange Fits 1/79-1/90 PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$48.00",支持,,
+p010,168-07D-A 加油软管适配 1979年1月至1982年10月（1/79-10/82）的 FJ40。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-07D-A；Description：Aftermarket Gas Fill Hose Fits 1/79-10/82 FJ40 - comes with 2 clamps. May require trimming to length. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$75.65
+Part Number：168-07E-A；Description：Aftermarket Gas Fill Hose Fits 10/82-10/84 FJ40 - comes with 2 clamps. May require trimmig to length. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$75.65
+Part Number：115-320B；Description：Fuel Tank Patch Panel Fits 1965-1978 40 Series. Aftermarket repair panel for the fuel tank well. This patch is the lower portion of the tank depression. This part is intended to be grafted onto the original depression. This panel does not replace the entire tank depression. (Discontinued - Not available at this time) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$0.00
+Part Number：168-19A-A；Description：AFTERMARKET GROMMET, FUEL LINE- Fits 9/72-1/79 FJ40 REPRODUCTION WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$24.88
+Part Number：168-01D；Description：GAS CAP Fits 9/77-9/83 FJ4#/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$24.52
+Part Number：168-01D-LOCK；Description：OEM LOCKING GAS CAP Fits 9/77-9/83 40, 45, 55 SERIES - comes with 2 keys. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$171.08
+Part Number：168-02C；Description：GAS CAP GASKET Fits 9/77-1/90 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$8.74
+Part Number：168-50C-A；Description：Aftermarket Fuel Tank Door Fits 9/72-1978 40 Series - Purchase 168-52A screws to mount it to the body . Reproduction quality WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$89.00",支持,,
+p010,参考价 $75.65（税务口径：原文未说明；安装口径：原文未说明；生效日期：原文未说明）。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-07D-A；Description：Aftermarket Gas Fill Hose Fits 1/79-10/82 FJ40 - comes with 2 clamps. May require trimming to length. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$75.65
+Part Number：168-07E-A；Description：Aftermarket Gas Fill Hose Fits 10/82-10/84 FJ40 - comes with 2 clamps. May require trimmig to length. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$75.65
+Part Number：115-320B；Description：Fuel Tank Patch Panel Fits 1965-1978 40 Series. Aftermarket repair panel for the fuel tank well. This patch is the lower portion of the tank depression. This part is intended to be grafted onto the original depression. This panel does not replace the entire tank depression. (Discontinued - Not available at this time) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$0.00
+Part Number：168-19A-A；Description：AFTERMARKET GROMMET, FUEL LINE- Fits 9/72-1/79 FJ40 REPRODUCTION WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$24.88
+Part Number：168-01D；Description：GAS CAP Fits 9/77-9/83 FJ4#/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$24.52
+Part Number：168-01D-LOCK；Description：OEM LOCKING GAS CAP Fits 9/77-9/83 40, 45, 55 SERIES - comes with 2 keys. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$171.08
+Part Number：168-02C；Description：GAS CAP GASKET Fits 9/77-1/90 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$8.74
+Part Number：168-50C-A；Description：Aftermarket Fuel Tank Door Fits 9/72-1978 40 Series - Purchase 168-52A screws to mount it to the body . Reproduction quality WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$89.00",支持,,
+p010,注意：同系列另有 168-07E-A 适配 10/82-10/84 FJ40，不是 168-07D-A 的适配范围。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-07D-A；Description：Aftermarket Gas Fill Hose Fits 1/79-10/82 FJ40 - comes with 2 clamps. May require trimming to length. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$75.65
+Part Number：168-07E-A；Description：Aftermarket Gas Fill Hose Fits 10/82-10/84 FJ40 - comes with 2 clamps. May require trimmig to length. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$75.65
+Part Number：115-320B；Description：Fuel Tank Patch Panel Fits 1965-1978 40 Series. Aftermarket repair panel for the fuel tank well. This patch is the lower portion of the tank depression. This part is intended to be grafted onto the original depression. This panel does not replace the entire tank depression. (Discontinued - Not available at this time) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$0.00
+Part Number：168-19A-A；Description：AFTERMARKET GROMMET, FUEL LINE- Fits 9/72-1/79 FJ40 REPRODUCTION WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$24.88
+Part Number：168-01D；Description：GAS CAP Fits 9/77-9/83 FJ4#/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$24.52
+Part Number：168-01D-LOCK；Description：OEM LOCKING GAS CAP Fits 9/77-9/83 40, 45, 55 SERIES - comes with 2 keys. WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$171.08
+Part Number：168-02C；Description：GAS CAP GASKET Fits 9/77-1/90 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$8.74
+Part Number：168-50C-A；Description：Aftermarket Fuel Tank Door Fits 9/72-1978 40 Series - Purchase 168-52A screws to mount it to the body . Reproduction quality WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$89.00",支持,,
+p011,BRK 1234C 是后刹车片套装（陶瓷配方），适配 Land Rover Defender 90，适用年款为 2012-2016款。,C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",支持,,
+p011,备注：原文未说明其他附加内容。,C1,"[C1]
+表头：SKU；商品名称；适配车型；适配年款；价格(元)；报价口径；安装口径；生效日期；备注
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1280；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：含刹车片磨损传感器线
+SKU：BRK-1234A；商品名称：前刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：1180；报价口径：含税；安装口径：仅配件；生效日期：2024-06-01；备注：旧价，已被 2025-03-01 的报价取代
+SKU：BRK-1234B；商品名称：前刹车片套装（加强配方）；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：1560；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：2017款起需配合 BRK-5001 适配支架
+SKU：BRK 1234C；商品名称：后刹车片套装（陶瓷配方）；适配车型：Land Rover Defender 90；适配年款：2012-2016款；价格(元)：980；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01
+SKU：BRK-5001；商品名称：前刹车卡钳适配支架；适配车型：Land Rover Defender 90；适配年款：2017款起；价格(元)：420；报价口径：含税；安装口径：仅配件；生效日期：2025-03-01；备注：与 BRK-1234B 配套使用
+SKU：SVC-INST01；商品名称：前刹车片安装工时费；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：300；报价口径：含税；安装口径：含安装；生效日期：2025-03-01；备注：仅工时，不含配件；与 BRK-1234A 一起购买时按 1580 元含安装报价
+SKU：SUS-2201；商品名称：2.5 英寸升高悬挂套件；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：5980；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：含前后减震器与弹簧；2.2T 柴油版需另加 SUS-2201-D 加强弹簧
+SKU：SUS-2201-D；商品名称：2.2T 柴油版加强弹簧；适配车型：Land Rover Defender 90；适配年款：2012款起；价格(元)：680；报价口径：不含税；安装口径：仅配件；生效日期：2025-01-15；备注：仅 2.2T 柴油版需要",不支持,,
+p016,080-60A 轮毂螺栓的价格是 $9.26。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number: 080-60A；Description: OEM Wheel stud Fits 1958-7/80 - 36mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $9.26
+Part Number: 080-60A-U；Description: USED Wheel stud Fits 1958-7/80 - 36mm long - 6 required PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $5.00
+Part Number: 080-60AL；Description: OEM Wheel stud Fits 1958-7/80 - 45mm long - For use with mag wheels - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $10.46
+Part Number: 080-60ALA；Description: AFTERMARKET Wheel stud Fits 1958-7/80 - 45mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $4.00
+Part Number: 080-60ALA-KIT；Description: AFTERMARKET Wheel stud and lug nut kit Fits 1961-8/80 FJ40/FJ55/FJ45 - Kit contains quantity 6 cad coated wheel studs and quantity 6 cad coated lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $31.00
+Part Number: 080-60ALA-U；Description: USED Wheel stud Fits 1958-7/80 - 45mm long PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.00
+Part Number: 080-60B-A；Description: AFTERMARKET Wheel stud Fits 8/80-8/87 FJ40/60 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.72
+Part Number: 080-60B-KIT；Description: AFTERMARKET Wheel stud and chrome lug nut kit Fits 8/80-8/87 FJ40/FJ60 - Kit contains quantity 6 wheel studs and quantity 6 chrome lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $28.00",支持,,
+p016,该件为 OEM 轮毂螺栓，适配 1958-7/80，长度 36mm，每车需 6 个。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number: 080-60A；Description: OEM Wheel stud Fits 1958-7/80 - 36mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $9.26
+Part Number: 080-60A-U；Description: USED Wheel stud Fits 1958-7/80 - 36mm long - 6 required PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $5.00
+Part Number: 080-60AL；Description: OEM Wheel stud Fits 1958-7/80 - 45mm long - For use with mag wheels - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $10.46
+Part Number: 080-60ALA；Description: AFTERMARKET Wheel stud Fits 1958-7/80 - 45mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $4.00
+Part Number: 080-60ALA-KIT；Description: AFTERMARKET Wheel stud and lug nut kit Fits 1961-8/80 FJ40/FJ55/FJ45 - Kit contains quantity 6 cad coated wheel studs and quantity 6 cad coated lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $31.00
+Part Number: 080-60ALA-U；Description: USED Wheel stud Fits 1958-7/80 - 45mm long PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.00
+Part Number: 080-60B-A；Description: AFTERMARKET Wheel stud Fits 8/80-8/87 FJ40/60 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.72
+Part Number: 080-60B-KIT；Description: AFTERMARKET Wheel stud and chrome lug nut kit Fits 8/80-8/87 FJ40/FJ60 - Kit contains quantity 6 wheel studs and quantity 6 chrome lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $28.00",支持,,
+p016,报价口径：原文未说明；安装口径：原文未说明；生效日期：原文未说明。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number: 080-60A；Description: OEM Wheel stud Fits 1958-7/80 - 36mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $9.26
+Part Number: 080-60A-U；Description: USED Wheel stud Fits 1958-7/80 - 36mm long - 6 required PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $5.00
+Part Number: 080-60AL；Description: OEM Wheel stud Fits 1958-7/80 - 45mm long - For use with mag wheels - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $10.46
+Part Number: 080-60ALA；Description: AFTERMARKET Wheel stud Fits 1958-7/80 - 45mm long - 6 required WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $4.00
+Part Number: 080-60ALA-KIT；Description: AFTERMARKET Wheel stud and lug nut kit Fits 1961-8/80 FJ40/FJ55/FJ45 - Kit contains quantity 6 cad coated wheel studs and quantity 6 cad coated lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $31.00
+Part Number: 080-60ALA-U；Description: USED Wheel stud Fits 1958-7/80 - 45mm long PLEASE ALLOW 24 TO 72 HOURS TO PULL AND INSPECT ALL USED PARTS BEFORE SHIPMENT WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.00
+Part Number: 080-60B-A；Description: AFTERMARKET Wheel stud Fits 8/80-8/87 FJ40/60 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $3.72
+Part Number: 080-60B-KIT；Description: AFTERMARKET Wheel stud and chrome lug nut kit Fits 8/80-8/87 FJ40/FJ60 - Kit contains quantity 6 wheel studs and quantity 6 chrome lug nuts WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price: $28.00",支持,,
+p017,168-09A：适配 1958-1967 FJ40；其中 1958-1965 FJ40 使用的是改进型油箱，需另配 #168-10B 油位传感器和 #168-11B 垫片，并需对加油口颈做小幅改动。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-09A；Description：Stock Gas Tank Fits 1958-1967 FJ40-For 1958-1965 FJ40 this is an updated tank and requires #168-10B gas tank sending unit & #168-11B sending unit gasket, order separately. Will also require minor fill neck modifications. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust, order #168-20A separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$650.00
+Part Number：168-09B；Description：Stock Gas Tank Fits 1968-9/71 FJ40 - Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09C；Description：Stock Gas Tank Fits 9/71-9/72 FJ40-You must remove evap system and charcoal canister. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09D；Description：Stock Gas Tank Fits 9/72-2/73 FJ40-This is an updated part, you must remove nut from fuel line to side of gas tank. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-09E；Description：Stock Gas Tank Fits 2/73-12/78 FJ40, FJ43 - Also don't forget to install pads underneath the gas tank so you don't have the metal gas tank sitting on the metal body panel and potentially creating rust. Order #168-20A separately if needed (4 required). Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-01A；Description：Gas Cap Fits 1962-2/70 FJ40/FJ55/FJ45 PICK UP WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01B；Description：GAS CAP Fits 2/70-9/71 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01C；Description：GAS CAP Fits 9/71-9/77 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$23.78",支持,,
+p017,168-09B：适配 1968-9/71 FJ40。,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-09A；Description：Stock Gas Tank Fits 1958-1967 FJ40-For 1958-1965 FJ40 this is an updated tank and requires #168-10B gas tank sending unit & #168-11B sending unit gasket, order separately. Will also require minor fill neck modifications. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust, order #168-20A separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$650.00
+Part Number：168-09B；Description：Stock Gas Tank Fits 1968-9/71 FJ40 - Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09C；Description：Stock Gas Tank Fits 9/71-9/72 FJ40-You must remove evap system and charcoal canister. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09D；Description：Stock Gas Tank Fits 9/72-2/73 FJ40-This is an updated part, you must remove nut from fuel line to side of gas tank. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-09E；Description：Stock Gas Tank Fits 2/73-12/78 FJ40, FJ43 - Also don't forget to install pads underneath the gas tank so you don't have the metal gas tank sitting on the metal body panel and potentially creating rust. Order #168-20A separately if needed (4 required). Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-01A；Description：Gas Cap Fits 1962-2/70 FJ40/FJ55/FJ45 PICK UP WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01B；Description：GAS CAP Fits 2/70-9/71 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01C；Description：GAS CAP Fits 9/71-9/77 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$23.78",支持,,
+p017,采用价 $730.26（税务口径：原文未说明；安装口径：原文未说明；生效日期：原文未说明）,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-09A；Description：Stock Gas Tank Fits 1958-1967 FJ40-For 1958-1965 FJ40 this is an updated tank and requires #168-10B gas tank sending unit & #168-11B sending unit gasket, order separately. Will also require minor fill neck modifications. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust, order #168-20A separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$650.00
+Part Number：168-09B；Description：Stock Gas Tank Fits 1968-9/71 FJ40 - Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09C；Description：Stock Gas Tank Fits 9/71-9/72 FJ40-You must remove evap system and charcoal canister. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09D；Description：Stock Gas Tank Fits 9/72-2/73 FJ40-This is an updated part, you must remove nut from fuel line to side of gas tank. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-09E；Description：Stock Gas Tank Fits 2/73-12/78 FJ40, FJ43 - Also don't forget to install pads underneath the gas tank so you don't have the metal gas tank sitting on the metal body panel and potentially creating rust. Order #168-20A separately if needed (4 required). Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-01A；Description：Gas Cap Fits 1962-2/70 FJ40/FJ55/FJ45 PICK UP WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01B；Description：GAS CAP Fits 2/70-9/71 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01C；Description：GAS CAP Fits 9/71-9/77 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$23.78",支持,,
+p017,采用价 $730.26（税务口径：原文未说明；安装口径：原文未说明；生效日期：原文未说明）,C1,"[C1]
+表头：Part Number；Description；Price
+Part Number：168-09A；Description：Stock Gas Tank Fits 1958-1967 FJ40-For 1958-1965 FJ40 this is an updated tank and requires #168-10B gas tank sending unit & #168-11B sending unit gasket, order separately. Will also require minor fill neck modifications. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust, order #168-20A separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$650.00
+Part Number：168-09B；Description：Stock Gas Tank Fits 1968-9/71 FJ40 - Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09C；Description：Stock Gas Tank Fits 9/71-9/72 FJ40-You must remove evap system and charcoal canister. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$730.26
+Part Number：168-09D；Description：Stock Gas Tank Fits 9/72-2/73 FJ40-This is an updated part, you must remove nut from fuel line to side of gas tank. Also don't forget to install pads underneath gas tank so you don't have the metal gas tank sitting on the metal body panel to avoid rust. Order #168-20A separately if needed. Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-09E；Description：Stock Gas Tank Fits 2/73-12/78 FJ40, FJ43 - Also don't forget to install pads underneath the gas tank so you don't have the metal gas tank sitting on the metal body panel and potentially creating rust. Order #168-20A separately if needed (4 required). Also order 168-11 gasket separately if needed. (an Additional Handling Charge of 30.00 is already included in price) WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$738.83
+Part Number：168-01A；Description：Gas Cap Fits 1962-2/70 FJ40/FJ55/FJ45 PICK UP WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01B；Description：GAS CAP Fits 2/70-9/71 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$17.39
+Part Number：168-01C；Description：GAS CAP Fits 9/71-9/77 FJ40/FJ55 WARNING: Cancer and Reproductive Harm — www.p65warnings.ca.gov；Price：$23.78",支持,,
+p018,知识库中只有一款 Dobinsons 后减震器一对的报价：$419.98，适用于 1975-1980 年款 Toyota Land Cruiser FJ40 4WD，料号 GS59-651。,C1,"[C1]
+Congratulations! Your order qualifies for free shipping! Spend $250 more for free shipping
+Your Cart is empty
+Continue Browsing
+Pairs Well With
+plus icon
+Subtotal $0.00
+Shipping, taxes and discount codes will be applied at Checkout.
+Checkout
+Edit Cart
+Dobinsons
+Shocks Rear Pair
+1975-1980 Toyota Land Cruiser FJ40 4WD
+$419.98
+Estimated Delivery in 3-4 weeks
+GS59-651
+GS59-651
+Dobinsons
+Shocks Rear Pair
+1975-1980 Toyota Land Cruiser FJ40 4WD
+$419.98",支持,,
+p018,该报价的报价口径原文未说明，安装口径原文未说明，生效日期原文未说明。,C1,"[C1]
+Congratulations! Your order qualifies for free shipping! Spend $250 more for free shipping
+Your Cart is empty
+Continue Browsing
+Pairs Well With
+plus icon
+Subtotal $0.00
+Shipping, taxes and discount codes will be applied at Checkout.
+Checkout
+Edit Cart
+Dobinsons
+Shocks Rear Pair
+1975-1980 Toyota Land Cruiser FJ40 4WD
+$419.98
+Estimated Delivery in 3-4 weeks
+GS59-651
+GS59-651
+Dobinsons
+Shocks Rear Pair
+1975-1980 Toyota Land Cruiser FJ40 4WD
+$419.98",不支持,,
+p019,BRK-1234A 安装时，卡钳固定螺栓扭矩为 85 N·m。,C3,"[C3]
+警告：不得只用千斤顶支撑车辆，必须放好支架后才能进入车底或拆轮。
+1. 松开前轮螺母，用千斤顶顶起车辆并放置支架。
+2. 拆下前轮，拆下卡钳固定螺栓，用卡钳挂钩把卡钳挂在悬挂上，不要让刹车软管承重。
+警告：不要把润滑脂涂到刹车片摩擦面或刹车盘上。
+3. 取出旧刹车片，用刹车清洁剂清洁卡钳支架，在滑动面涂少量铜基润滑脂。
+4. 装入新的 BRK-1234A 刹车片，接好磨损传感器线。
+5. 用 12mm 套筒或 G 型夹把卡钳活塞压回，装回卡钳，卡钳固定螺栓扭矩为 85 N·m。
+6. 装回前轮，轮螺母扭矩为 130 N·m，放下车辆。
+7. 踩几次刹车踏板直到踏板变硬，检查刹车油液位。",支持,,
+p019,补充：该扭矩出自 BRK-1234A 前刹车片安装指南（Land Rover Defender 90，2012-2016款）；同步骤中轮螺母扭矩为 130 N·m。,C3,"[C3]
+警告：不得只用千斤顶支撑车辆，必须放好支架后才能进入车底或拆轮。
+1. 松开前轮螺母，用千斤顶顶起车辆并放置支架。
+2. 拆下前轮，拆下卡钳固定螺栓，用卡钳挂钩把卡钳挂在悬挂上，不要让刹车软管承重。
+警告：不要把润滑脂涂到刹车片摩擦面或刹车盘上。
+3. 取出旧刹车片，用刹车清洁剂清洁卡钳支架，在滑动面涂少量铜基润滑脂。
+4. 装入新的 BRK-1234A 刹车片，接好磨损传感器线。
+5. 用 12mm 套筒或 G 型夹把卡钳活塞压回，装回卡钳，卡钳固定螺栓扭矩为 85 N·m。
+6. 装回前轮，轮螺母扭矩为 130 N·m，放下车辆。
+7. 踩几次刹车踏板直到踏板变硬，检查刹车油液位。",支持,,
+p021,1. 先核对零件：套件中需要更换的背板支架、刹车盘、带刹车片的卡钳、8 颗螺栓/锁紧垫圈和刹车软管；保留原车的轮毂、C 形卡簧、轴螺母、轴螺母垫圈、轮毂轴承、锁止轮毂或驱动盘。,C2,"[C2]
+1. Identify parts; from the kits you will need the replacement backing plate bracket, rotors, loaded caliper, 8 bolts / lock washers and brake hose. The old parts you will keep are the hub, c-clip, axle nuts, axle nut washer, wheel bearings, locking hub or drive plate.",支持,,
+p021,2. 卡钳分左右：卡钳是分侧的，装反会导致排空气极其困难。,C4,"[C4]
+7. At this point, you are going to install the caliper. The caliper is side specific, otherwise bleeding will be extremely difficult. The hose inlet should be at the bottom and the bleeder at the top. The calipers have 2 3/8 allen head bolt pins remove these, and slide caliper over rotor and align with the bracket ears. The bolt holes should line up. Reinstall caliper bolt pins. Your axle should look like the picture at the right.",支持,,
+p021,4. 固定方式：卡钳上有 2 个 3/8 内六角螺栓销，先拆下，将卡钳滑套到刹车盘上并对准支架耳部，螺栓孔应对齐，然后重新装回卡钳螺栓销。,C4,"[C4]
+7. At this point, you are going to install the caliper. The caliper is side specific, otherwise bleeding will be extremely difficult. The hose inlet should be at the bottom and the bleeder at the top. The calipers have 2 3/8 allen head bolt pins remove these, and slide caliper over rotor and align with the bracket ears. The bolt holes should line up. Reinstall caliper bolt pins. Your axle should look like the picture at the right.",支持,,
+p023,建议在安装约两周后检查一次所有螺栓的扭矩，之后每次越野/跑完越野路线后都要复查，以确保紧固。,C1,"[C1]
+We recommend you check the torque of all bolts after about two weeks, and after every off-road / trail run thereafter to assure tightness.
+Check out our website for the latest in Body Armor gear, tech bulletins, and our new vehicle photo gallery.",支持,,
+p024,补充：证据来自 JT Outfitters 前盘刹改装安装指南，但年款原文未说明，因此无法确认具体适用年款。,"C1, C2","[C1]
+1. The system should be plumbed at this point. Front disc brakes need a dual circuit system. This usually means two brake lines going into the master cylinder.
+
+[C2]
+3. Bleeding the next step after you have installed both sides. It is extremely important that you get all of the air out of the system.
+4. Reinstall tires, checking for any rubbing. Spin test.",不支持,,
+p025,先按异响类型区分处理：,C1,"[C1]
+先区分异响类型：
+- 尖锐的""吱吱""声，多出现在前 200 公里：新刹车片磨合期的正常现象，磨合完成后会消失。 - 持续的金属摩擦声：检查刹车片是否装反、磨损传感器线是否贴到刹车盘，必要时拆下重新安装。 - 踩刹车时""咔哒""一声：检查卡钳固定螺栓是否按 85 N·m 拧紧，卡钳滑动面是否涂了铜基润滑脂。
+如果磨合 200 公里后异响仍然存在，应送店检查刹车盘是否变形。",支持,,
+p025,尖锐的“吱吱”声：多出现在前 200 公里，属于新刹车片磨合期的正常现象，磨合完成后会消失。,C1,"[C1]
+先区分异响类型：
+- 尖锐的""吱吱""声，多出现在前 200 公里：新刹车片磨合期的正常现象，磨合完成后会消失。 - 持续的金属摩擦声：检查刹车片是否装反、磨损传感器线是否贴到刹车盘，必要时拆下重新安装。 - 踩刹车时""咔哒""一声：检查卡钳固定螺栓是否按 85 N·m 拧紧，卡钳滑动面是否涂了铜基润滑脂。
+如果磨合 200 公里后异响仍然存在，应送店检查刹车盘是否变形。",支持,,
+p025,持续的金属摩擦声：检查刹车片是否装反、磨损传感器线是否贴到刹车盘，必要时拆下重新安装。,C1,"[C1]
+先区分异响类型：
+- 尖锐的""吱吱""声，多出现在前 200 公里：新刹车片磨合期的正常现象，磨合完成后会消失。 - 持续的金属摩擦声：检查刹车片是否装反、磨损传感器线是否贴到刹车盘，必要时拆下重新安装。 - 踩刹车时""咔哒""一声：检查卡钳固定螺栓是否按 85 N·m 拧紧，卡钳滑动面是否涂了铜基润滑脂。
+如果磨合 200 公里后异响仍然存在，应送店检查刹车盘是否变形。",支持,,
+p025,踩刹车时“咔哒”一声：检查卡钳固定螺栓是否按 85 N·m 拧紧，卡钳滑动面是否涂了铜基润滑脂。,C1,"[C1]
+先区分异响类型：
+- 尖锐的""吱吱""声，多出现在前 200 公里：新刹车片磨合期的正常现象，磨合完成后会消失。 - 持续的金属摩擦声：检查刹车片是否装反、磨损传感器线是否贴到刹车盘，必要时拆下重新安装。 - 踩刹车时""咔哒""一声：检查卡钳固定螺栓是否按 85 N·m 拧紧，卡钳滑动面是否涂了铜基润滑脂。
+如果磨合 200 公里后异响仍然存在，应送店检查刹车盘是否变形。",支持,,
+p025,以上内容出自刹车片更换后常见问题排查 FAQ，年款原文未说明。,C1,"[C1]
+先区分异响类型：
+- 尖锐的""吱吱""声，多出现在前 200 公里：新刹车片磨合期的正常现象，磨合完成后会消失。 - 持续的金属摩擦声：检查刹车片是否装反、磨损传感器线是否贴到刹车盘，必要时拆下重新安装。 - 踩刹车时""咔哒""一声：检查卡钳固定螺栓是否按 85 N·m 拧紧，卡钳滑动面是否涂了铜基润滑脂。
+如果磨合 200 公里后异响仍然存在，应送店检查刹车盘是否变形。",不支持,,
+p025,证据中另有刹车踏板变软、磨损报警等相关条目，但与异响问题不直接相关。,"C2, C3","[C2]
+先确认更换后是否踩过几次踏板把活塞顶出。如果踏板仍然偏软，检查刹车油液位和刹车管路是否有空气，必要时排气。涉及刹车油路的故障应由有资质的技师处理。
+
+[C3]
+检查磨损传感器线是否接好。BRK-1234A 随套装附带磨损传感器线，接口松动会导致误报。",支持,,
+p027,结论： 资料建议安装转向减震器（steering damper）来解决 FJ60 的 death wobble；如果方向盘不抖但车身仍晃，则需做传动轴动平衡。,"C1, C3","[C1]
+death wobble) then something must be done to fix this issue.
+Solution: I install an Old Man Emu steering damper on all of my FJ60's whether they have a lift or not. It strengthens and tightens the steering and allows the factory mechanics to operate smoothly with limited vibration. This is very inexpensive costing you $112 max for the part. You can install it yourself but the factory stabilizer is extremely hard to get off without using an air tool.
+
+[C3]
+NOTE: If the truck still wobbles but the steering wheel is smooth then your drive shaft needs balancing. This is another common issue with trucks over 200k miles.
+4. STEERING",支持,,
+p027,可以自行安装，但不用气动工具很难拆下原厂稳定器。,C1,"[C1]
+death wobble) then something must be done to fix this issue.
+Solution: I install an Old Man Emu steering damper on all of my FJ60's whether they have a lift or not. It strengthens and tightens the steering and allows the factory mechanics to operate smoothly with limited vibration. This is very inexpensive costing you $112 max for the part. You can install it yourself but the factory stabilizer is extremely hard to get off without using an air tool.",支持,,
+p027,资料指出，death wobble 主要出现在升高过的车上：升高超过原厂高度会给转向系统带来应力，一旦出现抖动就必须处理。,C2,"[C2]
+This mostly applied to trucks that have been lifted. Lifting a truck past factory height can cause stress on the steering. If the truck wobbles (we call it the death wobble) then something must be done to fix this issue.",支持,,
+p027,资料还提到，转向减震器是任何前钢板弹簧车辆都推荐的升级件，因为钢板弹簧容易产生较大变形和不稳定。,"C4, C5","[C4]
+**It should be noted that a steering dampener is a recommended upgrade on any front leaf sprung vehicle, as leaf springs are prone to lots of deflection and instability *** To save money use Bilstein shocks. Make sure you use the below part numbers for the FJ60. Nothing else will fit! Bilstein Part Numbers: Front Shocks: BIL24-002479 Rear Shocks: BIL24-002561
+1990 FJ62 with a 2.5 OME suspension kit on 33"" 10.5 R15 BF Goodrich All Terrain Tires.
+
+[C5]
+the highway.
+*All part numbers are for 1981-1987 FJ60 Series
+**It should be noted that a steering dampener is a recommended upgrade on any front leaf sprung vehicle, as leaf springs are prone to lots of deflection and instability *** To save money use Bilstein shocks. Make sure you use the below part numbers for the FJ60. Nothing else will fit! Bilstein Part Numbers: Front Shocks: BIL24-002479 Rear Shocks: BIL24-002561",支持,,
+p029,这不算致命问题，但最终需要修复。,C3,"[C3]
+Check the front axle for sludge coming out of the knuckles. This sludge is caused by axle grease leaking past it's seals. It's not a deal beaker, but it would eventually need to be fixed. It can cost anywhere between $200 and $600 and requires a lot of labor. If your truck is a 1981 model check your factory recall for other steering part replacements.",支持,,
+p029,检查前桥时，留意转向节（knuckles）处是否有油脂或油液渗漏，这是前桥需要保养的信号。,C2,"[C2]
+• FJ62 automatic transmission. Owners describe the A440F as durable when maintained. Check the fluid and how it shifts.
+• 3F-E oil galley plug. Some owners report a plug in the cylinder head working loose and causing oil loss. Experienced owners in the same discussion say it is not common.
+• Front axle. Look for grease or oil leaking from the steering knuckles, a sign the front axle is due for service.",支持,,

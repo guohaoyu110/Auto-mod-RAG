@@ -1,0 +1,38 @@
+# 段 B（检索参数）运行文件。切块参数与 config/pipeline.yaml 相同，因此所有组使用 artifacts/index_builds/latest，不重建索引。
+# 由 config/experiments.yaml 中的段 B 组复制而来，只保留 default 与段 B 的组，避免重跑段 A 的切块组。
+# 运行：
+#   env -i HOME="$HOME" PATH="$PATH" PYTHONPATH=src .venv/bin/python scripts/run_eval.py --split dev --experiments artifacts/eval_reports/dev_sweep/experiments_B.yaml --report-root artifacts/eval_reports/dev_sweep
+#
+# min_relevance 候选值的依据见 selection.md 第三节（开发集 top_vector_score 的分位点，登记于段 B 运行之前）。
+experiments:
+  default:
+    chunking:
+      target_chars: 450
+      overlap_chars: 60
+      max_chars: 3600
+      table_rows_per_chunk: 8
+    retrieval:
+      top_k: 20
+      min_filtered: 3
+      m_evidence: 5
+      lexical_top_k: 20
+      rrf_k: 60
+      fusion_top_n: 30
+      min_relevance: 0.0
+
+  rrf_k_20:
+    retrieval:
+      rrf_k: 20
+  rrf_k_100:
+    retrieval:
+      rrf_k: 100
+
+  min_relevance_pos_p25:
+    retrieval:
+      min_relevance: 0.6531
+  min_relevance_neg_p50:
+    retrieval:
+      min_relevance: 0.6677
+  min_relevance_neg_max:
+    retrieval:
+      min_relevance: 0.7087

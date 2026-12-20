@@ -1,0 +1,776 @@
+{
+  "run_id": "20261219-164739-dev",
+  "split": "dev",
+  "complete": true,
+  "iterations": 1000,
+  "environment": {
+    "index_build_id": "20261220_004601",
+    "corpus_manifest_version": "2026-demo-04",
+    "config_hash": "fd799221f7328e3f8888a0086a06f37012b108a2ef3f5c26a2831b840a4405ba",
+    "chat_model": "deepseek-chat",
+    "embedding_model": "text-embedding-v3",
+    "min_relevance": 0.0,
+    "started_at": "2026-12-19T16:47:39+00:00",
+    "git_revision": "1fd198b+未提交的改动",
+    "python": "3.11.15"
+  },
+  "dataset": {
+    "path": "eval/questions.jsonl",
+    "total": 45,
+    "validated": true
+  },
+  "overall": [
+    {
+      "key": "hit@1",
+      "name": "Hit@1",
+      "n": 10,
+      "value": 0.6,
+      "ci_low": 0.3,
+      "ci_high": 0.9,
+      "small_sample": true
+    },
+    {
+      "key": "hit@3",
+      "name": "Hit@3",
+      "n": 10,
+      "value": 0.8,
+      "ci_low": 0.5,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    {
+      "key": "hit@5",
+      "name": "Hit@5",
+      "n": 10,
+      "value": 0.8,
+      "ci_low": 0.5,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    {
+      "key": "mrr",
+      "name": "MRR",
+      "n": 10,
+      "value": 0.7,
+      "ci_low": 0.45,
+      "ci_high": 0.95,
+      "small_sample": true
+    },
+    {
+      "key": "fact_coverage",
+      "name": "关键事实覆盖率",
+      "n": 10,
+      "value": 0.6,
+      "ci_low": 0.35,
+      "ci_high": 0.8,
+      "small_sample": true
+    },
+    {
+      "key": "refusal_rate",
+      "name": "拒答率（负例）",
+      "n": 6,
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    {
+      "key": "false_answer_rate",
+      "name": "误答率（负例）",
+      "n": 6,
+      "value": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "small_sample": true
+    },
+    {
+      "key": "positive_refusal_rate",
+      "name": "正例被拒答比例",
+      "n": 10,
+      "value": 0.2,
+      "ci_low": 0.0,
+      "ci_high": 0.5,
+      "small_sample": true
+    },
+    {
+      "key": "citation_valid",
+      "name": "引用有效率",
+      "n": 16,
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "small_sample": true
+    }
+  ],
+  "by_corpus_kind": {
+    "public": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 5,
+        "value": 0.4,
+        "ci_low": 0.0,
+        "ci_high": 0.8,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 5,
+        "value": 0.6,
+        "ci_low": 0.2,
+        "ci_high": 0.9,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 5,
+        "value": 0.4,
+        "ci_low": 0.1,
+        "ci_high": 0.8,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 6,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 5,
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 11,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "synthetic": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 5,
+        "value": 0.8,
+        "ci_low": 0.6,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 5,
+        "value": 0.2,
+        "ci_low": 0.0,
+        "ci_high": 0.6,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ]
+  },
+  "by_category": {
+    "installation": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 2,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.5,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 2,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.5,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 3,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "pricing": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 2,
+        "value": 0.75,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 3,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "sku_query": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 2,
+        "value": 0.75,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 3,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "troubleshooting": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 3,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "unclassified": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ],
+    "vehicle_compatibility": [
+      {
+        "key": "hit@1",
+        "name": "Hit@1",
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@3",
+        "name": "Hit@3",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "hit@5",
+        "name": "Hit@5",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "mrr",
+        "name": "MRR",
+        "n": 2,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.5,
+        "small_sample": true
+      },
+      {
+        "key": "fact_coverage",
+        "name": "关键事实覆盖率",
+        "n": 2,
+        "value": 0.75,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "refusal_rate",
+        "name": "拒答率（负例）",
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "false_answer_rate",
+        "name": "误答率（负例）",
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "small_sample": true
+      },
+      {
+        "key": "positive_refusal_rate",
+        "name": "正例被拒答比例",
+        "n": 2,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      {
+        "key": "citation_valid",
+        "name": "引用有效率",
+        "n": 3,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "small_sample": true
+      }
+    ]
+  },
+  "attribution": {
+    "检索未召回": 2
+  }
+}

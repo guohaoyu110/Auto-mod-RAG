@@ -1,0 +1,1938 @@
+{
+  "run_dir": "artifacts/eval_reports/20261220-035249-test-final",
+  "index_build_id": "20261220_105000",
+  "iterations": 1000,
+  "questions": 29,
+  "compared_metric_rows": 90,
+  "all_match": true,
+  "problems": [],
+  "truncation_affects_hit_rank_ids": [
+    "p004",
+    "p005",
+    "p011",
+    "p017",
+    "p018",
+    "p019"
+  ],
+  "subset_match": true,
+  "deterministic_checks_match": true,
+  "per_question": [
+    {
+      "id": "p003",
+      "kind": "positive",
+      "stored_hit_rank": 2,
+      "recomputed_hit_rank": 2,
+      "recomputed_hit_rank_from_truncated_text": 2,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p004",
+      "kind": "positive",
+      "stored_hit_rank": 2,
+      "recomputed_hit_rank": 2,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p005",
+      "kind": "positive",
+      "stored_hit_rank": 2,
+      "recomputed_hit_rank": 2,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p006",
+      "kind": "positive",
+      "stored_hit_rank": 5,
+      "recomputed_hit_rank": 5,
+      "recomputed_hit_rank_from_truncated_text": 5,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p007",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p009",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p010",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p011",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p013",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p016",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p017",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p018",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p019",
+      "kind": "positive",
+      "stored_hit_rank": 3,
+      "recomputed_hit_rank": 3,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p021",
+      "kind": "positive",
+      "stored_hit_rank": 4,
+      "recomputed_hit_rank": 4,
+      "recomputed_hit_rank_from_truncated_text": 4,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p023",
+      "kind": "positive",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p024",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p025",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p027",
+      "kind": "positive",
+      "stored_hit_rank": 1,
+      "recomputed_hit_rank": 1,
+      "recomputed_hit_rank_from_truncated_text": 1,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p029",
+      "kind": "positive",
+      "stored_hit_rank": 3,
+      "recomputed_hit_rank": 3,
+      "recomputed_hit_rank_from_truncated_text": 3,
+      "stored_refused": false,
+      "recomputed_refused": false,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "p030",
+      "kind": "positive",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n032",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n033",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n034",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n036",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n037",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n039",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n040",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n043",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    },
+    {
+      "id": "n045",
+      "kind": "negative",
+      "stored_hit_rank": null,
+      "recomputed_hit_rank": null,
+      "recomputed_hit_rank_from_truncated_text": null,
+      "stored_refused": true,
+      "recomputed_refused": true,
+      "stored_citations_valid": true,
+      "recomputed_citations_valid": true
+    }
+  ],
+  "comparisons": [
+    {
+      "section": "整体",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 20,
+        "value": 0.55,
+        "ci_low": 0.35,
+        "ci_high": 0.75
+      },
+      "reported": {
+        "n": 20,
+        "value": 0.55,
+        "ci_low": 0.35,
+        "ci_high": 0.75
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 20,
+        "value": 0.8,
+        "ci_low": 0.6,
+        "ci_high": 0.95
+      },
+      "reported": {
+        "n": 20,
+        "value": 0.8,
+        "ci_low": 0.6,
+        "ci_high": 0.95
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 20,
+        "value": 0.9,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 20,
+        "value": 0.9,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "mrr",
+      "recomputed": {
+        "n": 20,
+        "value": 0.6808,
+        "ci_low": 0.5092,
+        "ci_high": 0.8417
+      },
+      "reported": {
+        "n": 20,
+        "value": 0.6808,
+        "ci_low": 0.5092,
+        "ci_high": 0.8417
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 20,
+        "value": 0.7,
+        "ci_low": 0.5167,
+        "ci_high": 0.8583
+      },
+      "reported": {
+        "n": 20,
+        "value": 0.7,
+        "ci_low": 0.5167,
+        "ci_high": 0.8583
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 9,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 9,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 9,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 9,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 20,
+        "value": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.15
+      },
+      "reported": {
+        "n": 20,
+        "value": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.15
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 29,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 29,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "整体",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 15,
+        "value": 0.9333,
+        "ci_low": 0.8,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 15,
+        "value": 0.9333,
+        "ci_low": 0.8,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 13,
+        "value": 0.6154,
+        "ci_low": 0.3077,
+        "ci_high": 0.8462
+      },
+      "reported": {
+        "n": 13,
+        "value": 0.6154,
+        "ci_low": 0.3077,
+        "ci_high": 0.8462
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 13,
+        "value": 0.6923,
+        "ci_low": 0.4615,
+        "ci_high": 0.9231
+      },
+      "reported": {
+        "n": 13,
+        "value": 0.6923,
+        "ci_low": 0.4615,
+        "ci_high": 0.9231
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 13,
+        "value": 0.8462,
+        "ci_low": 0.6154,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 13,
+        "value": 0.8462,
+        "ci_low": 0.6154,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "mrr",
+      "recomputed": {
+        "n": 13,
+        "value": 0.6756,
+        "ci_low": 0.4256,
+        "ci_high": 0.8808
+      },
+      "reported": {
+        "n": 13,
+        "value": 0.6756,
+        "ci_low": 0.4256,
+        "ci_high": 0.8808
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 13,
+        "value": 0.6154,
+        "ci_low": 0.3462,
+        "ci_high": 0.8462
+      },
+      "reported": {
+        "n": 13,
+        "value": 0.6154,
+        "ci_low": 0.3462,
+        "ci_high": 0.8462
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 9,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 9,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 9,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 9,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 13,
+        "value": 0.0769,
+        "ci_low": 0.0,
+        "ci_high": 0.2308
+      },
+      "reported": {
+        "n": 13,
+        "value": 0.0769,
+        "ci_low": 0.0,
+        "ci_high": 0.2308
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 22,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 22,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 public",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 9,
+        "value": 0.8889,
+        "ci_low": 0.6667,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 9,
+        "value": 0.8889,
+        "ci_low": 0.6667,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 7,
+        "value": 0.4286,
+        "ci_low": 0.1429,
+        "ci_high": 0.8571
+      },
+      "reported": {
+        "n": 7,
+        "value": 0.4286,
+        "ci_low": 0.1429,
+        "ci_high": 0.8571
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "mrr",
+      "recomputed": {
+        "n": 7,
+        "value": 0.6905,
+        "ci_low": 0.4762,
+        "ci_high": 0.9048
+      },
+      "reported": {
+        "n": 7,
+        "value": 0.6905,
+        "ci_low": 0.4762,
+        "ci_high": 0.9048
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 7,
+        "value": 0.8571,
+        "ci_low": 0.6667,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 7,
+        "value": 0.8571,
+        "ci_low": 0.6667,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 7,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 7,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 7,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "语料类型 synthetic",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 4,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "mrr",
+      "recomputed": {
+        "n": 4,
+        "value": 0.3958,
+        "ci_low": 0.0833,
+        "ci_high": 0.8125
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.3958,
+        "ci_low": 0.0833,
+        "ci_high": 0.8125
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 4,
+        "value": 0.375,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.375,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 installation",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "mrr",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 4,
+        "value": 0.8333,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.8333,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 pricing",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "mrr",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 sku_query",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "mrr",
+      "recomputed": {
+        "n": 4,
+        "value": 0.5833,
+        "ci_low": 0.1667,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.5833,
+        "ci_low": 0.1667,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 4,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.25,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 5,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 troubleshooting",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "mrr",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 1,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 unclassified",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "reported": {
+        "n": 0,
+        "value": null,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "hit@1",
+      "recomputed": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "hit@3",
+      "recomputed": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "hit@5",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "mrr",
+      "recomputed": {
+        "n": 4,
+        "value": 0.425,
+        "ci_low": 0.275,
+        "ci_high": 0.5
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.425,
+        "ci_low": 0.275,
+        "ci_high": 0.5
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "fact_coverage",
+      "recomputed": {
+        "n": 4,
+        "value": 0.7917,
+        "ci_low": 0.5833,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.7917,
+        "ci_low": 0.5833,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "refusal_rate",
+      "recomputed": {
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 2,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "false_answer_rate",
+      "recomputed": {
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 2,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "positive_refusal_rate",
+      "recomputed": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "citation_valid",
+      "recomputed": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 6,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    },
+    {
+      "section": "类别 vehicle_compatibility",
+      "key": "price_consistency",
+      "recomputed": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "reported": {
+        "n": 4,
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "match": true
+    }
+  ],
+  "faithfulness_aggregation": {
+    "metric": {
+      "name": "忠实度（逐题平均）",
+      "n": 19,
+      "value": 0.7975,
+      "ci_low": 0.7114,
+      "ci_high": 0.8812,
+      "small_sample": true
+    },
+    "judged_questions": 19,
+    "excluded": {
+      "拒答型答案，不计入忠实度": 10,
+      "无答案（系统错误），不计入忠实度": 0,
+      "没有可判定的陈述，不计入忠实度": 0
+    },
+    "statements": {
+      "total": 91,
+      "supported": 72,
+      "unsupported": 19,
+      "no_citation": 12,
+      "citation_missing": 0,
+      "llm_judged": 79
+    },
+    "by_category": {
+      "installation": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.6786,
+        "ci_low": 0.5,
+        "ci_high": 0.875,
+        "small_sample": true
+      },
+      "pricing": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.8125,
+        "ci_low": 0.625,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      "sku_query": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.9167,
+        "ci_low": 0.75,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      "troubleshooting": {
+        "name": "忠实度（逐题平均）",
+        "n": 3,
+        "value": 0.8571,
+        "ci_low": 0.7143,
+        "ci_high": 1.0,
+        "small_sample": true
+      },
+      "vehicle_compatibility": {
+        "name": "忠实度（逐题平均）",
+        "n": 4,
+        "value": 0.7375,
+        "ci_low": 0.6,
+        "ci_high": 0.9,
+        "small_sample": true
+      }
+    }
+  }
+}

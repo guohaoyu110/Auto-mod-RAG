@@ -36,7 +36,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -128,8 +128,19 @@ _STEP_RE = re.compile(
     re.IGNORECASE,
 )
 
-# 警告行：行首为中文关键词，或大写的 WARNING、CAUTION（后面不能紧跟字母）。
-_WARNING_RE = re.compile(r"(?:注意|警告|危险|WARNING(?![A-Za-z])|CAUTION(?![A-Za-z]))")
+# 警告行（行首，判断前已做 normalize_text）。规则见设计文档“警告识别规则”：
+# - 英文 Important、Note、Warning、Caution、Danger：首字母大写并紧跟冒号；小写的 note: 不算。
+# - 英文全大写 IMPORTANT、NOTE、WARNING、CAUTION、DANGER：冒号可省略，如 "NOTE Put the ..."。
+# - 中文 注意、警告、危险：行首即可。提示、重要：必须紧跟冒号，否则是正文（"重要的是……"）。
+# - 行首允许 Markdown 强调符号 * 和 _，如 "**NOTE:**"。冒号可以是半角或全角（全角冒号归一化后保留）。
+_WARNING_RE = re.compile(
+    r"^[*_]*(?:"
+    r"(?:Important|Note|Warning|Caution|Danger)[*_]*\s*[:：]"
+    r"|(?:IMPORTANT|NOTE|WARNING|CAUTION|DANGER)(?![A-Za-z])"
+    r"|注意|警告|危险"
+    r"|(?:提示|重要)[*_]*\s*[:：]"
+    r")"
+)
 
 # 子项行：a. b. 或 (a)，紧接在步骤之后时并入该步骤。
 _SUBITEM_RE = re.compile(r"(?:[a-z][.)）](?=\s|$)|[（(][a-z][）)])")
@@ -547,4 +558,423 @@ def group_table_rows(units: Iterable[AtomicUnit], *, rows_per_chunk: int) -> lis
             flush()
         run.append(unit)
     flush()
+    return output
+
+
+# ---------------------------------------------------------------------------
+# 任务 4.1：知识块定义与正文切块
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class KnowledgeChunk:
+    """知识块：一个检索单元，带完整元数据。
+
+    一个知识块只能来自一个章节（section_index 相同），绝不跨越章节边界。
+    连续的编号步骤可以合并在同一个知识块中（设计第 4 步），但每个步骤都完整保留。
+    步骤和表格组本身不切分，超过 max_chars 时标记 oversize。
+    """
+
+    chunk_id: str = ""
+    doc_id: str = ""
+    source_name: str = ""
+    heading_path: tuple[str, ...] = ()
+    section_index: int = 0
+    kind: Literal["prose", "step", "warning_attached_step", "table_group"] = "prose"
+    text: str = ""
+    locations: tuple[str, ...] = ()
+    segment_ids: tuple[str, ...] = ()
+    segment_type: str = "prose"
+    knowledge_category: str = "未分类"
+    model_years: tuple[dict[str, int | None], ...] = ()
+    configurations: tuple[str, ...] = ()
+    sku_codes: tuple[str, ...] = ()
+    price_scope: Literal["tax_included", "tax_excluded", "unspecified"] = "unspecified"
+    install_scope: Literal["with_installation", "parts_only", "unspecified"] = "unspecified"
+    effective_date: str | None = None
+    unversioned: bool = False
+    oversize: bool = False
+
+
+def category_judging_text(chunk: KnowledgeChunk) -> str:
+    """知识类别判定的输入文本：heading_path 的各级标题加知识块文字，用换行分隔。
+
+    XLSX 的 heading_path 是工作表名，不参与判定。因此对于 XLSX 来说只返回 chunk.text。
+    其他来源（如 DOCX、PDF）的 heading_path 包含章节路径，应参与判定。
+    """
+    # XLSX 工作表名不参与判定
+    if chunk.source_name.lower().endswith(".xlsx"):
+        return chunk.text
+
+    if not chunk.heading_path:
+        return chunk.text
+
+    path_text = "\n".join(chunk.heading_path)
+    return f"{path_text}\n{chunk.text}"
+
+
+_SENTENCE_END_CHARS = "。！？"
+
+
+def _overlap_window(target: int, overlap: int, maximum: int) -> int:
+    """重叠的回溯窗口上限：min(max(overlap, max−target), max(overlap, target), max−3)（设计文档“正文块重叠窗口上限”）。"""
+    return min(max(overlap, maximum - target), max(overlap, target), maximum - 3)
+
+
+def _is_sentence_end(text: str, position: int) -> bool:
+    """position 之前的字符是句末标点时，position 是句末切分点。"""
+    return 0 < position <= len(text) and text[position - 1] in _SENTENCE_END_CHARS
+
+
+def _is_sentence_start(text: str, position: int) -> bool:
+    """position 是句首：前一个字符是句末标点或换行，本字符不是空白。"""
+    return (
+        0 < position < len(text)
+        and (text[position - 1] in _SENTENCE_END_CHARS or text[position - 1] == "\n")
+        and not text[position].isspace()
+    )
+
+
+def _piece_spans(pieces: Sequence[SourcePiece], base: int) -> list[tuple[SourcePiece, int, int]]:
+    """每个片段在文字中的区间 [start, end)。片段的文字以换行连接，base 为第一个片段的起始位置。"""
+    spans: list[tuple[SourcePiece, int, int]] = []
+    position = base
+    for piece in pieces:
+        end = position + len(piece.text)
+        spans.append((piece, position, end))
+        position = end + 1
+    return spans
+
+
+def _pieces_in_range(spans: Sequence[tuple[SourcePiece, int, int]], start: int, end: int) -> list[SourcePiece]:
+    """与区间 [start, end) 有重叠的片段，按文档顺序排列。"""
+    return [piece for piece, piece_start, piece_end in spans if piece_start < end and piece_end > start]
+
+
+def _cut_end(text: str, start: int, target: int, maximum: int) -> int:
+    """长文字中从 start 开始的一块的结束位置（不含）。
+
+    优先取目标长度之内、且不少于目标长度一半的最后一个句末；没有时取目标长度之后、上限之内的第一个句末；
+    都没有时在上限处硬切。
+    """
+    limit = min(start + target, len(text))
+    for position in range(limit, start + target // 2, -1):
+        if _is_sentence_end(text, position):
+            return position
+    hard_end = min(start + maximum, len(text))
+    for position in range(limit + 1, hard_end + 1):
+        if _is_sentence_end(text, position):
+            return position
+    return hard_end
+
+
+def _next_start(text: str, start: int, end: int, overlap: int, window: int) -> int:
+    """下一块的起点：从 end − overlap 向前，在回溯窗口内找最近的句首；找不到时取 end − overlap。
+
+    返回的起点不是空白，重叠长度不少于 overlap，且大于 start。
+    """
+    latest = end - overlap
+    if latest <= start:
+        return start + 1
+    lowest = max(start + 1, end - window)
+    for position in range(latest, lowest - 1, -1):
+        if _is_sentence_start(text, position):
+            return position
+    position = latest
+    while position > start + 1 and text[position].isspace():
+        position -= 1
+    return position
+
+
+def _pack_prose(
+    text: str,
+    pieces: Sequence[SourcePiece],
+    *,
+    target: int,
+    overlap: int,
+    maximum: int,
+) -> list[tuple[str, list[SourcePiece]]]:
+    """切分一个超过上限的文字（设计文档第 6 步）：先按句末切分，仍超长则按字符切分。
+
+    每块的长度优先取目标长度之内的句末（见 _cut_end）。相邻块的重叠从句首开始，长度不少于 overlap（见 _next_start）。
+    text 必须等于 pieces 的文字以换行连接的结果。返回 (块文字, 块覆盖的片段) 的列表，块文字已去掉首尾空白。
+    """
+    if not text:
+        return []
+
+    window = _overlap_window(target, overlap, maximum)
+    spans = _piece_spans(pieces, 0)
+    results: list[tuple[str, list[SourcePiece]]] = []
+    start = 0
+    while True:
+        end = len(text) if len(text) - start <= target else _cut_end(text, start, target, maximum)
+        results.append((text[start:end].strip(), _pieces_in_range(spans, start, end)))
+        if end >= len(text):
+            return results
+        start = _next_start(text, start, end, overlap, window)
+
+
+def _pack_prose_units(
+    units: Sequence[AtomicUnit],
+    *,
+    target: int,
+    overlap: int,
+    maximum: int,
+) -> list[tuple[str, list[SourcePiece]]]:
+    """把同一章节内连续的段落单位打包成正文块（设计文档第 3 步与第 6 步）。
+
+    缓冲区加入下一个单位后仍不超过 target 时继续加入；否则冲洗缓冲区，新缓冲区以上一缓冲区末尾的重叠开头。
+    单个单位超过 maximum 时，先冲洗缓冲区，再由 _pack_prose 切分该单位。重叠只发生在缓冲区之间。
+    """
+    window = _overlap_window(target, overlap, maximum)
+    results: list[tuple[str, list[SourcePiece]]] = []
+    text = ""
+    spans: list[tuple[SourcePiece, int, int]] = []
+
+    def flush() -> None:
+        nonlocal text, spans
+        if spans:
+            results.append((text, [piece for piece, _, _ in spans]))
+        text, spans = "", []
+
+    for unit in units:
+        unit_text = unit.text
+        if len(unit_text) > maximum:
+            flush()
+            results.extend(_pack_prose(unit_text, unit.pieces, target=target, overlap=overlap, maximum=maximum))
+            continue
+        if spans and len(text) + 1 + len(unit_text) > target:
+            carry_start = 0 if len(text) <= overlap else _next_start(text, 0, len(text), overlap, window)
+            results.append((text, [piece for piece, _, _ in spans]))
+            carry_text = text[carry_start:]
+            carry_spans = [
+                (piece, max(piece_start - carry_start, 0), piece_end - carry_start)
+                for piece, piece_start, piece_end in spans
+                if piece_end > carry_start
+            ]
+            if len(carry_text) + 1 + len(unit_text) <= maximum:
+                text, spans = carry_text, carry_spans
+            else:
+                text, spans = "", []
+        if spans:
+            text += "\n"
+        spans.extend(_piece_spans(unit.pieces, len(text)))
+        text += unit_text
+    flush()
+    return results
+
+
+def _pack_steps(steps: Sequence[AtomicUnit], *, target: int) -> list[list[AtomicUnit]]:
+    """把同一章节内连续的编号步骤分组（设计文档第 4 步）。
+
+    缓冲区加入下一个步骤后，文字（步骤之间以换行连接）仍不超过 target 时继续加入；否则冲洗缓冲区，
+    该步骤开启新缓冲区。单个步骤超过 target 时单独成组。步骤不拆分，顺序不变，步骤之间没有重叠。
+    每一组都非空。steps 应属于同一章节，chunk_units 保证这一点。
+    """
+    groups: list[list[AtomicUnit]] = []
+    group: list[AtomicUnit] = []
+    length = 0
+    for step in steps:
+        size = len(step.text)
+        if group and length + 1 + size > target:
+            groups.append(group)
+            group, length = [], 0
+        length = length + 1 + size if group else size
+        group.append(step)
+    if group:
+        groups.append(group)
+    return groups
+
+
+def chunk_units(
+    units: Iterable[ChunkUnit],
+    *,
+    target_chars: int,
+    overlap_chars: int,
+    max_chars: int,
+) -> list[KnowledgeChunk]:
+    """把原子单位切为知识块（设计文档第 3 步正文切块与第 6 步硬上限，需求 4.2、4.5）。
+
+    参数：
+        units: split_atomic_units + group_table_rows 的输出，顺序与文档一致。
+        target_chars: 目标长度。正文字块超过此值时考虑切分；连续步骤合并后的文字也不超过此值（单个步骤除外）。
+        overlap_chars: 重叠长度，正文字块之间至少保留此长度的重叠。
+        max_chars: 硬上限，超过此值必须切分（正文按句末标点切，再按字符硬切）。
+
+    返回：
+        知识块列表。每个知识块：
+        - heading_path、section_index 与输入单位一致。kind 为 "prose"、"step" 或 "table_group"。
+        - prose 单元按 target_chars 和 max_chars 切分。prose 块之间有重叠，重叠长度不少于 overlap_chars。
+        - 同一章节内连续的编号步骤按 target_chars 合并为一块（设计第 4 步，见 _pack_steps），kind 为 "step"。
+          步骤本身不拆分，合并块中步骤顺序不变，步骤之间不重叠。
+        - 表格组不切分。步骤或表格组超过 max_chars 时在知识块中标记 oversize=True。
+        - chunk_id 为 f"{doc_id}#{seq:04d}"，按文档顺序编号。
+
+    异常：
+        ValueError: target_chars 或 overlap_chars 为负数，或 target_chars > max_chars。
+    """
+    if target_chars < 0:
+        raise ValueError(f"target_chars 必须为非负整数，实际为 {target_chars}")
+    if overlap_chars < 0:
+        raise ValueError(f"overlap_chars 必须为非负整数，实际为 {overlap_chars}")
+    if overlap_chars >= target_chars:
+        raise ValueError(f"overlap_chars ({overlap_chars}) 必须小于 target_chars ({target_chars})，即 overlap_chars < target_chars")
+    if target_chars > max_chars:
+        raise ValueError(f"target_chars ({target_chars}) 不能大于 max_chars ({max_chars})，即 target_chars <= max_chars")
+
+    # 验证输入：table_row 单元应该已被 group_table_rows 处理为 table_group
+    units_list = list(units)
+    for unit in units_list:
+        if unit.kind == "table_row":
+            raise ValueError(f"table_row 单元应在 chunk_units 之前由 group_table_rows 处理")
+
+    output: list[KnowledgeChunk] = []
+    chunk_seq: dict[str, int] = {}
+    run: list[AtomicUnit] = []
+    steps: list[AtomicUnit] = []
+
+    def next_chunk_id(doc_id: str) -> str:
+        seq = chunk_seq.get(doc_id, 0)
+        chunk_seq[doc_id] = seq + 1
+        return f"{doc_id}#{seq:04d}"
+
+    def flush_run() -> None:
+        """把同一章节内连续的段落单位切为正文块。"""
+        if not run:
+            return
+        first = run[0]
+        for text, pieces in _pack_prose_units(run, target=target_chars, overlap=overlap_chars, maximum=max_chars):
+            output.append(
+                KnowledgeChunk(
+                    chunk_id=next_chunk_id(first.doc_id),
+                    doc_id=first.doc_id,
+                    source_name=first.source_name,
+                    heading_path=first.heading_path,
+                    section_index=first.section_index,
+                    kind="prose",
+                    text=text,
+                    locations=tuple(dict.fromkeys(p.location for p in pieces)),
+                    segment_ids=tuple(dict.fromkeys(p.segment_id for p in pieces)),
+                    segment_type="prose",
+                    oversize=False,
+                )
+            )
+        run.clear()
+
+    def flush_steps() -> None:
+        """把同一章节内连续的编号步骤合并为知识块（设计文档第 4 步）。步骤不拆分，顺序不变。"""
+        for group in _pack_steps(steps, target=target_chars):
+            first = group[0]
+            text = "\n".join(unit.text for unit in group)
+            output.append(
+                KnowledgeChunk(
+                    chunk_id=next_chunk_id(first.doc_id),
+                    doc_id=first.doc_id,
+                    source_name=first.source_name,
+                    heading_path=first.heading_path,
+                    section_index=first.section_index,
+                    kind="step",
+                    text=text,
+                    locations=tuple(dict.fromkeys(loc for unit in group for loc in unit.locations)),
+                    segment_ids=tuple(dict.fromkeys(sid for unit in group for sid in unit.segment_ids)),
+                    segment_type="step",
+                    oversize=len(text) > max_chars,
+                )
+            )
+        steps.clear()
+
+    for unit in units_list:
+        if unit.kind == "prose":
+            flush_steps()
+            if run and (run[-1].doc_id, run[-1].section_index) != (unit.doc_id, unit.section_index):
+                flush_run()
+            run.append(unit)
+            continue
+
+        if unit.kind in ("step", "warning_attached_step"):
+            # 警告附着的步骤在知识块中仍是步骤（kind 为 "step"），警告作为步骤文字的一部分。
+            flush_run()
+            if steps and (steps[-1].doc_id, steps[-1].section_index) != (unit.doc_id, unit.section_index):
+                flush_steps()
+            steps.append(unit)
+            continue
+
+        flush_run()
+        flush_steps()
+        output.append(
+            KnowledgeChunk(
+                chunk_id=next_chunk_id(unit.doc_id),
+                doc_id=unit.doc_id,
+                source_name=unit.source_name,
+                heading_path=unit.heading_path,
+                section_index=unit.section_index,
+                kind="table_group",
+                text=unit.text,
+                locations=unit.locations,
+                segment_ids=unit.segment_ids,
+                segment_type="table_row",
+                oversize=len(unit.text) > max_chars,
+            )
+        )
+
+    flush_run()
+    flush_steps()
+    return output
+
+
+def annotate_categories(
+    chunks: Iterable[KnowledgeChunk],
+    rules: CategoryRules,
+    sku_recognizer: KnownSkuRecognizer | None = None,
+) -> list[KnowledgeChunk]:
+    """为知识块添加知识类别（需求 3.1）。
+
+    判定输入由 category_judging_text 给出：heading_path + '\n' + chunk.text。
+    XLSX 的 heading_path 是工作表名，不参与判定。
+
+    参数：
+        chunks: chunk_units 的输出。
+        rules: 知识类别规则，即 category_rules.yaml 读取的结果。
+        sku_recognizer: SKU 识别器，可选。用于从知识块文字中提取 SKU 原始写法和标准化编码。
+
+    返回：
+        带有 knowledge_category、sku_codes 等元数据的知识块列表。
+    """
+    from autmod.category import classify_category
+    from autmod.ingest.sku_prefix import KnownSkuRecognizer
+
+    output: list[KnowledgeChunk] = []
+    for chunk in chunks:
+        judging_text = category_judging_text(chunk)
+        category = classify_category(judging_text, rules)
+
+        # 提取 SKU（如果提供识别器）
+        sku_codes: list[str] = []
+        if sku_recognizer is not None:
+            # 简化实现：直接使用知识块文字
+            sku_codes = list(sku_recognizer.find_sku_codes(chunk.text))
+
+        # 创建新知识块
+        output.append(
+            KnowledgeChunk(
+                chunk_id=chunk.chunk_id,
+                doc_id=chunk.doc_id,
+                source_name=chunk.source_name,
+                heading_path=chunk.heading_path,
+                section_index=chunk.section_index,
+                kind=chunk.kind,  # type: ignore[arg-type]
+                text=chunk.text,
+                locations=chunk.locations,
+                segment_ids=chunk.segment_ids,
+                segment_type=chunk.segment_type,
+                knowledge_category=category,
+                model_years=chunk.model_years,
+                configurations=chunk.configurations,
+                sku_codes=tuple(sku_codes),
+                price_scope=chunk.price_scope,
+                install_scope=chunk.install_scope,
+                effective_date=chunk.effective_date,
+                unversioned=chunk.unversioned,
+                oversize=chunk.oversize,
+            )
+        )
     return output

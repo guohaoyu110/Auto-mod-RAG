@@ -264,6 +264,14 @@ def test_project_prefix_file_drives_recognizer_and_excludes_model_codes() -> Non
     assert recognizer.find("原厂 15115-56030") == [("15115-56030", "1511556030")]
 
 
+def test_locate_returns_span_in_original_text(recognizer: KnownSkuRecognizer) -> None:
+    """locate 给出的起点和终点是原文下标（全角、空白合并前的位置），text[start:end] 即原始写法。"""
+    text = "垫片 brk 1234a，080-06A"
+    spans = recognizer.locate(text)
+    assert [(text[s:e], m.normalized) for s, e, m in spans] == [("brk 1234a", "BRK1234A"), ("080-06A", "08006A")]
+    assert spans == [(3, 12, SkuMatch("brk 1234a", "BRK1234A", "C")), (13, 20, SkuMatch("080-06A", "08006A", "B"))]
+
+
 # ---- 标准化编码的结构正则（供检查点做 fullmatch） ----
 
 

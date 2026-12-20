@@ -1,0 +1,20 @@
+# 只作用于 deploy/Dockerfile 的构建上下文（BuildKit 按 Dockerfile 名称读取）。
+# 目的：不把 .env 和密钥送进构建上下文，也不把 .venv、artifacts 等大目录送进 Docker 守护进程。
+# 镜像需要的 src/、config/、corpus/manifest.yaml、corpus/raw/ 不在这里忽略。
+
+.git
+.venv
+.env
+.env.*
+artifacts
+.kiro
+.vscode
+.pytest_cache
+.DS_Store
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+corpus/source_html
+eval
+tests
+docs

@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import get_args
 
 from autmod.ingest.parse_docx import parse_docx
-from autmod.ingest.parse_pdf import parse_pdf
+from autmod.ingest.parse_pdf import HeadingDetection, parse_pdf
 from autmod.ingest.parse_pptx import parse_pptx
 from autmod.ingest.parse_text import (
     SourceReadError,
@@ -63,6 +63,7 @@ class ParsedDocument:
     """一份源文档的解析结果。
 
     no_text_pages 只对 PDF 有值，列出没有可提取文字的页码（从 1 开始）。其他格式为空元组。
+    heading_detection 只对 PDF 有值，记录标题识别的结果（任务 4.1），包括回退为不识别的情况。
     """
 
     doc_id: str
@@ -70,6 +71,7 @@ class ParsedDocument:
     content_hash: str
     segments: tuple[Segment, ...]
     no_text_pages: tuple[int, ...] = ()
+    heading_detection: HeadingDetection | None = None
 
 
 def parse_source(path: str | Path, *, doc_id: str | None = None) -> ParsedDocument:
@@ -97,7 +99,7 @@ def parse_source(path: str | Path, *, doc_id: str | None = None) -> ParsedDocume
     resolved_doc_id = doc_id or content_hash[:DEFAULT_DOC_ID_LENGTH]
     source_name = file_path.name
 
-    raw_segments, no_text_pages = _dispatch(file_path, suffix, resolved_doc_id, source_name)
+    raw_segments, no_text_pages, heading_detection = _dispatch(file_path, suffix, resolved_doc_id, source_name)
     segments = tuple(
         complete_segment_metadata(
             segment,
@@ -113,6 +115,7 @@ def parse_source(path: str | Path, *, doc_id: str | None = None) -> ParsedDocume
         content_hash=content_hash,
         segments=segments,
         no_text_pages=no_text_pages,
+        heading_detection=heading_detection,
     )
 
 
@@ -149,19 +152,19 @@ def complete_segment_metadata(
 
 def _dispatch(
     file_path: Path, suffix: str, doc_id: str, source_name: str
-) -> tuple[list[Segment], tuple[int, ...]]:
+) -> tuple[list[Segment], tuple[int, ...], HeadingDetection | None]:
     if suffix == ".pdf":
         result = parse_pdf(file_path, doc_id=doc_id, source_name=source_name)
-        return list(result.segments), result.no_text_pages
+        return list(result.segments), result.no_text_pages, result.heading_detection
     if suffix == ".docx":
-        return parse_docx(file_path, doc_id), ()
+        return parse_docx(file_path, doc_id), (), None
     if suffix == ".pptx":
-        return parse_pptx(file_path, doc_id), ()
+        return parse_pptx(file_path, doc_id), (), None
     if suffix == ".xlsx":
         xlsx_result = parse_xlsx(file_path, doc_id=doc_id, source_name=source_name)
-        return list(xlsx_result.segments), ()
+        return list(xlsx_result.segments), (), None
     text_result = _TEXT_PARSERS[suffix](file_path, doc_id=doc_id)
-    return list(text_result.segments), ()
+    return list(text_result.segments), (), None
 
 
 def _read_bytes(file_path: Path) -> bytes:

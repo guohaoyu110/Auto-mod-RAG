@@ -38,6 +38,13 @@ aliases:
   - canonical: 丰田 FJ25
     names:
       - FJ25
+  # FJ42 来源：https://en.wikipedia.org/wiki/Toyota_Land_Cruiser_(J40)（页面称 FJ42 为仅在中东销售的 4x2 车型，
+  #       并把 J40/41/42 列为短轴距车型）；语料 fj_039（标题 "Series FJ40, FJ42, FJ45, FJ60, FJ62"）；
+  #       https://godunes4x4.eu/Pieces-TOYOTA-LAND-CRUISER-BJ42-BJ45-BJ46-FJ42-1980-a-1984（FJ42 1980-1984 配件页）。
+  #       未采用 https://www.bulletmotorsports.com/vehicles/55/1981-toyota-land-cruise-fj42：标题写 FJ42，但 VIN 以 FJ43 开头，不作为依据。
+  - canonical: 丰田 FJ42
+    names:
+      - FJ42
   # 来源：https://expeditionmeister.com/info-index/toyota/toyota-land-cruiser-40-series/
   #       （FJ43 轴距 2,430 mm，中轴距车型）；https://www.jdmbuysell.com/learn/toyota/land-cruiser/j40/
   # 语料 fj_039（"'79 FJ43 Land Cruiser"）
@@ -109,9 +116,21 @@ aliases:
       - J80
       - FZJ80
   # 来源：https://en.wikipedia.org/wiki/Toyota_FJ_Cruiser；语料 fj_001（"TOYOTA FJ CRUISER"）
+  # Toyota FJ 依据：语料 fj_002 原文 "Installation instructions for 2007-2012 Toyota FJ"，同一份文件的 PN FJ-19336
+  #       与 corpus/manifest.yaml 中的车型 "FJ Cruiser" 一致。
+  #       单独出现时含义不唯一（2026 年款 Land Cruiser FJ 也以 FJ 命名，语料 fj_026、fj_029），按 FJ Cruiser 处理。
+  #       已知限制：空格和连字符紧邻不影响命中，所以 "Toyota FJ 40"、"Toyota FJ-40" 会被判为 FJ Cruiser 而非 FJ40，需人工复核。
+  #       与已有写法 "FJ Cruiser" 的匹配键不同（toyotafj 与 fjcruiser），不冲突。
   - canonical: 丰田 FJ Cruiser
     names:
       - FJ Cruiser
+      - Toyota FJ
+  # 2026 年款 Land Cruiser FJ：语料 fj_026（"Land Cruiser FJ" 出现 8 次，"2026 TOYOTA LAND CRUISER FJ"）、
+  #       fj_029（出现 10 次）。它与老款 FJ Cruiser（2007-2014）、FJ40 是不同车型，单列为独立标准名，
+  #       不并入 FJ Cruiser。只收语料里出现的写法；其他称呼没有语料依据，不收。
+  - canonical: 丰田 Land Cruiser FJ（2026款）
+    names:
+      - Land Cruiser FJ
   # 100 系来源：https://www.jdmbuysell.com/learn/toyota/land-cruiser/j100/（1998 年起接替 80 系）；
   #       https://www.classic.com/m/toyota/land-cruiser/100-series；语料 fj_069、fj_055（"Land Cruiser 100"）。
   #       100 系没有 FJ 代码，标准名直接用系列名。

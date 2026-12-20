@@ -1,0 +1,2751 @@
+{
+  "checkpoint": "7.8 检索检查点",
+  "run_at": "2026-12-20T10:52:57",
+  "index_build_id": "20261220_105000",
+  "index_chunks": 891,
+  "pipeline_config_hash": "fd799221f7328e3f8888a0086a06f37012b108a2ef3f5c26a2831b840a4405ba",
+  "embedding_model": "text-embedding-v3",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "passed_ids": [
+      "CP01",
+      "CP02",
+      "CP03",
+      "CP04",
+      "CP05",
+      "CP06",
+      "CP07",
+      "CP08",
+      "CP09",
+      "CP10"
+    ],
+    "failed_ids": [],
+    "checks_total": 77,
+    "checks_passed": 77,
+    "checks_failed": 0,
+    "embed_calls": 7
+  },
+  "questions": [
+    {
+      "id": "CP01",
+      "question": "卫士90能不能装刹车片？",
+      "covers": "车型口语写法（卫士90）；没有指明年款，应追问",
+      "expected_intent": "needs_clarification",
+      "understanding": {
+        "search_question": "Land Rover Defender 90能不能装刹车片？",
+        "intent": "needs_clarification",
+        "vehicles": [
+          "Land Rover Defender 90"
+        ],
+        "skus": [],
+        "years": [],
+        "configs": [],
+        "category": "车型适配",
+        "clarification": {
+          "missing": [
+            "年款",
+            "配置"
+          ],
+          "year_options": [
+            "2012-2016款",
+            "2017款起"
+          ],
+          "config_options": [
+            "2.2T",
+            "2.4T"
+          ]
+        },
+        "notes": []
+      },
+      "embed_called": false,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 needs_clarification，期望 needs_clarification",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型识别（别名替换）",
+          "passed": true,
+          "detail": "实际 ['Land Rover Defender 90']，期望 [Land Rover Defender 90]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "问答流程在检索前返回",
+          "passed": true,
+          "detail": "短路状态 needs_clarification",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "追问缺少年款",
+          "passed": true,
+          "detail": "缺失项 ['年款', '配置']",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "追问列出的年款选项",
+          "passed": true,
+          "detail": "实际 ['2012-2016款', '2017款起']，期望 ['2012-2016款', '2017款起']",
+          "failing_chunk_ids": []
+        }
+      ]
+    },
+    {
+      "id": "CP02",
+      "question": "2015 款 D90 能不能装 BRK-1234A？",
+      "covers": "指明年款 2015；SKU 精确命中；年款过滤",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "2015 款 Land Rover Defender 90 能不能装 BRK-1234A？",
+        "intent": "answer",
+        "vehicles": [
+          "Land Rover Defender 90"
+        ],
+        "skus": [
+          {
+            "raw": "BRK-1234A",
+            "normalized": "BRK1234A",
+            "candidates": [
+              "BRK1234A"
+            ]
+          }
+        ],
+        "years": [
+          2015
+        ],
+        "configs": [],
+        "category": "车型适配",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型识别（别名替换）",
+          "passed": true,
+          "detail": "实际 ['Land Rover Defender 90']，期望 [Land Rover Defender 90]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "年款识别",
+          "passed": true,
+          "detail": "实际 [2015]，期望 [2015]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 标准化与目录命中",
+          "passed": true,
+          "detail": "实际 [('BRK-1234A', 'BRK1234A')]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 纳入的候选（7.4）",
+          "passed": true,
+          "detail": "纳入 4 个，应纳入 4 个；多出 0，缺少 0",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 候选在前 10 名中（7.4）",
+          "passed": true,
+          "detail": "候选 4 个（不超过半数名额），前 10 名缺少 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "年款过滤（7.11）",
+          "passed": true,
+          "detail": "问题年款 [2015]；候选池与证据集中不适用的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型过滤（7.2）",
+          "passed": true,
+          "detail": "车型 ['Land Rover Defender 90']；不相关车型的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "适配路与 SKU 路各至少一个（7.5）",
+          "passed": true,
+          "detail": "向量路入选：True；SKU 路入选：True",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [
+        "86107f608529cf6b#0000",
+        "6da4e53947f87fae#0000",
+        "e12b6afeb3836082#0002",
+        "af9437e845d8f496#0002"
+      ],
+      "candidate_sources": {
+        "vector_label": "适配路",
+        "vector_path_size": 20,
+        "lexical_path_size": 20,
+        "sku_path_size": 4,
+        "eligible_pool": 146
+      },
+      "trace": {
+        "filters": [
+          "车型:['Land Rover Defender 90']",
+          "年款:[2015]"
+        ],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "86107f608529cf6b#0000",
+          "source_name": "demo_088_csv_shop_price_list.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": 2,
+          "vector_score": 0.7257,
+          "bm25_score": 27.2245,
+          "fused_score": 0.032258,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 2012,
+              "end": null
+            }
+          ],
+          "configurations": [
+            "2.2T"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": 1,
+          "vector_score": 0.7686,
+          "bm25_score": 29.5758,
+          "fused_score": 0.032787,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e12b6afeb3836082#0002",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": 5,
+          "vector_score": 0.5471,
+          "bm25_score": 18.2759,
+          "fused_score": 0.030769,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "af9437e845d8f496#0002",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": 7,
+          "vector_score": 0.6092,
+          "bm25_score": 7.5953,
+          "fused_score": 0.03055,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e12b6afeb3836082#0000",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 2"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": 3,
+          "vector_score": 0.7103,
+          "bm25_score": 24.1959,
+          "fused_score": 0.031746,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            }
+          ],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "3d6cc4f03f2691cd#0000",
+          "source_name": "fj_070_xlsx_sor_front_axle_other_parts.xlsx",
+          "locations": [
+            "零件价格!r2",
+            "零件价格!r3",
+            "零件价格!r4",
+            "零件价格!r5",
+            "零件价格!r6",
+            "零件价格!r7",
+            "零件价格!r8",
+            "零件价格!r9"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 6,
+          "lexical_rank": 14,
+          "vector_score": 0.5381,
+          "bm25_score": 3.1223,
+          "fused_score": 0.028665,
+          "model_years": [],
+          "configurations": [
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "e12b6afeb3836082#0003",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.3927,
+          "bm25_score": 18.8158,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "e12b6afeb3836082#0001",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 4",
+            "para 5"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 6,
+          "vector_score": 0.4401,
+          "bm25_score": 17.3402,
+          "fused_score": 0.015152,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "aa0c58fe7600d3f9#0000",
+          "source_name": "fj_002_pdf_bodyarmor_winch_plate_install.pdf",
+          "locations": [
+            "p1"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 7,
+          "lexical_rank": null,
+          "vector_score": 0.5287,
+          "bm25_score": 0.0,
+          "fused_score": 0.014925,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "ded5c7055943896d#0001",
+          "source_name": "fj_079_csv_mock_parts_5.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 8,
+          "lexical_rank": null,
+          "vector_score": 0.526,
+          "bm25_score": 0.0,
+          "fused_score": 0.014706,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    },
+    {
+      "id": "CP03",
+      "question": "2020款 D90 能不能装 BRK-1234A？",
+      "covers": "指明年款 2020；SKU 精确命中；年款过滤",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "2020款 Land Rover Defender 90 能不能装 BRK-1234A？",
+        "intent": "answer",
+        "vehicles": [
+          "Land Rover Defender 90"
+        ],
+        "skus": [
+          {
+            "raw": "BRK-1234A",
+            "normalized": "BRK1234A",
+            "candidates": [
+              "BRK1234A"
+            ]
+          }
+        ],
+        "years": [
+          2020
+        ],
+        "configs": [],
+        "category": "车型适配",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型识别（别名替换）",
+          "passed": true,
+          "detail": "实际 ['Land Rover Defender 90']，期望 [Land Rover Defender 90]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "年款识别",
+          "passed": true,
+          "detail": "实际 [2020]，期望 [2020]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 标准化与目录命中",
+          "passed": true,
+          "detail": "实际 [('BRK-1234A', 'BRK1234A')]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 纳入的候选（7.4）",
+          "passed": true,
+          "detail": "纳入 4 个，应纳入 4 个；多出 0，缺少 0",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 候选在前 10 名中（7.4）",
+          "passed": true,
+          "detail": "候选 4 个（不超过半数名额），前 10 名缺少 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "年款过滤（7.11）",
+          "passed": true,
+          "detail": "问题年款 [2020]；候选池与证据集中不适用的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型过滤（7.2）",
+          "passed": true,
+          "detail": "车型 ['Land Rover Defender 90']；不相关车型的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "适配路与 SKU 路各至少一个（7.5）",
+          "passed": true,
+          "detail": "向量路入选：True；SKU 路入选：True",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [
+        "86107f608529cf6b#0000",
+        "6da4e53947f87fae#0000",
+        "e12b6afeb3836082#0002",
+        "af9437e845d8f496#0002"
+      ],
+      "candidate_sources": {
+        "vector_label": "适配路",
+        "vector_path_size": 20,
+        "lexical_path_size": 20,
+        "sku_path_size": 4,
+        "eligible_pool": 146
+      },
+      "trace": {
+        "filters": [
+          "车型:['Land Rover Defender 90']",
+          "年款:[2020]"
+        ],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "86107f608529cf6b#0000",
+          "source_name": "demo_088_csv_shop_price_list.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": 2,
+          "vector_score": 0.7148,
+          "bm25_score": 27.2245,
+          "fused_score": 0.032258,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 2012,
+              "end": null
+            }
+          ],
+          "configurations": [
+            "2.2T"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": 1,
+          "vector_score": 0.7535,
+          "bm25_score": 29.5758,
+          "fused_score": 0.032787,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e12b6afeb3836082#0002",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": 5,
+          "vector_score": 0.5347,
+          "bm25_score": 18.2759,
+          "fused_score": 0.030769,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "af9437e845d8f496#0002",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": 7,
+          "vector_score": 0.5965,
+          "bm25_score": 7.5953,
+          "fused_score": 0.03055,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e12b6afeb3836082#0000",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 2"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": 3,
+          "vector_score": 0.7013,
+          "bm25_score": 24.1959,
+          "fused_score": 0.031746,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            }
+          ],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "3d6cc4f03f2691cd#0000",
+          "source_name": "fj_070_xlsx_sor_front_axle_other_parts.xlsx",
+          "locations": [
+            "零件价格!r2",
+            "零件价格!r3",
+            "零件价格!r4",
+            "零件价格!r5",
+            "零件价格!r6",
+            "零件价格!r7",
+            "零件价格!r8",
+            "零件价格!r9"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 6,
+          "lexical_rank": 14,
+          "vector_score": 0.5193,
+          "bm25_score": 3.1223,
+          "fused_score": 0.028665,
+          "model_years": [],
+          "configurations": [
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "e12b6afeb3836082#0003",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.3901,
+          "bm25_score": 18.8158,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "e12b6afeb3836082#0001",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 4",
+            "para 5"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 6,
+          "vector_score": 0.4263,
+          "bm25_score": 17.3402,
+          "fused_score": 0.015152,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "ded5c7055943896d#0001",
+          "source_name": "fj_079_csv_mock_parts_5.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 7,
+          "lexical_rank": null,
+          "vector_score": 0.5157,
+          "bm25_score": 0.0,
+          "fused_score": 0.014925,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "aa0c58fe7600d3f9#0000",
+          "source_name": "fj_002_pdf_bodyarmor_winch_plate_install.pdf",
+          "locations": [
+            "p1"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 8,
+          "lexical_rank": null,
+          "vector_score": 0.5094,
+          "bm25_score": 0.0,
+          "fused_score": 0.014706,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    },
+    {
+      "id": "CP04",
+      "question": "BRK-1234A 多少钱？",
+      "covers": "SKU 精确命中（标准写法）",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "BRK-1234A 多少钱？",
+        "intent": "answer",
+        "vehicles": [],
+        "skus": [
+          {
+            "raw": "BRK-1234A",
+            "normalized": "BRK1234A",
+            "candidates": [
+              "BRK1234A"
+            ]
+          }
+        ],
+        "years": [],
+        "configs": [],
+        "category": "未分类",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 标准化与目录命中",
+          "passed": true,
+          "detail": "实际 [('BRK-1234A', 'BRK1234A')]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 纳入的候选（7.4）",
+          "passed": true,
+          "detail": "纳入 4 个，应纳入 4 个；多出 0，缺少 0",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 候选在前 10 名中（7.4）",
+          "passed": true,
+          "detail": "候选 4 个（不超过半数名额），前 10 名缺少 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "关键词路 SKU 单词项匹配（7.10）",
+          "passed": true,
+          "detail": "关键词路得分为正的块 4 个，其中不含 BRK1234A 的 0 个",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [
+        "86107f608529cf6b#0000",
+        "6da4e53947f87fae#0000",
+        "e12b6afeb3836082#0002",
+        "af9437e845d8f496#0002"
+      ],
+      "candidate_sources": {
+        "vector_label": "通用路",
+        "vector_path_size": 20,
+        "lexical_path_size": 4,
+        "sku_path_size": 4,
+        "eligible_pool": 891
+      },
+      "trace": {
+        "filters": [],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "86107f608529cf6b#0000",
+          "source_name": "demo_088_csv_shop_price_list.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "通用路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": 3,
+          "vector_score": 0.6372,
+          "bm25_score": 5.5834,
+          "fused_score": 0.032266,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 2012,
+              "end": null
+            }
+          ],
+          "configurations": [
+            "2.2T"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "通用路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 15,
+          "lexical_rank": 2,
+          "vector_score": 0.5536,
+          "bm25_score": 6.9698,
+          "fused_score": 0.029462,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e12b6afeb3836082#0002",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.534,
+          "bm25_score": 5.2557,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "af9437e845d8f496#0002",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "通用路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": 1,
+          "vector_score": 0.5931,
+          "bm25_score": 7.5953,
+          "fused_score": 0.032522,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "ded5c7055943896d#0001",
+          "source_name": "fj_079_csv_mock_parts_5.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": null,
+          "vector_score": 0.5699,
+          "bm25_score": 0.0,
+          "fused_score": 0.015873,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "481e7dd7ad35f838#0001",
+          "source_name": "fj_078_csv_mock_parts_4.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": null,
+          "vector_score": 0.5654,
+          "bm25_score": 0.0,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "66201b4376f34acf#0001",
+          "source_name": "fj_073_csv_mock_parts_1.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": null,
+          "vector_score": 0.5643,
+          "bm25_score": 0.0,
+          "fused_score": 0.015385,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "66201b4376f34acf#0000",
+          "source_name": "fj_073_csv_mock_parts_1.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 6,
+          "lexical_rank": null,
+          "vector_score": 0.563,
+          "bm25_score": 0.0,
+          "fused_score": 0.015152,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "7aea3d277277e589#0001",
+          "source_name": "fj_077_xlsx_mock_parts_2.xlsx",
+          "locations": [
+            "零件价格!r10",
+            "零件价格!r11",
+            "零件价格!r12",
+            "零件价格!r13",
+            "零件价格!r14",
+            "零件价格!r15",
+            "零件价格!r16"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 7,
+          "lexical_rank": null,
+          "vector_score": 0.5603,
+          "bm25_score": 0.0,
+          "fused_score": 0.014925,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "7aea3d277277e589#0000",
+          "source_name": "fj_077_xlsx_mock_parts_2.xlsx",
+          "locations": [
+            "零件价格!r2",
+            "零件价格!r3",
+            "零件价格!r4",
+            "零件价格!r5",
+            "零件价格!r6",
+            "零件价格!r7",
+            "零件价格!r8",
+            "零件价格!r9"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 8,
+          "lexical_rank": null,
+          "vector_score": 0.5591,
+          "bm25_score": 0.0,
+          "fused_score": 0.014706,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    },
+    {
+      "id": "CP05",
+      "question": "brk1234a 多少钱？",
+      "covers": "SKU 大小写与横杠差异",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "brk1234a 多少钱？",
+        "intent": "answer",
+        "vehicles": [],
+        "skus": [
+          {
+            "raw": "brk1234a",
+            "normalized": "BRK1234A",
+            "candidates": [
+              "BRK1234A"
+            ]
+          }
+        ],
+        "years": [],
+        "configs": [],
+        "category": "未分类",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 标准化与目录命中",
+          "passed": true,
+          "detail": "实际 [('brk1234a', 'BRK1234A')]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 纳入的候选（7.4）",
+          "passed": true,
+          "detail": "纳入 4 个，应纳入 4 个；多出 0，缺少 0",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 候选在前 10 名中（7.4）",
+          "passed": true,
+          "detail": "候选 4 个（不超过半数名额），前 10 名缺少 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "关键词路 SKU 单词项匹配（7.10）",
+          "passed": true,
+          "detail": "关键词路得分为正的块 4 个，其中不含 BRK1234A 的 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "同一 SKU 不同写法的候选一致（与 CP04 比较）",
+          "passed": true,
+          "detail": "本题 4 个，CP04 4 个",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [
+        "86107f608529cf6b#0000",
+        "6da4e53947f87fae#0000",
+        "e12b6afeb3836082#0002",
+        "af9437e845d8f496#0002"
+      ],
+      "candidate_sources": {
+        "vector_label": "通用路",
+        "vector_path_size": 20,
+        "lexical_path_size": 4,
+        "sku_path_size": 4,
+        "eligible_pool": 891
+      },
+      "trace": {
+        "filters": [],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "86107f608529cf6b#0000",
+          "source_name": "demo_088_csv_shop_price_list.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "通用路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": 3,
+          "vector_score": 0.6228,
+          "bm25_score": 5.5834,
+          "fused_score": 0.032266,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 2012,
+              "end": null
+            }
+          ],
+          "configurations": [
+            "2.2T"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 2,
+          "vector_score": 0.5343,
+          "bm25_score": 6.9698,
+          "fused_score": 0.016129,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e12b6afeb3836082#0002",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.522,
+          "bm25_score": 5.2557,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "af9437e845d8f496#0002",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "通用路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": 1,
+          "vector_score": 0.5913,
+          "bm25_score": 7.5953,
+          "fused_score": 0.032522,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "ded5c7055943896d#0001",
+          "source_name": "fj_079_csv_mock_parts_5.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": null,
+          "vector_score": 0.5607,
+          "bm25_score": 0.0,
+          "fused_score": 0.015873,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "66201b4376f34acf#0000",
+          "source_name": "fj_073_csv_mock_parts_1.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": null,
+          "vector_score": 0.557,
+          "bm25_score": 0.0,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "66201b4376f34acf#0001",
+          "source_name": "fj_073_csv_mock_parts_1.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": null,
+          "vector_score": 0.555,
+          "bm25_score": 0.0,
+          "fused_score": 0.015385,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "481e7dd7ad35f838#0001",
+          "source_name": "fj_078_csv_mock_parts_4.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 6,
+          "lexical_rank": null,
+          "vector_score": 0.5511,
+          "bm25_score": 0.0,
+          "fused_score": 0.015152,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "43fb0d45811f855b#0000",
+          "source_name": "fj_074_csv_mock_parts_2.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 7,
+          "lexical_rank": null,
+          "vector_score": 0.5494,
+          "bm25_score": 0.0,
+          "fused_score": 0.014925,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "7aea3d277277e589#0000",
+          "source_name": "fj_077_xlsx_mock_parts_2.xlsx",
+          "locations": [
+            "零件价格!r2",
+            "零件价格!r3",
+            "零件价格!r4",
+            "零件价格!r5",
+            "零件价格!r6",
+            "零件价格!r7",
+            "零件价格!r8",
+            "零件价格!r9"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 8,
+          "lexical_rank": null,
+          "vector_score": 0.5489,
+          "bm25_score": 0.0,
+          "fused_score": 0.014706,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    },
+    {
+      "id": "CP06",
+      "question": "BRK-9999 多少钱？",
+      "covers": "SKU 未命中",
+      "expected_intent": "sku_not_found",
+      "understanding": {
+        "search_question": "BRK-9999 多少钱？",
+        "intent": "sku_not_found",
+        "vehicles": [],
+        "skus": [
+          {
+            "raw": "BRK-9999",
+            "normalized": "BRK9999",
+            "candidates": []
+          }
+        ],
+        "years": [],
+        "configs": [],
+        "category": "未分类",
+        "clarification": null,
+        "notes": [
+          "SKU BRK-9999 不在知识库的 SKU 目录中"
+        ]
+      },
+      "embed_called": false,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 sku_not_found，期望 sku_not_found",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "问答流程在检索前返回",
+          "passed": true,
+          "detail": "短路状态 sku_not_found",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 在目录中未命中",
+          "passed": true,
+          "detail": "['BRK9999']",
+          "failing_chunk_ids": []
+        }
+      ]
+    },
+    {
+      "id": "CP07",
+      "question": "BRK-1234 多少钱？",
+      "covers": "只给前缀，目录中有多个候选",
+      "expected_intent": "sku_ambiguous",
+      "understanding": {
+        "search_question": "BRK-1234 多少钱？",
+        "intent": "sku_ambiguous",
+        "vehicles": [],
+        "skus": [
+          {
+            "raw": "BRK-1234",
+            "normalized": "BRK1234",
+            "candidates": [
+              "BRK1234A",
+              "BRK1234B",
+              "BRK1234C"
+            ]
+          }
+        ],
+        "years": [],
+        "configs": [],
+        "category": "未分类",
+        "clarification": null,
+        "notes": [
+          "SKU BRK-1234 对应多个候选：BRK1234A, BRK1234B, BRK1234C"
+        ]
+      },
+      "embed_called": false,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 sku_ambiguous，期望 sku_ambiguous",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "问答流程在检索前返回",
+          "passed": true,
+          "detail": "短路状态 sku_ambiguous",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "候选 SKU 列表",
+          "passed": true,
+          "detail": "实际 ['BRK1234A', 'BRK1234B', 'BRK1234C']，期望 ['BRK1234A', 'BRK1234B', 'BRK1234C']",
+          "failing_chunk_ids": []
+        }
+      ]
+    },
+    {
+      "id": "CP08",
+      "question": "我的 FJ40 想换前碟刹，要注意啥？",
+      "covers": "车型口语写法（FJ40），没有 SKU、没有年款；车型过滤",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "我的 丰田 FJ40 想换前碟刹，要注意啥？",
+        "intent": "answer",
+        "vehicles": [
+          "丰田 FJ40"
+        ],
+        "skus": [],
+        "years": [],
+        "configs": [],
+        "category": "未分类",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型识别（别名替换）",
+          "passed": true,
+          "detail": "实际 ['丰田 FJ40']，期望 [丰田 FJ40]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型过滤（7.2）",
+          "passed": true,
+          "detail": "车型 ['丰田 FJ40']；不相关车型的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "口语问题召回对应资料（fj_004）",
+          "passed": true,
+          "detail": "前 10 名中来自 fj_004 的块 2 个",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [],
+      "candidate_sources": {
+        "vector_label": "适配路",
+        "vector_path_size": 20,
+        "lexical_path_size": 20,
+        "sku_path_size": 0,
+        "eligible_pool": 598
+      },
+      "trace": {
+        "filters": [
+          "车型:['丰田 FJ40']"
+        ],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "e12b6afeb3836082#0001",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 4",
+            "para 5"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": 2,
+          "vector_score": 0.6543,
+          "bm25_score": 8.4593,
+          "fused_score": 0.032258,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e12b6afeb3836082#0003",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": null,
+          "vector_score": 0.7135,
+          "bm25_score": 0.0,
+          "fused_score": 0.016393,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "86107f608529cf6b#0001",
+          "source_name": "demo_088_csv_shop_price_list.csv",
+          "locations": [
+            "row 9"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 1,
+          "vector_score": 0.6107,
+          "bm25_score": 8.5331,
+          "fused_score": 0.016393,
+          "model_years": [
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "bde553836a0360e6#0021",
+          "source_name": "fj_054_pptx_restoring_fj40_guide.pptx",
+          "locations": [
+            "slide 2"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": null,
+          "vector_score": 0.6529,
+          "bm25_score": 2.1312,
+          "fused_score": 0.015873,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 3,
+          "vector_score": 0.5783,
+          "bm25_score": 4.527,
+          "fused_score": 0.015873,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "96769e1ee5d94aa0#0000",
+          "source_name": "fj_004_pdf_fj40_front_disc_brake_conversion.pdf",
+          "locations": [
+            "p1"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": null,
+          "vector_score": 0.648,
+          "bm25_score": 2.2997,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "7193f1f437fe3d2f#0072",
+          "source_name": "fj_039_md_ccot_fj40_body_parts.md",
+          "locations": [
+            "para 266",
+            "para 267",
+            "para 268",
+            "para 269",
+            "para 270",
+            "para 271"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.5291,
+          "bm25_score": 3.0068,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "9e8bc942b234fb84#0056",
+          "source_name": "fj_055_pptx_flexmotor_fj40_review.pptx",
+          "locations": [
+            "slide 2"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": null,
+          "vector_score": 0.6478,
+          "bm25_score": 2.2407,
+          "fused_score": 0.015385,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "7193f1f437fe3d2f#0032",
+          "source_name": "fj_039_md_ccot_fj40_body_parts.md",
+          "locations": [
+            "para 130",
+            "para 131",
+            "para 132"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 5,
+          "vector_score": 0.4751,
+          "bm25_score": 2.9738,
+          "fused_score": 0.015385,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "96769e1ee5d94aa0#0001",
+          "source_name": "fj_004_pdf_fj40_front_disc_brake_conversion.pdf",
+          "locations": [
+            "p1"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 6,
+          "lexical_rank": null,
+          "vector_score": 0.6409,
+          "bm25_score": 1.9922,
+          "fused_score": 0.015152,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    },
+    {
+      "id": "CP09",
+      "question": "改装件装完之后，螺栓扭矩要不要复查？",
+      "covers": "通用问题：没有车型、年款、SKU",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "改装件装完之后，螺栓扭矩要不要复查？",
+        "intent": "answer",
+        "vehicles": [],
+        "skus": [],
+        "years": [],
+        "configs": [],
+        "category": "未分类",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "无车型",
+          "passed": true,
+          "detail": "实际 []",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "无车型时不做车型过滤",
+          "passed": true,
+          "detail": "过滤条件 []",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [],
+      "candidate_sources": {
+        "vector_label": "通用路",
+        "vector_path_size": 20,
+        "lexical_path_size": 6,
+        "sku_path_size": 0,
+        "eligible_pool": 891
+      },
+      "trace": {
+        "filters": [],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "af9437e845d8f496#0000",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 3",
+            "para 4",
+            "para 5"
+          ],
+          "paths": [
+            "通用路",
+            "关键词路"
+          ],
+          "vector_rank": 9,
+          "lexical_rank": 2,
+          "vector_score": 0.594,
+          "bm25_score": 14.2616,
+          "fused_score": 0.030622,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e12b6afeb3836082#0001",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 4",
+            "para 5"
+          ],
+          "paths": [
+            "通用路",
+            "关键词路"
+          ],
+          "vector_rank": 11,
+          "lexical_rank": 3,
+          "vector_score": 0.5905,
+          "bm25_score": 9.1508,
+          "fused_score": 0.029958,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e12b6afeb3836082#0002",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "通用路",
+            "关键词路"
+          ],
+          "vector_rank": 15,
+          "lexical_rank": 1,
+          "vector_score": 0.5823,
+          "bm25_score": 24.9673,
+          "fused_score": 0.029727,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e12b6afeb3836082#0003",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": null,
+          "vector_score": 0.6298,
+          "bm25_score": 0.0,
+          "fused_score": 0.016393,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "96769e1ee5d94aa0#0015",
+          "source_name": "fj_004_pdf_fj40_front_disc_brake_conversion.pdf",
+          "locations": [
+            "p3"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": null,
+          "vector_score": 0.6171,
+          "bm25_score": 0.0,
+          "fused_score": 0.016129,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "f18f51019db4b6a5#0033",
+          "source_name": "fj_003_pdf_fj_cruiser_tube_bumper_install.pdf",
+          "locations": [
+            "p13"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": null,
+          "vector_score": 0.6149,
+          "bm25_score": 0.0,
+          "fused_score": 0.015873,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "af9437e845d8f496#0001",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": null,
+          "vector_score": 0.6094,
+          "bm25_score": 0.0,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.5688,
+          "bm25_score": 6.8137,
+          "fused_score": 0.015625,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "f2abeab53bd7eab1#0016",
+          "source_name": "fj_001_pdf_bodyarmor_bumper_install.pdf",
+          "locations": [
+            "p3"
+          ],
+          "paths": [
+            "通用路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": null,
+          "vector_score": 0.6065,
+          "bm25_score": 0.0,
+          "fused_score": 0.015385,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "ff566c16b5b8c575#0000",
+          "source_name": "fj_072_txt_zh_wiki_landcruiser.txt",
+          "locations": [
+            "para 1",
+            "para 2"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 5,
+          "vector_score": 0.3691,
+          "bm25_score": 4.9848,
+          "fused_score": 0.015385,
+          "model_years": [],
+          "configurations": [
+            "四驱",
+            "3.4L"
+          ],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    },
+    {
+      "id": "CP10",
+      "question": "Defender 90 2.4T 能不能装 BRK-1234A？",
+      "covers": "英文车型别名；指明配置 2.4T；配置过滤；SKU",
+      "expected_intent": "answer",
+      "understanding": {
+        "search_question": "Land Rover Defender 90 2.4T 能不能装 BRK-1234A？",
+        "intent": "answer",
+        "vehicles": [
+          "Land Rover Defender 90"
+        ],
+        "skus": [
+          {
+            "raw": "BRK-1234A",
+            "normalized": "BRK1234A",
+            "candidates": [
+              "BRK1234A"
+            ]
+          }
+        ],
+        "years": [],
+        "configs": [
+          "2.4T"
+        ],
+        "category": "车型适配",
+        "clarification": null,
+        "notes": []
+      },
+      "embed_called": true,
+      "checks": [
+        {
+          "name": "意图",
+          "passed": true,
+          "detail": "实际 answer，期望 answer",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型识别（别名替换）",
+          "passed": true,
+          "detail": "实际 ['Land Rover Defender 90']，期望 [Land Rover Defender 90]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "配置识别",
+          "passed": true,
+          "detail": "实际 ['2.4T']，期望 ['2.4T']",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 标准化与目录命中",
+          "passed": true,
+          "detail": "实际 [('BRK-1234A', 'BRK1234A')]",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "回退标记（7.3）",
+          "passed": true,
+          "detail": "类别过滤：关；回退：未触发",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "RRF 融合分数与排序（7.9）",
+          "passed": true,
+          "detail": "分数与 RRF 定义一致：True；排序一致：True",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "前 10 名无重复且数量为 10",
+          "passed": true,
+          "detail": "10 条",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 纳入的候选（7.4）",
+          "passed": true,
+          "detail": "纳入 4 个，应纳入 4 个；多出 0，缺少 0",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "SKU 候选在前 10 名中（7.4）",
+          "passed": true,
+          "detail": "候选 4 个（不超过半数名额），前 10 名缺少 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "配置过滤（7.12）",
+          "passed": true,
+          "detail": "问题配置 ['2.4T']；候选池与证据集中不适用的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "车型过滤（7.2）",
+          "passed": true,
+          "detail": "车型 ['Land Rover Defender 90']；不相关车型的块 0 个",
+          "failing_chunk_ids": []
+        },
+        {
+          "name": "适配路与 SKU 路各至少一个（7.5）",
+          "passed": true,
+          "detail": "向量路入选：True；SKU 路入选：True",
+          "failing_chunk_ids": []
+        }
+      ],
+      "sku_path_chunk_ids": [
+        "86107f608529cf6b#0000",
+        "6da4e53947f87fae#0000",
+        "e12b6afeb3836082#0002",
+        "af9437e845d8f496#0002"
+      ],
+      "candidate_sources": {
+        "vector_label": "适配路",
+        "vector_path_size": 20,
+        "lexical_path_size": 20,
+        "sku_path_size": 4,
+        "eligible_pool": 146
+      },
+      "trace": {
+        "filters": [
+          "车型:['Land Rover Defender 90']",
+          "配置:['2.4T']"
+        ],
+        "category_filter": "关",
+        "fallback": null
+      },
+      "top_n": [
+        {
+          "rank": 1,
+          "chunk_id": "86107f608529cf6b#0000",
+          "source_name": "demo_088_csv_shop_price_list.csv",
+          "locations": [
+            "row 1",
+            "row 2",
+            "row 3",
+            "row 4",
+            "row 5",
+            "row 6",
+            "row 7",
+            "row 8"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 2,
+          "lexical_rank": 2,
+          "vector_score": 0.7325,
+          "bm25_score": 27.2245,
+          "fused_score": 0.032258,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 2012,
+              "end": null
+            }
+          ],
+          "configurations": [
+            "2.2T"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6da4e53947f87fae#0000",
+          "source_name": "demo_089_xlsx_fitment_table.xlsx",
+          "locations": [
+            "车型适配!r2",
+            "车型适配!r3",
+            "车型适配!r4",
+            "车型适配!r5",
+            "车型适配!r6",
+            "车型适配!r7",
+            "车型适配!r8"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 1,
+          "lexical_rank": 1,
+          "vector_score": 0.7949,
+          "bm25_score": 46.4222,
+          "fused_score": 0.032787,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            },
+            {
+              "start": 1975,
+              "end": 1980
+            }
+          ],
+          "configurations": [
+            "2.2T",
+            "2.4T",
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e12b6afeb3836082#0002",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 7"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 5,
+          "lexical_rank": 5,
+          "vector_score": 0.551,
+          "bm25_score": 18.2759,
+          "fused_score": 0.030769,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "af9437e845d8f496#0002",
+          "source_name": "demo_091_md_brake_troubleshooting_faq.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "适配路",
+            "SKU路",
+            "关键词路"
+          ],
+          "vector_rank": 4,
+          "lexical_rank": 7,
+          "vector_score": 0.6085,
+          "bm25_score": 7.5953,
+          "fused_score": 0.03055,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e12b6afeb3836082#0000",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 2"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 3,
+          "lexical_rank": 3,
+          "vector_score": 0.7084,
+          "bm25_score": 24.1959,
+          "fused_score": 0.031746,
+          "model_years": [
+            {
+              "start": 2012,
+              "end": 2016
+            },
+            {
+              "start": 2017,
+              "end": null
+            }
+          ],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "3d6cc4f03f2691cd#0000",
+          "source_name": "fj_070_xlsx_sor_front_axle_other_parts.xlsx",
+          "locations": [
+            "零件价格!r2",
+            "零件价格!r3",
+            "零件价格!r4",
+            "零件价格!r5",
+            "零件价格!r6",
+            "零件价格!r7",
+            "零件价格!r8",
+            "零件价格!r9"
+          ],
+          "paths": [
+            "适配路",
+            "关键词路"
+          ],
+          "vector_rank": 6,
+          "lexical_rank": 14,
+          "vector_score": 0.5333,
+          "bm25_score": 3.1223,
+          "fused_score": 0.028665,
+          "model_years": [],
+          "configurations": [
+            "四驱"
+          ],
+          "trimmed_to_matching_rows": true
+        },
+        {
+          "rank": 7,
+          "chunk_id": "e12b6afeb3836082#0003",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 9"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 4,
+          "vector_score": 0.3861,
+          "bm25_score": 18.8158,
+          "fused_score": 0.015625,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "e12b6afeb3836082#0001",
+          "source_name": "demo_090_md_brk1234a_install_guide.md",
+          "locations": [
+            "para 4",
+            "para 5"
+          ],
+          "paths": [
+            "关键词路"
+          ],
+          "vector_rank": null,
+          "lexical_rank": 6,
+          "vector_score": 0.4314,
+          "bm25_score": 17.3402,
+          "fused_score": 0.015152,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 9,
+          "chunk_id": "aa0c58fe7600d3f9#0000",
+          "source_name": "fj_002_pdf_bodyarmor_winch_plate_install.pdf",
+          "locations": [
+            "p1"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 7,
+          "lexical_rank": null,
+          "vector_score": 0.5279,
+          "bm25_score": 0.0,
+          "fused_score": 0.014925,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        },
+        {
+          "rank": 10,
+          "chunk_id": "ded5c7055943896d#0001",
+          "source_name": "fj_079_csv_mock_parts_5.csv",
+          "locations": [
+            "row 9",
+            "row 10",
+            "row 11",
+            "row 12",
+            "row 13",
+            "row 14",
+            "row 15"
+          ],
+          "paths": [
+            "适配路"
+          ],
+          "vector_rank": 8,
+          "lexical_rank": null,
+          "vector_score": 0.5246,
+          "bm25_score": 0.0,
+          "fused_score": 0.014706,
+          "model_years": [],
+          "configurations": [],
+          "trimmed_to_matching_rows": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "问题改写未运行：对话模型不参与本检查，关键词路只使用别名替换后的原问题。问答流程中的改写会让结果在重复提问时变化。",
+    "适配路与通用路不是两次独立排序：车型过滤作用于同一条向量排序。记录中的“适配路”表示该题有车型过滤，“通用路”表示没有车型。",
+    "类别过滤默认关闭（src/autmod/query/candidates.py），所以本次运行中回退标记不会触发。回退逻辑没有在这里测试。",
+    "检查 7.10 只用于“问题只有一个 SKU、没有车型、年款、配置”的题目（CP04、CP05）。其他题目的关键词路会因为车型等其他词得分为正，7.10 的字面要求不适用于这些题目。",
+    "RRF 排名前 10 名指 SKU 纳入之后的最终证据排序（与检索器输出一致）。SKU 纳入的块最多占一半名额，与检索器规则一致。"
+  ]
+}
